@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import IimCutoffTable from "./IimCutoffTable"
 import { IIM_CUTOFFS, IIM_CUTOFF_UPDATED } from "../../../lib/iimCutoffs"
 import CatScoreCta from "../../../components/CatScoreCta"
+import FBBSPromoCard from '@/components/FBBSPromoCard';
 
 const URL = "https://www.getedunext.com/iim-cutoff"
 export const revalidate = 86400
@@ -149,7 +150,10 @@ export default function IimCutoffPage() {
         <div key={f.q} className="mt-4">
           <h3 className="font-semibold text-white">{f.q}</h3>
           <p className="text-slate-400">{f.a}</p>
-        </div>
+        
+      {/* FBBS Partnership Banner */}
+      <FBBSPromoCard />
+</div>
       ))}
 
       <p className="mt-8 text-xs text-slate-500">

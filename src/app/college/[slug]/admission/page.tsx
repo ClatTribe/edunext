@@ -6,6 +6,7 @@ import AdmissionClient from "./AdmissionClient"
 import Link from "next/link"
 import { MBA_PARTNERS } from "../../../../../lib/mbaForms"
 import { mbaMeta, cleanLocation } from "../../../../../lib/collegeSeo"
+import FBBSPromoCard from '@/components/FBBSPromoCard';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
@@ -62,7 +63,10 @@ export default async function AdmissionPage({ params }: { params: Promise<{ slug
           <Link href={`/mba-forms/${partner.slug}`} className="text-amber-400 underline">check last date &amp; apply link</Link>
           <span className="text-slate-400"> · </span>
           <Link href="/forms-and-deadlines/mba" className="text-amber-400 underline">all MBA forms open now</Link>
-        </div>
+        
+      {/* FBBS Partnership Banner */}
+      <FBBSPromoCard />
+</div>
       )}
       <AdmissionClient admissionData={admissionData} uniqueHeadings={uniqueHeadings} />
     </>

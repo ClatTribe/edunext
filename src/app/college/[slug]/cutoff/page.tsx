@@ -6,6 +6,7 @@ import { mbaMeta, cleanLocation } from "../../../../../lib/collegeSeo"
 import CutoffClient from "./CutoffClient"
 import Link from "next/link"
 import { isManagementCollege } from "../../../../../lib/collegeSeo"
+import FBBSPromoCard from '@/components/FBBSPromoCard';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
@@ -69,7 +70,10 @@ export default async function CutoffPage({ params }: { params: Promise<{ slug: s
               <Link href="/iim-cutoff" className="text-amber-400 underline">compare all 22 IIM cutoffs</Link>
             </>
           )}
-        </div>
+        
+      {/* FBBS Partnership Banner */}
+      <FBBSPromoCard />
+</div>
       )}
       <CutoffClient cutoffData={cutoffData} uniqueHeadings={uniqueHeadings} />
     </>

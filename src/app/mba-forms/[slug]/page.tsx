@@ -4,6 +4,7 @@ import type { Metadata } from "next"
 import { supabase } from "../../../../lib/supabase"
 import { getPartner, getFormRow, isLive } from "../../../../lib/mbaForms"
 import CatScoreCta from "../../../../components/CatScoreCta"
+import FBBSPromoCard from '@/components/FBBSPromoCard';
 
 const SITE = "https://www.getedunext.com"
 export const revalidate = 3600
@@ -100,7 +101,10 @@ export default async function MbaFormPage({ params }: { params: Promise<{ slug: 
           <Link href={`/college/${p.micrositeSlug}/course-and-fees`} className="rounded-lg border border-slate-700 px-4 py-2 hover:border-amber-400">Courses &amp; fees</Link>
           <Link href={`/college/${p.micrositeSlug}/cutoff`} className="rounded-lg border border-slate-700 px-4 py-2 hover:border-amber-400">Cutoffs</Link>
           <Link href={`/college/${p.micrositeSlug}/placement`} className="rounded-lg border border-slate-700 px-4 py-2 hover:border-amber-400">Placements</Link>
-        </div>
+        
+      {/* FBBS Partnership Banner */}
+      <FBBSPromoCard />
+</div>
       )}
 
       <p className="mt-10 text-xs text-slate-500">EduNext links only to official application portals. Confirm dates on the school&apos;s website before applying.</p>

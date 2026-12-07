@@ -2,6 +2,7 @@
 import React from "react"
 import DefaultLayout from "../defaultLayout" 
 import {
+import FBBSPromoCard from '@/components/FBBSPromoCard';
   GraduationCap,
   Sparkles,
   MapPin,
@@ -259,7 +260,10 @@ const ApplicationDeadlinesPage: React.FC = () => {
             </p>
           </div>
 
-        </div>
+        
+      {/* FBBS Partnership Banner */}
+      <FBBSPromoCard />
+</div>
       </div>
     </DefaultLayout>
   )

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import { CAT_CUTOFFS } from "../../../../lib/catCutoffs"
 import CatScoreCta from "../../../../components/CatScoreCta"
+import FBBSPromoCard from '@/components/FBBSPromoCard';
 
 const SITE = "https://www.getedunext.com"
 const PERCENTILES = [50, 60, 65, 70, 75, 80, 85, 90, 95] as const
@@ -130,7 +131,10 @@ export default async function PercentilePage({ params }: { params: Promise<{ per
         <div key={f.q} className="mt-4">
           <h3 className="font-semibold text-white">{f.q}</h3>
           <p className="text-slate-400">{f.a}</p>
-        </div>
+        
+      {/* FBBS Partnership Banner */}
+      <FBBSPromoCard />
+</div>
       ))}
       <p className="mt-8 text-xs text-slate-500">Indicative general-category cutoffs from the previous admission cycle, compiled by EduNext. Data current as of October 2026. Verify on each school&apos;s official website before deciding.</p>
     </div>

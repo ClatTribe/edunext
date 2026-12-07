@@ -22,6 +22,7 @@ import PersonalInfoSection from "../../../components/ProfileData/PersonalInfoSec
 import AcademicSection from "../../../components/ProfileData/AcademicSection"
 import TestScoresSection from "../../../components/ProfileData/TestScoresSection"
 import ProfileHeader from "../../../components/ProfileData/ProfileHeader"
+import FBBSPromoCard from '@/components/FBBSPromoCard';
 
 // Color scheme matching the college compare page
 const accentColor = '#F59E0B';
@@ -886,7 +887,10 @@ useEffect(() => {
               </div>
             )}
           </div>
-        </div>
+        
+      {/* FBBS Partnership Banner */}
+      <FBBSPromoCard />
+</div>
       </div>
     </DefaultLayout>
   )
