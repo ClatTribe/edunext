@@ -14,6 +14,7 @@ import {
   RotateCcw 
 } from 'lucide-react';
 import CatScoreCta from "../../../components/CatScoreCta";
+import FBBSPromoCard from '@/components/FBBSPromoCard';
 
 // Color scheme matching the college compare page
 const accentColor = '#F59E0B';
@@ -268,6 +269,9 @@ const Carpercentile: React.FC = () => {
         </main>
       </div>
     </DefaultLayout>
+
+      {/* FBBS Partnership Banner — EduNext Partner */}
+      <FBBSPromoCard />
   );
 };
 

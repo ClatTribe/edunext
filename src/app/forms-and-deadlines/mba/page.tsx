@@ -3,6 +3,7 @@ import Link from "next/link";
 import FormsPageClient from "../../../../components/forms-and-deadlines/FormsPageClient";
 import { ExamTab, TAB_SEO } from "../../../../components/forms-and-deadlines/constants";
 import CatScoreCta from "../../../../components/CatScoreCta"
+import FBBSPromoCard from '@/components/FBBSPromoCard';
 
 const seo = TAB_SEO[ExamTab.MBA];
 const URL = "https://www.getedunext.com/forms-and-deadlines/mba";
@@ -79,7 +80,10 @@ export default function MBAFormsPage() {
         <p className="text-xs text-slate-500 mt-6">
           Dates verified on official websites on 2 October 2026. Always confirm on the school&apos;s official site before applying.
         </p>
-      </section>
+      
+      {/* FBBS Partnership Banner — EduNext Partner */}
+      <FBBSPromoCard />
+</section>
     </>
   );
 }

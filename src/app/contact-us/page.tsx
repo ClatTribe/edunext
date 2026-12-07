@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import Navbar from "../../../components/Navbar";
 import Footer from "../../../components/Footer";
+import FBBSPromoCard from '@/components/FBBSPromoCard';
 
 const bgDark = "#050818";
 
@@ -121,6 +122,9 @@ const ContactPage = () => {
       </main>
 
       <Footer />
+      {/* FBBS Partnership Banner — EduNext Partner */}
+      <FBBSPromoCard />
+
     </div>
   );
 };

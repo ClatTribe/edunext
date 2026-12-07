@@ -40,6 +40,7 @@ import {
   doesCollegeMatchLocation,
 } from "../../../utils/data";
 import type { ManualFilters } from "../../../components/CourseFinder/Filtering";
+import FBBSPromoCard from '@/components/FBBSPromoCard';
 
 // ─── TYPE DEFINITIONS ───────────────────────────────────────────────────
 
@@ -1562,6 +1563,9 @@ const CollegeMicrositesPage: React.FC = () => {
         />
       </div>
     </DefaultLayout>
+
+      {/* FBBS Partnership Banner — EduNext Partner */}
+      <FBBSPromoCard />
   );
 };
 

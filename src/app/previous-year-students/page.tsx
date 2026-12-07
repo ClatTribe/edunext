@@ -4,6 +4,7 @@ import { Search, ChevronDown, BookOpen, Users, Building2, UserCheck, Sparkles, T
 import { supabase } from '../../../lib/supabase';
 import DefaultLayout from '../defaultLayout';
 import Pagination from '../../../components/CourseFinder/Pagination';
+import FBBSPromoCard from '@/components/FBBSPromoCard';
 
 interface TestScore {
   exam: string;
@@ -564,6 +565,9 @@ const AdmitFinder: React.FC = () => {
         </div>
       </div>
     </DefaultLayout>
+
+      {/* FBBS Partnership Banner — EduNext Partner */}
+      <FBBSPromoCard />
   );
 };
 

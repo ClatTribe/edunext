@@ -6,6 +6,7 @@ import {
   GraduationCap, Lightbulb, Award, AlertCircle
 } from 'lucide-react';
 import DefaultLayout from "../defaultLayout";
+import FBBSPromoCard from '@/components/FBBSPromoCard';
 
 // Color scheme matching the college compare page
 const accentColor = '#F59E0B';
@@ -266,6 +267,9 @@ const StudyMaterialPage: React.FC = () => {
         </div>
       </div>
     </DefaultLayout>
+
+      {/* FBBS Partnership Banner — EduNext Partner */}
+      <FBBSPromoCard />
   );
 };
 

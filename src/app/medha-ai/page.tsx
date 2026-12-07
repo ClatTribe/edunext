@@ -7,6 +7,7 @@ import { useAuth } from '../../../contexts/AuthContext';
 import { supabase } from '../../../lib/supabase';
 import DefaultLayout from '../defaultLayout';
 import {
+import FBBSPromoCard from '@/components/FBBSPromoCard';
   Search,
   Send,
   Sparkles,
@@ -1780,5 +1781,8 @@ export default function MedhaAIDashboard() {
         </div>
       </div>
     </DefaultLayout>
+
+      {/* FBBS Partnership Banner — EduNext Partner */}
+      <FBBSPromoCard />
   );
 }

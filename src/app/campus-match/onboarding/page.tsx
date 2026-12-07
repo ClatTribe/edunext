@@ -8,6 +8,7 @@ import { useAuth } from '../../../../contexts/AuthContext';
 import { supabase } from '../../../../lib/supabase';
 import { StudentProfile, DnaType, OnboardingData } from '../types';
 import { DNA_QUIZ_QUESTIONS, computeDnaType, DNA_DESCRIPTIONS, DNA_COLORS } from '../lib/dnaMatch';
+import FBBSPromoCard from '@/components/FBBSPromoCard';
 
 const OnboardingPage = () => {
   const router = useRouter();
@@ -748,6 +749,9 @@ const DnaQuiz: React.FC<{
           {currentAnswer ? 'â Answered' : 'Answer this question'}
         </p>
       </div>
+      {/* FBBS Partnership Banner — EduNext Partner */}
+      <FBBSPromoCard />
+
     </div>
   );
 };
