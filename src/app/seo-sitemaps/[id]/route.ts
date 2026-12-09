@@ -1,6 +1,6 @@
 import { supabase } from '../../../../lib/supabase';
 import { NextRequest, NextResponse } from 'next/server';
-import { isMismatchedPage } from '../../../../lib/bestCollegesContent';
+import { isMbaPage, isMismatchedPage } from '../../../../lib/bestCollegesContent';
 
 const baseUrl = 'https://www.getedunext.com';
 const CHUNK_SIZE = 1000;
@@ -56,7 +56,7 @@ export async function GET(
         <loc>${baseUrl}/best-colleges/${safeSlug}</loc>
         <lastmod>${lastMod}</lastmod>
         <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
+        <priority>${isMbaPage(pg) ? '0.9' : '0.6'}</priority>
       </url>`;
     });
 

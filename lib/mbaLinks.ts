@@ -150,3 +150,44 @@ export function linkBSchools(html: string, maxLinks = 25): { html: string; found
   }
   return { html: parts.join(""), found }
 }
+
+/** Exam-wise MBA college lists (/best-colleges). Slugs checked in seo_pages on 9 Dec 2026. */
+export const MBA_EXAM_HUBS: NavLink[] = [
+  { href: "/best-colleges/mba-colleges", label: "Best MBA colleges in India" },
+  { href: "/best-colleges/cat-colleges-for-mba", label: "MBA colleges accepting CAT" },
+  { href: "/best-colleges/cmat-colleges-for-mba", label: "MBA colleges accepting CMAT" },
+  { href: "/xat-score-calculator-2026", label: "XAT score calculator 2026" },
+  { href: "/blogs/top-colleges-accepting-cmat-score-india", label: "Top colleges accepting CMAT scores" },
+  { href: "/mba-forms", label: "MBA application forms" },
+]
+
+/** City-wise MBA college lists (/best-colleges). Slugs checked in seo_pages on 9 Dec 2026. */
+export const MBA_CITY_HUBS: NavLink[] = [
+  "Delhi", "Mumbai", "Bangalore", "Pune", "Hyderabad", "Chennai", "Kolkata", "Gurgaon",
+  "Noida", "Ahmedabad", "Jaipur", "Indore", "Lucknow", "Bhubaneswar",
+].map((c) => ({ href: `/best-colleges/mba-colleges-in-${c.toLowerCase()}`, label: `MBA colleges in ${c}` }))
+
+/** Top B-school microsites featured on the homepage. Slugs checked in college_microsites on 9 Dec 2026. */
+export const TOP_BSCHOOLS: NavLink[] = [
+  { href: "/college/iim-ahmedabad", label: "IIM Ahmedabad" },
+  { href: "/college/iim-bangalore", label: "IIM Bangalore" },
+  { href: "/college/iim-calcutta", label: "IIM Calcutta" },
+  { href: "/college/iim-lucknow", label: "IIM Lucknow" },
+  { href: "/college/iim-kozhikode", label: "IIM Kozhikode" },
+  { href: "/college/iim-indore", label: "IIM Indore" },
+  { href: "/college/iim-mumbai", label: "IIM Mumbai" },
+  { href: "/college/fms-delhi", label: "FMS Delhi" },
+  { href: "/college/xlri-jamshedpur", label: "XLRI Jamshedpur" },
+  { href: "/college/spjimr-mumbai", label: "SPJIMR Mumbai" },
+  { href: "/college/mdi-gurgaon", label: "MDI Gurgaon" },
+  { href: "/college/jbims-mumbai", label: "JBIMS Mumbai" },
+  { href: "/college/iift-delhi", label: "IIFT Delhi" },
+  { href: "/college/nmims-mumbai", label: "NMIMS Mumbai" },
+  { href: "/college/sibm-pune", label: "SIBM Pune" },
+  { href: "/college/imt-ghaziabad", label: "IMT Ghaziabad" },
+  { href: "/college/fms-bhu", label: "FMS BHU" },
+  { href: "/college/masters-union", label: "Masters' Union" },
+]
+
+/** CAT percentile landing pages (/mba-colleges-by-cat-percentile/[p]). */
+export const CAT_PERCENTILES = [50, 60, 65, 70, 75, 80, 85, 90, 95] as const

@@ -2,41 +2,46 @@ import { MetadataRoute } from 'next';
 import { getAllBlogs } from '@/app/lib/blogs';
 import { getAllNews } from '@/app/lib/news';
 import { getMagazineArticles } from '@/app/lib/magazine';
-import { supabase } from '../../lib/supabase';
+import { CAT_PERCENTILES, isMbaBlog } from '../../lib/mbaLinks';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://www.getedunext.com';
 
   // 1. Static Pages (Main Domain)
-  const staticPages: MetadataRoute.Sitemap = [
-    { url: baseUrl, lastModified: new Date(), changeFrequency: 'daily', priority: 1.0 },
-    { url: `${baseUrl}/blogs`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.9 },
-    { url: `${baseUrl}/neet-score-calculator`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${baseUrl}/lms`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${baseUrl}/news`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.9 },
-    { url: `${baseUrl}/magazine`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.9 },
-    { url: `${baseUrl}/xat-score-calculator-2026`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${baseUrl}/jee-score-calculator`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${baseUrl}/neet-call-predictor`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${baseUrl}/forms-and-deadlines/jee`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${baseUrl}/forms-and-deadlines/cuet`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${baseUrl}/forms-and-deadlines/law`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${baseUrl}/forms-and-deadlines/ipm`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${baseUrl}/forms-and-deadlines/mba`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.9 },
-    { url: `${baseUrl}/cat-college-predictor`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${baseUrl}/cat-percentile-predictor`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${baseUrl}/iim-cutoff`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${baseUrl}/cat-admit-card`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.9 },
-    ...[50, 60, 65, 70, 75, 80, 85, 90, 95].map((p) => ({
-      url: `${baseUrl}/mba-colleges-by-cat-percentile/${p}`, lastModified: new Date(), changeFrequency: 'weekly' as const, priority: 0.8,
-    })),
-    {
-      url: `${baseUrl}/college/first-bridge-business-school-gurgaon`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.9
-    },
+  // MBA (CAT/XAT/CMAT) is the core of the site, so its hubs and tools carry the
+  // highest priority. Other exams stay listed and indexed at a lower priority.
+  const page = (path: string, priority: number, changeFrequency: 'daily' | 'weekly' | 'monthly' = 'weekly') =>
+    ({ url: `${baseUrl}${path}`, lastModified: new Date(), changeFrequency, priority });
+
+  const mbaPages: MetadataRoute.Sitemap = [
+    page('', 1.0, 'daily'),
+    page('/iim-cutoff', 0.95),
+    page('/cat-college-predictor', 0.95),
+    page('/cat-percentile-predictor', 0.95),
+    page('/forms-and-deadlines/mba', 0.95, 'daily'),
+    page('/mba-forms', 0.9, 'daily'),
+    page('/cat-admit-card', 0.9, 'daily'),
+    page('/xat-score-calculator-2026', 0.9),
+    page('/mba-colleges-by-cat-percentile', 0.9),
+    ...CAT_PERCENTILES.map((p) => page(`/mba-colleges-by-cat-percentile/${p}`, 0.9)),
+    page('/college/first-bridge-business-school-gurgaon', 0.9, 'monthly'),
   ];
+
+  const otherPages: MetadataRoute.Sitemap = [
+    page('/blogs', 0.8, 'daily'),
+    page('/news', 0.7, 'daily'),
+    page('/magazine', 0.7, 'daily'),
+    page('/lms', 0.6),
+    page('/neet-score-calculator', 0.7),
+    page('/jee-score-calculator', 0.6),
+    page('/neet-call-predictor', 0.6),
+    page('/forms-and-deadlines/jee', 0.6),
+    page('/forms-and-deadlines/cuet', 0.6),
+    page('/forms-and-deadlines/law', 0.6),
+    page('/forms-and-deadlines/ipm', 0.6),
+  ];
+
+  const staticPages = [...mbaPages, ...otherPages];
 
   // 2. Blog Pages
   // (prep. and test. subdomains were removed: a sitemap should only list URLs on
@@ -46,7 +51,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: `${baseUrl}/blogs/${post.slug}`,
     lastModified: new Date(post.lastModified || post.date),
     changeFrequency: 'weekly' as const,
-    priority: 0.8,
+    priority: isMbaBlog(post.slug, post.tags) ? 0.9 : 0.6,
   }));
 
   // 5. News Pages

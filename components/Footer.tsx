@@ -2,6 +2,53 @@ import React from 'react';
 import { GraduationCap } from 'lucide-react';
 import Link from 'next/link';
 
+const FOOTER_COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
+  {
+    title: "CAT, XAT & CMAT Tools",
+    links: [
+      { href: "/cat-college-predictor", label: "CAT College Predictor" },
+      { href: "/cat-percentile-predictor", label: "CAT Percentile Predictor" },
+      { href: "/iim-cutoff", label: "IIM Cutoff 2026" },
+      { href: "/cat-admit-card", label: "CAT Admit Card 2026" },
+      { href: "/xat-score-calculator-2026", label: "XAT Score Calculator" },
+      { href: "/forms-and-deadlines/mba", label: "MBA Forms & Deadlines" },
+    ],
+  },
+  {
+    title: "MBA Colleges",
+    links: [
+      { href: "/best-colleges/mba-colleges", label: "Best MBA Colleges in India" },
+      { href: "/best-colleges/cat-colleges-for-mba", label: "Colleges Accepting CAT" },
+      { href: "/best-colleges/cmat-colleges-for-mba", label: "Colleges Accepting CMAT" },
+      { href: "/mba-colleges-by-cat-percentile/70", label: "MBA Colleges by CAT Percentile" },
+      { href: "/best-colleges/mba-colleges-in-delhi", label: "MBA Colleges in Delhi" },
+      { href: "/best-colleges/mba-colleges-in-mumbai", label: "MBA Colleges in Mumbai" },
+      { href: "/best-colleges/mba-colleges-in-bangalore", label: "MBA Colleges in Bangalore" },
+    ],
+  },
+  {
+    title: "Other Exams",
+    links: [
+      { href: "/neet-score-calculator", label: "NEET Score Calculator" },
+      { href: "/neet-call-predictor", label: "NEET College Predictor" },
+      { href: "/neet-starter-kit", label: "NEET Starter Kit" },
+      { href: "/jee-score-calculator", label: "JEE Score Calculator" },
+      { href: "/forms-and-deadlines/jee", label: "JEE Forms & Deadlines" },
+    ],
+  },
+  {
+    title: "Discover",
+    links: [
+      { href: "/find-colleges", label: "Find Colleges" },
+      { href: "/find-scholarships", label: "Find Scholarships" },
+      { href: "/blogs", label: "Blogs" },
+      { href: "/news", label: "News" },
+      { href: "/magazine", label: "Magazine" },
+      { href: "/contact-us", label: "Contact Us" },
+    ],
+  },
+];
+
 const Footer: React.FC = () => {
   return (
     <footer
@@ -9,167 +56,24 @@ const Footer: React.FC = () => {
       style={{ borderColor: 'rgba(255, 255, 255, 0.05)', backgroundColor: '#050818' }}
     >
       <div className="max-w-7xl mx-auto">
-        {/* Tools + Resources grid */}
+        {/* Tools + Resources grid: MBA first, other exams after */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
-          {/* NEET Tools */}
-          <div>
-            <h3 className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-3">
-              NEET Tools
-            </h3>
-            <ul className="flex flex-col gap-2 text-sm text-slate-500">
-              <li>
-                <Link
-                  href="/neet-call-predictor"
-                  className="hover:text-white transition-colors"
-                >
-                  NEET Call Predictor
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/neet-call-predictor"
-                  className="hover:text-white transition-colors"
-                >
-                  NEET College Predictor
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/neet-call-predictor"
-                  className="hover:text-white transition-colors"
-                >
-                  NEET Rank Predictor
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/neet-score-calculator"
-                  className="hover:text-white transition-colors"
-                >
-                  NEET Score Calculator
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/neet-starter-kit"
-                  className="hover:text-white transition-colors"
-                >
-                  NEET Starter Kit
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Other Tools */}
-          <div>
-            <h3 className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-3">
-              Other Tools
-            </h3>
-            <ul className="flex flex-col gap-2 text-sm text-slate-500">
-              <li>
-                <Link
-                  href="/jee-score-calculator"
-                  className="hover:text-white transition-colors"
-                >
-                  JEE Score Calculator
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/xat-score-calculator-2026"
-                  className="hover:text-white transition-colors"
-                >
-                  XAT Score Calculator
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/cat-college-predictor"
-                  className="hover:text-white transition-colors"
-                >
-                  CAT College Predictor
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/cat-percentile-predictor"
-                  className="hover:text-white transition-colors"
-                >
-                  CAT Percentile Predictor
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/iim-cutoff"
-                  className="hover:text-white transition-colors"
-                >
-                  IIM Cutoff 2026
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/cat-admit-card"
-                  className="hover:text-white transition-colors"
-                >
-                  CAT Admit Card 2026
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Discovery */}
-          <div>
-            <h3 className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-3">
-              Discover
-            </h3>
-            <ul className="flex flex-col gap-2 text-sm text-slate-500">
-              <li>
-                <Link href="/find-colleges" className="hover:text-white transition-colors">
-                  Find Colleges
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/find-scholarships"
-                  className="hover:text-white transition-colors"
-                >
-                  Find Scholarships
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/forms-and-deadlines/jee"
-                  className="hover:text-white transition-colors"
-                >
-                  Forms & Deadlines
-                </Link>
-              </li>
-              <li>
-                <Link href="/news" className="hover:text-white transition-colors">
-                  News
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Company */}
-          <div>
-            <h3 className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-3">
-              Company
-            </h3>
-            <ul className="flex flex-col gap-2 text-sm text-slate-500">
-              <li>
-                <Link href="/blogs" className="hover:text-white transition-colors">
-                  Blogs
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact-us" className="hover:text-white transition-colors">
-                  Contact Us
-                </Link>
-              </li>
-            </ul>
-          </div>
+          {FOOTER_COLUMNS.map((col) => (
+            <div key={col.title}>
+              <h3 className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-3">
+                {col.title}
+              </h3>
+              <ul className="flex flex-col gap-2 text-sm text-slate-500">
+                {col.links.map((l) => (
+                  <li key={l.label}>
+                    <Link href={l.href} className="hover:text-white transition-colors">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
         {/* Bottom strip */}

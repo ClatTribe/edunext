@@ -17,8 +17,10 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.getedunext.com'),
-  title: "EduNext",
-  description: "Find Your Perfect College, scholarships, and connect with admits",
+  title: "EduNext: MBA Colleges, CAT, XAT & CMAT Cutoffs, Fees and Placements",
+  description: "Find MBA colleges for your CAT, XAT or CMAT score: IIM and B-school cutoffs, fees, placements, application deadlines and free predictors.",
+  applicationName: "EduNext",
+  openGraph: { siteName: "EduNext", type: "website", locale: "en_IN" },
   icons: {
     icon: [
       { url: '/favicon.ico' },

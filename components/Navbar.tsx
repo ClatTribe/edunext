@@ -42,10 +42,11 @@ interface NavLink {
 const NAV_LINKS: Record<string, NavLink[]> = {
   edunext: [
     { label: "Home", href: "/" },
-    { label: "Magazine", href: "/magazine" },
+    { label: "MBA Colleges", href: "/best-colleges/mba-colleges" },
+    { label: "IIM Cutoff", href: "/iim-cutoff" },
+    { label: "CAT Predictor", href: "/cat-college-predictor" },
+    { label: "MBA Forms", href: "/forms-and-deadlines/mba" },
     { label: "Blogs", href: "/blogs" },
-    { label: "Contact Us", href: "/contact-us" },
-    { label: "News", href: "/news" },
   ],
   preptribe: [
     { label: "Home", href: "/" },
