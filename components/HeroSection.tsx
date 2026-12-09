@@ -422,8 +422,8 @@ const HERO_IMAGES = [
 
 const HERO_TAGLINES = [
   { isCustom: true },
-  { text: "Your Dream College Awaits" },
-  { text: "Rankings, Reviews & Reality" }
+  { text: "Your Dream B-School Awaits" },
+  { text: "CAT, XAT & CMAT Colleges" }
 ];
 
 // --- Sub-Components ---
@@ -457,7 +457,13 @@ const QuickActionCard: React.FC<{
 const CollegeCard: React.FC<{ college: any }> = ({ college }) => (
   <div className="rounded-2xl overflow-hidden group hover:translate-y-[-4px] transition-all duration-300 border border-[#1a1f2e] bg-[#0f172a]/60 h-full block cursor-pointer">
     <div className="h-40 overflow-hidden relative">
-      <img src={college.imageUrl} alt={college.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+      {college.imageUrl ? (
+        <img src={college.imageUrl} alt={college.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+      ) : (
+        <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#1e293b] via-[#0f172a] to-[#F59E0B]/20 text-3xl font-black tracking-tight text-[#F59E0B]">
+          {college.name}
+        </div>
+      )}
     </div>
     <div className="p-5 text-left">
       <h4 className="font-bold text-lg text-white mb-1">{college.name}</h4>
@@ -494,10 +500,10 @@ const HeroSection: React.FC<{ courses?: any[] }> = ({ courses = [] }) => {
   };
 
   const featuredColleges = [
-    { id: "1", name: "IIM Ahmedabad", location: "Ahmedabad, Gujarat", tags: ["CAT", "Global Rank #1"], imageUrl: "https://ik.imagekit.io/getEdunext/GetEdunext/iim%20a.avif", url: "https://www.getedunext.com/college/iim-ahmedabad" },
-    { id: "2", name: "IIT Delhi", location: "New Delhi, Delhi", tags: ["JEE", "Innovation"], imageUrl: "https://ik.imagekit.io/getEdunext/GetEdunext/iit%20d.jpeg", url: "https://www.getedunext.com/college/iit-delhi" },
-    { id: "3", name: "Masters' Union", location: "Gurgaon, Haryana", tags: ["PGP", "Legacy"], imageUrl:"https://ik.imagekit.io/getEdunext/GetEdunext/mu%202.jpeg", url: "https://www.getedunext.com/college/masters-union" },
-    { id: "4", name: "UPES", location: "Uttarakhand, Dehradun", tags: ["CAT", "Best ROI"], imageUrl: "https://ik.imagekit.io/getEdunext/GetEdunext/upes1.jpg", url: "https://www.getedunext.com//college/upes" },
+    { id: "1", name: "IIM Ahmedabad", location: "Ahmedabad, Gujarat", tags: ["CAT", "Global Rank #1"], imageUrl: "https://ik.imagekit.io/getEdunext/GetEdunext/iim%20a.avif", url: "/college/iim-ahmedabad" },
+    { id: "2", name: "IIM Bangalore", location: "Bengaluru, Karnataka", tags: ["CAT", "NIRF #2"], imageUrl: "", url: "/college/iim-bangalore" },
+    { id: "3", name: "Masters' Union", location: "Gurgaon, Haryana", tags: ["PGP", "Legacy"], imageUrl:"https://ik.imagekit.io/getEdunext/GetEdunext/mu%202.jpeg", url: "/college/masters-union" },
+    { id: "4", name: "UPES", location: "Uttarakhand, Dehradun", tags: ["CAT", "Best ROI"], imageUrl: "https://ik.imagekit.io/getEdunext/GetEdunext/upes1.jpg", url: "/college/upes" },
   ];
 
   return (
@@ -522,7 +528,7 @@ const HeroSection: React.FC<{ courses?: any[] }> = ({ courses = [] }) => {
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md text-[#F59E0B] text-[10px] md:text-xs font-bold tracking-widest uppercase mb-6 md:mb-10 shadow-[0_0_20px_rgba(245,158,11,0.1)]"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-[#F59E0B] animate-pulse"></span>
-            Your #1 No-BS Education Platform
+            Your #1 No-BS MBA Admissions Platform
           </motion.div>
 
           {/* Tagline Split Logic */}
@@ -558,7 +564,7 @@ const HeroSection: React.FC<{ courses?: any[] }> = ({ courses = [] }) => {
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6, duration: 1 }}
             className="text-sm md:text-xl text-slate-400 mb-8 md:mb-12 max-w-2xl mx-auto px-4"
           >
-            Navigating through <span className="text-white font-bold">25000+ Colleges</span> to unlock your true career potential.
+            Cutoffs, fees and placements for <span className="text-white font-bold">IIMs and top MBA colleges</span>, matched to your CAT, XAT or CMAT score.
           </motion.p>
 
           {/* Search Bar */}
@@ -571,7 +577,7 @@ const HeroSection: React.FC<{ courses?: any[] }> = ({ courses = [] }) => {
               <Search className="h-5 w-5 text-slate-500 ml-4 hidden md:block" />
               <input
                 type="text" 
-                placeholder="Try: B.Tech colleges in Delhi under 5 lakh..." 
+                placeholder="Try: MBA colleges in Pune under 10 lakh..." 
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full bg-transparent border-none text-white placeholder:text-slate-500 focus:ring-0 px-3 md:px-4 py-3 md:py-4 text-sm md:text-lg outline-none"
@@ -587,7 +593,7 @@ const HeroSection: React.FC<{ courses?: any[] }> = ({ courses = [] }) => {
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }} 
             className="grid grid-cols-2 sm:flex sm:flex-wrap justify-center items-center gap-2 md:gap-4 w-full max-w-md md:max-w-3xl px-4 mb-14 md:mb-20"
           >
-            {['B.Tech', 'MBBS', 'MBA', 'B.Com'].map((item) => (
+            {['MBA', 'PGDM', 'CAT', 'XAT', 'CMAT'].map((item) => (
               <button key={item} onClick={() => setSearchQuery(item)} className="px-3 py-2.5 rounded-xl sm:rounded-full border border-white/10 bg-white/5 text-[10px] md:text-sm font-semibold text-slate-300 hover:border-[#F59E0B]/40 hover:text-[#F59E0B] transition-all text-center">
                 {item}
               </button>
@@ -599,7 +605,7 @@ const HeroSection: React.FC<{ courses?: any[] }> = ({ courses = [] }) => {
       {/* Featured Colleges Section (Restored) */}
       <section className="pb-20 w-full px-4">
         <div className="flex items-center justify-between mb-8 max-w-[1440px] mx-auto px-2">
-          <h2 className="text-xl md:text-2xl font-bold text-white">Top Featured Colleges</h2>
+          <h2 className="text-xl md:text-2xl font-bold text-white">Top Featured B-Schools</h2>
           <Link href="/find-colleges" className="text-[#F59E0B] text-sm font-semibold flex items-center gap-1 hover:underline">
             View All <ChevronRight className="w-4 h-4" />
           </Link>
@@ -616,10 +622,10 @@ const HeroSection: React.FC<{ courses?: any[] }> = ({ courses = [] }) => {
       {/* Quick Action Grid */}
       <section className="py-12 w-full px-6 max-w-[1440px] mx-auto border-t border-white/5">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-          <Link href="/find-colleges"><QuickActionCard icon={FileSearch} title="Find Colleges" description="Perfect stream based on grades" /></Link>
+          <Link href="/mba-colleges-by-cat-percentile/70"><QuickActionCard icon={FileSearch} title="MBA Colleges by Percentile" description="Colleges that fit your CAT score" /></Link>
           <Link href="/cat-college-predictor"><QuickActionCard icon={Calculator} title="Call Predictor" description="Chances for IIMs & top B-schools" badge="NEW" /></Link>
           <Link href="/find-scholarships"><QuickActionCard icon={Trophy} title="Scholarships" description="1000+ aid opportunities" /></Link>
-          <Link href="/previous-year-students"><QuickActionCard icon={Users} title="Talk to Alumni" description="Connect with dream college students" /></Link>
+          <Link href="/iim-cutoff"><QuickActionCard icon={Users} title="IIM Cutoff 2026" description="CAT percentile for all 22 IIMs" /></Link>
         </div>
       </section>
     </div>

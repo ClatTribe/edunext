@@ -1,6 +1,7 @@
 import { supabase } from '../../../../lib/supabase';
 import { NextRequest, NextResponse } from 'next/server';
 import { isIndexableCollege, isIndexableSection } from '../../../../lib/collegeIndexing';
+import { isManagementCollege } from '../../../../lib/collegeSeo';
 
 const baseUrl = 'https://www.getedunext.com';
 const CHUNK_SIZE = 500;
@@ -26,7 +27,7 @@ export async function GET(
     // already duplicated in these top-level columns.)
     const { data: colleges, error } = await supabase
       .from('college_microsites')
-      .select('slug, updated_at, fees, admission, cutoff, placement')
+      .select('slug, college_name, updated_at, fees, admission, cutoff, placement')
       .order('id', { ascending: true })
       .range(from, to);
 
@@ -52,6 +53,8 @@ export async function GET(
     // are left out here too. A sitemap must only list pages we want indexed.
     const urls = colleges.filter((college: any) => isIndexableCollege(college)).flatMap((college: any) => {
       const lastMod = new Date(college.updated_at || new Date()).toISOString();
+      // B-schools (the site's focus) rank above other colleges.
+      const mba = isManagementCollege(college.slug, college.college_name);
 
       // Main page + subpages that have data. ranking / reviews / contact are
       // always noindex. (The old check used `courses`, which is the placeholder
@@ -73,7 +76,7 @@ export async function GET(
           <loc>${baseUrl}/college/${safeSlug}${safePath}</loc>
           <lastmod>${lastMod}</lastmod>
           <changefreq>monthly</changefreq>
-          <priority>${path === '' ? '0.9' : '0.6'}</priority>
+          <priority>${mba ? (path === '' ? '1.0' : '0.8') : (path === '' ? '0.7' : '0.5')}</priority>
         </url>`;
       });
     });
