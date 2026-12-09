@@ -82,9 +82,8 @@ export default function Page() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <XATScoreCalculator />
-    </>
-
       {/* FBBS Partnership Banner — EduNext Partner */}
       <FBBSPromoCard />
+    </>
   );
 }

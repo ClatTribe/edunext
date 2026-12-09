@@ -1,8 +1,8 @@
 "use client"
 import React from "react"
 import DefaultLayout from "../defaultLayout" 
-import {
 import FBBSPromoCard from '@/components/FBBSPromoCard';
+import {
   GraduationCap,
   Sparkles,
   MapPin,

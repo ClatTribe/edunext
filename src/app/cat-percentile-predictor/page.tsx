@@ -268,10 +268,9 @@ const Carpercentile: React.FC = () => {
           </div>
         </main>
       </div>
-    </DefaultLayout>
-
       {/* FBBS Partnership Banner — EduNext Partner */}
       <FBBSPromoCard />
+    </DefaultLayout>
   );
 };
 

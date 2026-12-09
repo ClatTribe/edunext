@@ -1562,10 +1562,9 @@ const CollegeMicrositesPage: React.FC = () => {
           onCompareClick={goToComparison}
         />
       </div>
-    </DefaultLayout>
-
       {/* FBBS Partnership Banner — EduNext Partner */}
       <FBBSPromoCard />
+    </DefaultLayout>
   );
 };
 
