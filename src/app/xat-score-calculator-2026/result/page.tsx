@@ -16,8 +16,11 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <Result />;
+  return (
+    <>
+      <Result />
       {/* FBBS Partnership Banner */}
       <FBBSPromoCard />
-
+    </>
+  );
 }

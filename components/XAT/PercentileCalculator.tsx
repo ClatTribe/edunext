@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
+import { xatScoreFromRow } from "../../lib/xatScoring";
 
 const accentColor = "#F59E0B";
 const secondaryBg = "#0F172B";
@@ -48,18 +49,9 @@ export default function PercentileCalculator({ userScore, userName }: Percentile
       }
 
       // Calculate scores for all entries
-      const allScores = allResults.map((entry) => {
-        const valrScore = entry.valr_correct - (entry.valr_wrong * 0.25);
-        const dmScore = entry.dm_correct - (entry.dm_wrong * 0.25);
-        const qaScore = entry.qa_correct - (entry.qa_wrong * 0.25);
-        const rawScore = valrScore + dmScore + qaScore;
-        
-        const totalNA = entry.valr_skipped + entry.dm_skipped + entry.qa_skipped;
-        const penaltyCount = Math.max(0, totalNA - 8);
-        const penaltyScore = penaltyCount * 0.1;
-        
-        return rawScore - penaltyScore;
-      }).sort((a, b) => b - a); // Sort descending
+      // XAT 2027 scheme (see lib/xatScoring.ts)
+      const allScores = allResults.map((entry) => xatScoreFromRow(entry))
+        .sort((a, b) => b - a); // Sort descending
 
       const totalEntries = allScores.length;
       

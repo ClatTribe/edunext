@@ -156,7 +156,7 @@ export const MBA_EXAM_HUBS: NavLink[] = [
   { href: "/best-colleges/mba-colleges", label: "Best MBA colleges in India" },
   { href: "/best-colleges/cat-colleges-for-mba", label: "MBA colleges accepting CAT" },
   { href: "/best-colleges/cmat-colleges-for-mba", label: "MBA colleges accepting CMAT" },
-  { href: "/xat-score-calculator-2026", label: "XAT score calculator 2026" },
+  { href: "/xat-score-calculator-2026", label: "XAT score calculator 2027" },
   { href: "/blogs/top-colleges-accepting-cmat-score-india", label: "Top colleges accepting CMAT scores" },
   { href: "/mba-forms", label: "MBA application forms" },
 ]

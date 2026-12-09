@@ -6,6 +6,14 @@ import DefaultLayout from "@/app/defaultLayout";
 import Leaderboard from "./Leaderboard";
 import XATScoreGraph from "./XATScoreGraph";
 import PercentileCalculator from "./PercentileCalculator";
+import {
+  XAT_FREE_SKIPS,
+  XAT_SKIP_PENALTY,
+  xatGkScore,
+  xatScoreFromRow,
+  xatSectionScore,
+  xatSkipPenalty,
+} from "../../lib/xatScoring";
 
 const accentColor = "#F59E0B";
 const primaryBg = "#050818";
@@ -61,7 +69,9 @@ interface LeaderboardEntry {
   score: number;
 }
 
-export default function PasteXATResponse() {
+// Server-rendered content (marking scheme, FAQ) is passed in as children so it
+// sits inside the page layout and stays in the HTML Google crawls.
+export default function PasteXATResponse({ children }: { children?: React.ReactNode }) {
   const [html, setHtml] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -89,20 +99,9 @@ export default function PasteXATResponse() {
 
       if (data) {
         const calculated = data.map((entry) => {
-          const valrScore = entry.valr_correct - (entry.valr_wrong * 0.25);
-          const dmScore = entry.dm_correct - (entry.dm_wrong * 0.25);
-          const qaScore = entry.qa_correct - (entry.qa_wrong * 0.25);
-          const rawScore = valrScore + dmScore + qaScore;
-          
-          const totalNA = entry.valr_skipped + entry.dm_skipped + entry.qa_skipped;
-          const penaltyCount = Math.max(0, totalNA - 8);
-          const penaltyScore = penaltyCount * 0.1;
-          
-          const finalScore = rawScore - penaltyScore;
-          
           return {
             name: entry.name,
-            score: Math.round(finalScore * 100) / 100
+            score: xatScoreFromRow(entry)
           };
         });
 
@@ -230,14 +229,14 @@ export default function PasteXATResponse() {
       );
       
       if (isPart2) {
-        secStats.score = secStats.correct * 1;
+        secStats.score = xatGkScore(secStats.correct); // no negative marking in GK
         part2Stats.sections.push(secStats);
         part2Stats.correct += secStats.correct;
         part2Stats.wrong += secStats.wrong;
         part2Stats.unattempted += secStats.unattempted;
         part2Stats.score += secStats.score;
       } else {
-        secStats.score = (secStats.correct * 1) - (secStats.wrong * 0.25);
+        secStats.score = xatSectionScore(secStats.correct, secStats.wrong);
         part1Stats.sections.push(secStats);
         part1Stats.correct += secStats.correct;
         part1Stats.wrong += secStats.wrong;
@@ -246,13 +245,10 @@ export default function PasteXATResponse() {
       }
     });
 
-    // Calculate Unattempted Penalty for Part 1
-    let penalty = 0;
-    if (part1Stats.unattempted > 8) {
-      penalty = (part1Stats.unattempted - 8) * 0.10;
-    }
+    // Unattempted penalty for Part 1: first 12 skips are free, then -0.10 each
+    const penalty = xatSkipPenalty(part1Stats.unattempted);
 
-    const part1FinalScore = part1Stats.score - penalty;
+    const part1FinalScore = Math.round((part1Stats.score - penalty) * 100) / 100;
 
     return {
       candidateName,
@@ -398,11 +394,17 @@ export default function PasteXATResponse() {
           <div className="text-center space-y-2 sm:space-y-3 mb-6">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-xs font-semibold uppercase tracking-widest" style={{color: accentColor}}>
               <span className="w-2 h-2 rounded-full animate-pulse" style={{backgroundColor: accentColor}}></span>
-              XAT 2026 Score Calculator
+              Updated for XAT 2027 marking scheme
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white">
-              Calculate your <span style={{color: accentColor}}>XAT score</span> instantly
+              <span style={{color: accentColor}}>XAT Score Calculator</span> 2027
             </h1>
+            <p className="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto">
+              Paste your XAT response sheet link to get your section-wise score, Part 1 total and estimated percentile.
+              Uses the XAT 2027 rules: +1 for a correct answer, &minus;0.25 for a wrong answer in Part 1,
+              the first {XAT_FREE_SKIPS} unattempted questions free and &minus;{XAT_SKIP_PENALTY.toFixed(2)} for each one after that.
+              No negative marking in GK.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -474,13 +476,16 @@ export default function PasteXATResponse() {
           {results && (
             <div id="results" className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
               <div className="rounded-2xl p-6 shadow-2xl" style={{ backgroundColor: secondaryBg, border: `2px solid ${accentColor}` }}>
-                <h2 className="text-2xl font-bold text-white mb-6">🎯 Your XAT 2026 Results</h2>
+                <h2 className="text-2xl font-bold text-white mb-6">🎯 Your XAT Results</h2>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                   <div className="p-6 rounded-xl border-2" style={{backgroundColor: '#050818', borderColor: accentColor}}>
                     <p className="text-slate-400 text-sm mb-2">Part 1 Total Score</p>
                     <p className="text-5xl font-bold mb-2" style={{color: accentColor}}>{results.part1FinalScore.toFixed(2)}</p>
-                    <p className="text-xs text-red-400">Penalty Applied: -{results.penalty.toFixed(2)}</p>
+                    <p className="text-xs text-red-400">
+                      Unattempted penalty: -{results.penalty.toFixed(2)}
+                      <span className="text-slate-500"> ({results.part1.unattempted} skipped, first {XAT_FREE_SKIPS} free)</span>
+                    </p>
                   </div>
                   <div className="p-6 bg-[#050818] rounded-xl border border-slate-700">
                     <p className="text-slate-400 text-sm mb-2">General Knowledge</p>
@@ -542,6 +547,8 @@ export default function PasteXATResponse() {
           <div className="mt-6">
             <XATScoreGraph />
           </div>
+
+          {children}
         </div>
       </div>
     </DefaultLayout>

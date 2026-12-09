@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
 import { supabase } from "../../lib/supabase";
+import { xatScoreFromRow } from "../../lib/xatScoring";
 
 const accentColor = "#F59E0B";
 const primaryBg = "#050818";
@@ -52,23 +53,8 @@ export default function XATScoreGraph() {
       };
 
       data.forEach((entry) => {
-        // Calculate VALR score
-        const valrScore = entry.valr_correct - (entry.valr_wrong * 0.25);
-        // Calculate DM score
-        const dmScore = entry.dm_correct - (entry.dm_wrong * 0.25);
-        // Calculate QA score
-        const qaScore = entry.qa_correct - (entry.qa_wrong * 0.25);
-        
-        // Calculate raw Part 1 score
-        const rawScore = valrScore + dmScore + qaScore;
-        
-        // Calculate penalty
-        const totalNA = entry.valr_skipped + entry.dm_skipped + entry.qa_skipped;
-        const penaltyCount = Math.max(0, totalNA - 8);
-        const penaltyScore = penaltyCount * 0.1;
-        
-        // Final score
-        const finalScore = rawScore - penaltyScore;
+        // Final Part 1 score, XAT 2027 scheme (see lib/xatScoring.ts)
+        const finalScore = xatScoreFromRow(entry);
 
         // Categorize into ranges
         if (finalScore >= 0 && finalScore < 10) scoreRanges["0-10"]++;

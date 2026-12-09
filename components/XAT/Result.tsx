@@ -6,21 +6,24 @@ import DefaultLayout from '@/app/defaultLayout';
 import Leaderboard from "./Leaderboard";
 import ScoreGraph from "./ScoreGraph";
 import { supabase } from "../../lib/supabase";
+import { xatScoreFromRow, xatSectionScore, xatSkipPenalty } from "../../lib/xatScoring";
 
 const accentColor = "#F59E0B";
 const primaryBg = "#050818";
 const secondaryBg = "#0F172B";
 const borderColor = "rgba(245, 158, 11, 0.15)";
 
-const score = (c: number, w: number) => c - w * 0.25;
+// XAT 2027 scheme lives in lib/xatScoring.ts
+const score = xatSectionScore;
 
 function ResultContent() {
   const p = useSearchParams();
 
   // Safe parameter extraction with fallbacks
-  const [vc, vw] = (p.get("valr") || "0,0").split(",").map(Number);
-  const [dc, dw] = (p.get("dm") || "0,0").split(",").map(Number);
-  const [qc, qw] = (p.get("qa") || "0,0").split(",").map(Number);
+  // Each param is "correct,wrong" or "correct,wrong,skipped"
+  const [vc, vw, vs = 0] = (p.get("valr") || "0,0").split(",").map(Number);
+  const [dc, dw, ds = 0] = (p.get("dm") || "0,0").split(",").map(Number);
+  const [qc, qw, qs = 0] = (p.get("qa") || "0,0").split(",").map(Number);
 
   // Get user details from URL
   const userName = p.get("name") || "Anonymous";
@@ -32,7 +35,8 @@ function ResultContent() {
   const valr = score(vc, vw);
   const dm = score(dc, dw);
   const qa = score(qc, qw);
-  const total = valr + dm + qa;
+  const total =
+    Math.round((valr + dm + qa - xatSkipPenalty((vs || 0) + (ds || 0) + (qs || 0))) * 100) / 100;
 
   // State for leaderboard
   const [leaderboardData, setLeaderboardData] = useState<any[]>([]);
@@ -46,7 +50,7 @@ function ResultContent() {
         const { data, error } = await supabase
           .from("xat_results")
           .select(
-            "name, valr_correct, valr_wrong, dm_correct, dm_wrong, qa_correct, qa_wrong"
+            "name, valr_correct, valr_wrong, dm_correct, dm_wrong, qa_correct, qa_wrong, valr_skipped, dm_skipped, qa_skipped"
           )
           .eq("show_in_leaderboard", true)
           .order("created_at", { ascending: false })
@@ -62,13 +66,7 @@ function ResultContent() {
         }
 
         const scoresWithRank = data.map((student: any) => {
-          const valrScore = score(
-            student.valr_correct || 0,
-            student.valr_wrong || 0
-          );
-          const dmScore = score(student.dm_correct || 0, student.dm_wrong || 0);
-          const qaScore = score(student.qa_correct || 0, student.qa_wrong || 0);
-          const totalScore = valrScore + dmScore + qaScore;
+          const totalScore = xatScoreFromRow(student);
 
           return {
             name: student.name,
