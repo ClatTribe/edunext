@@ -4,8 +4,11 @@ import { getMbaMetaFacts } from "../../../../../lib/collegeData"
 import { supabase } from "../../../../../lib/supabase"
 import { mbaMeta, cleanLocation } from "../../../../../lib/collegeSeo"
 import CourseFeesClient from "./CourseFeesClient"
+import { collegeRobots } from "../../../../../lib/collegeIndexing"
+import CollegeJsonLd from "../../../../../components/microsite/CollegeJsonLd"
+import DataFreshness from "../../../../../components/microsite/DataFreshness"
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+async function baseMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const { data: college } = await supabase.from("college_microsites").select("college_name, location").eq("slug", slug).single()
   
@@ -29,6 +32,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 }
 
+// Adds noindex when this page has no real data (see lib/collegeIndexing.ts).
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }) {
+  const { slug } = await props.params
+  const [meta, robots] = await Promise.all([baseMetadata(props), collegeRobots(slug, "course-and-fees")])
+  return robots ? { ...meta, robots } : meta
+}
+
 export default async function CoursesAndFeesPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   
@@ -50,6 +60,8 @@ export default async function CoursesAndFeesPage({ params }: { params: Promise<{
   return (
     <>
       <MbaHeading slug={slug} section="course-and-fees" />
+      <CollegeJsonLd slug={slug} college={college} section="course-and-fees" />
+      <DataFreshness data={rawFees} updatedAt={college.updated_at} label="fee data" />
     <div className="space-y-12 max-w-7xl mx-auto px-4 py-12 pb-24">
       <div className="space-y-4">
         <div className="flex items-center gap-3">

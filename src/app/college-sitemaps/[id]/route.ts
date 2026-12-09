@@ -1,5 +1,6 @@
 import { supabase } from '../../../../lib/supabase';
 import { NextRequest, NextResponse } from 'next/server';
+import { isIndexableCollege, isIndexableSection } from '../../../../lib/collegeIndexing';
 
 const baseUrl = 'https://www.getedunext.com';
 const CHUNK_SIZE = 500;
@@ -25,7 +26,7 @@ export async function GET(
     // already duplicated in these top-level columns.)
     const { data: colleges, error } = await supabase
       .from('college_microsites')
-      .select('slug, updated_at, fees, courses, admission, cutoff, placement')
+      .select('slug, updated_at, fees, admission, cutoff, placement')
       .order('id', { ascending: true })
       .range(from, to);
 
@@ -47,17 +48,20 @@ export async function GET(
       });
     }
 
-    const urls = colleges.flatMap((college: any) => {
+    // Colleges without real data are noindexed (lib/collegeIndexing.ts), so they
+    // are left out here too. A sitemap must only list pages we want indexed.
+    const urls = colleges.filter((college: any) => isIndexableCollege(college)).flatMap((college: any) => {
       const lastMod = new Date(college.updated_at || new Date()).toISOString();
 
-      // Only the main page + high-value subpages (where data exists).
-      // ranking / reviews / contact are intentionally excluded (thin / low value).
+      // Main page + subpages that have data. ranking / reviews / contact are
+      // always noindex. (The old check used `courses`, which is the placeholder
+      // "See Fees Section" on every row, so empty fee pages were all listed.)
       const activePaths = [
         { path: '', show: true },
-        { path: '/course-and-fees', show: !!(college.fees?.length || college.courses?.length) },
-        { path: '/admission', show: !!college.admission?.length },
-        { path: '/cutoff', show: !!college.cutoff?.length },
-        { path: '/placement', show: !!college.placement?.length },
+        { path: '/course-and-fees', show: isIndexableSection(college, 'course-and-fees') },
+        { path: '/admission', show: isIndexableSection(college, 'admission') },
+        { path: '/cutoff', show: isIndexableSection(college, 'cutoff') },
+        { path: '/placement', show: isIndexableSection(college, 'placement') },
       ].filter(item => item.show);
 
       return activePaths.map(({ path }) => {

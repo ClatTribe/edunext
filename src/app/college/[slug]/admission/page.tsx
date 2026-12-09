@@ -7,8 +7,11 @@ import Link from "next/link"
 import { MBA_PARTNERS } from "../../../../../lib/mbaForms"
 import { mbaMeta, cleanLocation } from "../../../../../lib/collegeSeo"
 import FBBSPromoCard from '@/components/FBBSPromoCard';
+import { collegeRobots } from "../../../../../lib/collegeIndexing"
+import CollegeJsonLd from "../../../../../components/microsite/CollegeJsonLd"
+import DataFreshness from "../../../../../components/microsite/DataFreshness"
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+async function baseMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const { data: college } = await supabase.from("college_microsites").select("college_name, location").eq("slug", slug).single()
   
@@ -31,6 +34,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: `${name} admission 2026: application form dates, eligibility criteria, fees, entrance exams accepted, and step-by-step process. Apply now for 2026-27 academic year${location ? ` in ${location}` : ""}.`,
     }
   }
+}
+
+// Adds noindex when this page has no real data (see lib/collegeIndexing.ts).
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }) {
+  const { slug } = await props.params
+  const [meta, robots] = await Promise.all([baseMetadata(props), collegeRobots(slug, "admission")])
+  return robots ? { ...meta, robots } : meta
 }
 
 export default async function AdmissionPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -56,6 +66,8 @@ export default async function AdmissionPage({ params }: { params: Promise<{ slug
   return (
     <>
       <MbaHeading slug={slug} section="admission" />
+      <CollegeJsonLd slug={slug} college={college} section="admission" />
+      <DataFreshness data={admissionData} updatedAt={college.updated_at} label="admission data" />
     <>
       {partner && (
         <div className="mb-4 rounded-xl border border-amber-400/30 bg-amber-400/5 p-4 text-sm">

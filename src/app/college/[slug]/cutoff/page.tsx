@@ -7,8 +7,11 @@ import CutoffClient from "./CutoffClient"
 import Link from "next/link"
 import { isManagementCollege } from "../../../../../lib/collegeSeo"
 import FBBSPromoCard from '@/components/FBBSPromoCard';
+import { collegeRobots } from "../../../../../lib/collegeIndexing"
+import CollegeJsonLd from "../../../../../components/microsite/CollegeJsonLd"
+import DataFreshness from "../../../../../components/microsite/DataFreshness"
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+async function baseMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const { data: college } = await supabase.from("college_microsites").select("college_name, location").eq("slug", slug).single()
   
@@ -30,6 +33,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: `Check ${name} cutoff 2026: branch-wise opening & closing ranks, category-wise (General/OBC/SC/ST) closing ranks, merit list, and admission eligibility${location ? ` in ${location}` : ""}. Updated for 2026.`,
     }
   }
+}
+
+// Adds noindex when this page has no real data (see lib/collegeIndexing.ts).
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }) {
+  const { slug } = await props.params
+  const [meta, robots] = await Promise.all([baseMetadata(props), collegeRobots(slug, "cutoff")])
+  return robots ? { ...meta, robots } : meta
 }
 
 export default async function CutoffPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -55,6 +65,8 @@ export default async function CutoffPage({ params }: { params: Promise<{ slug: s
   return (
     <>
       <MbaHeading slug={slug} section="cutoff" />
+      <CollegeJsonLd slug={slug} college={college} section="cutoff" />
+      <DataFreshness data={cutoffData} updatedAt={college.updated_at} label="cutoff data" />
     <>
       {isBSchool && (
         <div className="mb-4 rounded-xl border border-amber-400/30 bg-amber-400/5 p-4 text-sm text-slate-300">
