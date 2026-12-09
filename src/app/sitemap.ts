@@ -6,12 +6,12 @@ import { supabase } from '../../lib/supabase';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://www.getedunext.com';
-  const prepBaseUrl = 'https://prep.getedunext.com';
-  const secondSubdomainUrl = 'https://test.getedunext.com';
 
   // 1. Static Pages (Main Domain)
   const staticPages: MetadataRoute.Sitemap = [
     { url: baseUrl, lastModified: new Date(), changeFrequency: 'daily', priority: 1.0 },
+    { url: `${baseUrl}/blogs`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.9 },
+    { url: `${baseUrl}/neet-score-calculator`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/lms`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/news`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.9 },
     { url: `${baseUrl}/magazine`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.9 },
@@ -38,17 +38,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  // 2. Prep Pages
-  const prepPages: MetadataRoute.Sitemap = [
-    { url: prepBaseUrl, lastModified: new Date(), changeFrequency: 'daily', priority: 1.0 }
-  ];
-
-  // 3. Second Subdomain Pages
-  const secondSubdomainPages: MetadataRoute.Sitemap = [
-    { url: secondSubdomainUrl, lastModified: new Date(), changeFrequency: 'daily', priority: 1.0 }
-  ];
-
-  // 4. Blog Pages
+  // 2. Blog Pages
+  // (prep. and test. subdomains were removed: a sitemap should only list URLs on
+  // its own host. Give each subdomain its own sitemap in its own project.)
   const blogs = await getAllBlogs();
   const blogUrls = blogs.map((post) => ({
     url: `${baseUrl}/blogs/${post.slug}`,
@@ -77,8 +69,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     ...staticPages,
-    ...prepPages,
-    ...secondSubdomainPages,
     ...blogUrls,
     ...magazineUrls,
     ...newsUrls

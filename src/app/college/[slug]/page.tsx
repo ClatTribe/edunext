@@ -13,6 +13,8 @@ import {
 
 import ScrollHandler from "./ScrollHandler"
 import ProfileCheckWrapper from "./ProfileCheckWrapper"
+import { collegeRobots } from "../../../../lib/collegeIndexing"
+import CollegeJsonLd from "../../../../components/microsite/CollegeJsonLd"
 
 const accentColor = '#F59E0B'
 const secondaryBg = '#0F172B'
@@ -174,7 +176,7 @@ function ApplyCard({ collegeName, url }: { collegeName: string; url?: string }) 
 
 // ─── Main Page ────────────────────────────────────────────────────────────────
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+async function baseMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
 
   const { data: college } = await supabase
@@ -202,6 +204,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: `Explore ${nameLoc}: fees 2026, courses, cutoff, rankings, placements and student reviews.`,
     }
   }
+}
+
+// Adds noindex when this page has no real data (see lib/collegeIndexing.ts).
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }) {
+  const { slug } = await props.params
+  const [meta, robots] = await Promise.all([baseMetadata(props), collegeRobots(slug, "overview")])
+  return robots ? { ...meta, robots } : meta
 }
 
 export default async function CollegeOverviewPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -289,6 +298,7 @@ export default async function CollegeOverviewPage({ params }: { params: Promise<
     <div className="space-y-16 max-w-7xl mx-auto px-4">
       <ScrollHandler slug={slug} />
       <MbaHeading slug={slug} section="overview" />
+      <CollegeJsonLd slug={slug} college={college} section="overview" />
 
       {/* ── ABOUT + APPLY (parallel) ── */}
       {showAbout && (

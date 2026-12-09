@@ -58,6 +58,12 @@ const nextConfig: NextConfig = {
                 permanent: true,
             },
             {
+                // The markdown file was saved as *.md.md, so Google indexed a URL ending in .md
+                source: '/blogs/nit-vs-private-engineering-colleges-2026-which-is-the-better-choice-for-jee-aspirants.md',
+                destination: '/blogs/nit-vs-private-engineering-colleges-2026-which-is-the-better-choice-for-jee-aspirants',
+                permanent: true,
+            },
+            {
                 source: '/blogs/is-an-online-mba-worth-it-in-india-in-2026',
                 destination: '/blogs/is-an-online-mba-worth-it-in-india-in-2027',
                 permanent: true,

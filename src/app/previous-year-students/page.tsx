@@ -564,10 +564,9 @@ const AdmitFinder: React.FC = () => {
           )}
         </div>
       </div>
-    </DefaultLayout>
-
       {/* FBBS Partnership Banner — EduNext Partner */}
       <FBBSPromoCard />
+    </DefaultLayout>
   );
 };
 

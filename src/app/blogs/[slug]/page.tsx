@@ -330,9 +330,8 @@ export default async function BlogPage({ params }: BlogPageProps) {
       </div>
 
       <Footer />
-    </>
-
       {/* FBBS Partnership Banner — EduNext Partner */}
       <FBBSPromoCard />
+    </>
   );
 }

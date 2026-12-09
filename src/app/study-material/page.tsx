@@ -266,10 +266,9 @@ const StudyMaterialPage: React.FC = () => {
           </div>
         </div>
       </div>
-    </DefaultLayout>
-
       {/* FBBS Partnership Banner — EduNext Partner */}
       <FBBSPromoCard />
+    </DefaultLayout>
   );
 };
 
