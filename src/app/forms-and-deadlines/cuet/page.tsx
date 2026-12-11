@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PartnerCollegesSection from "../../../../components/partners/PartnerCollegesSection";
 import FormsPageClient from "../../../../components/forms-and-deadlines/FormsPageClient";
 import { ExamTab, TAB_SEO } from "../../../../components/forms-and-deadlines/constants";
 
@@ -71,6 +72,13 @@ export default function CUETFormsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <FormsPageClient examTab={ExamTab.CUET} examLabel="CUET" />
+      <PartnerCollegesSection
+        track={"BBA"}
+        placement="forms-cuet"
+        className="mt-12"
+        title="BBA colleges accepting 2027 applications"
+        intro="Partner universities with direct application links. Several also accept CUET scores."
+      />
     </>
   );
 }

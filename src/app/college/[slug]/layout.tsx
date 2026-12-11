@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js'
 import { notFound } from 'next/navigation'
 import CollegeLayoutClient from "./CollegeLayoutClient"
+import PartnerApplyCta from "../../../../components/partners/PartnerApplyCta"
 
 export default async function CollegeLayout({
   children,
@@ -28,6 +29,7 @@ export default async function CollegeLayout({
 
   return (
     <CollegeLayoutClient college={college}>
+      <PartnerApplyCta collegeName={college.college_name} />
       {children}
     </CollegeLayoutClient>
   )

@@ -4,6 +4,7 @@ import FormsPageClient from "../../../../components/forms-and-deadlines/FormsPag
 import { ExamTab, TAB_SEO } from "../../../../components/forms-and-deadlines/constants";
 import CatScoreCta from "../../../../components/CatScoreCta"
 import FBBSPromoCard from '@/components/FBBSPromoCard';
+import PartnerCollegesSection from "../../../../components/partners/PartnerCollegesSection"
 
 const seo = TAB_SEO[ExamTab.MBA];
 const URL = "https://www.getedunext.com/forms-and-deadlines/mba";
@@ -44,6 +45,13 @@ export default function MBAFormsPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <PartnerCollegesSection
+        track="MBA"
+        placement="forms-mba"
+        className="mb-10"
+        title="Apply now: partner B-schools for 2027-29"
+        intro="Rolling admissions with direct application links and fee-discount codes. The full tracker of every MBA form and last date is below."
+      />
       <FormsPageClient examTab={ExamTab.MBA} examLabel="MBA" />
 
       <CatScoreCta placement="mba-forms-hub" className="mt-12 max-w-4xl" />

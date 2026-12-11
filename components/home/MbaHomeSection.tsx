@@ -2,6 +2,7 @@
 // exam-wise and city-wise college lists and top B-schools, so Google sees the
 // MBA cluster as the core of the site.
 import Link from "next/link"
+import PartnerCollegesSection from "../partners/PartnerCollegesSection"
 import { CAT_PERCENTILES, MBA_BLOGS, MBA_CITY_HUBS, MBA_EXAM_HUBS, MBA_HUBS, TOP_BSCHOOLS, type NavLink } from "../../lib/mbaLinks"
 
 const linkClass =
@@ -49,6 +50,26 @@ export default function MbaHomeSection() {
         </p>
 
         <div className="mt-12 grid gap-12">
+          <PartnerCollegesSection
+            track="MBA"
+            placement="home-mba"
+            title="MBA and PGDM applications open for 2027"
+            intro="Apply directly to our partner B-schools, with application-fee discount codes where available."
+          />
+
+          <div>
+            <PartnerCollegesSection
+              track={["BBA", "IPM"]}
+              placement="home-bba-ipm"
+              limit={6}
+              title="BBA and IPM (integrated BBA + MBA) applications open"
+              intro="For Class 12 students: undergraduate and five-year management programmes accepting 2027 applications."
+            />
+            <Link href="/application-forms-2027" className="mt-4 inline-block text-sm font-semibold text-[#F59E0B] hover:underline">
+              See all BBA, IPM and MBA application forms 2027 →
+            </Link>
+          </div>
+
           <div>
             <h3 className="text-xl font-bold text-white mb-4">CAT, XAT and CMAT tools</h3>
             <LinkGrid links={MBA_HUBS} />

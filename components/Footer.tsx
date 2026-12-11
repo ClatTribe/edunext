@@ -12,6 +12,7 @@ const FOOTER_COLUMNS: { title: string; links: { href: string; label: string }[] 
       { href: "/cat-admit-card", label: "CAT Admit Card 2026" },
       { href: "/xat-score-calculator-2026", label: "XAT Score Calculator 2027" },
       { href: "/forms-and-deadlines/mba", label: "MBA Forms & Deadlines" },
+      { href: "/application-forms-2027", label: "BBA, IPM & MBA Application Forms 2027" },
     ],
   },
   {

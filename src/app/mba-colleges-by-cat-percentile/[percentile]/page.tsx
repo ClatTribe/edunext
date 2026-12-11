@@ -4,6 +4,7 @@ import type { Metadata } from "next"
 import { CAT_CUTOFFS } from "../../../../lib/catCutoffs"
 import CatScoreCta from "../../../../components/CatScoreCta"
 import FBBSPromoCard from '@/components/FBBSPromoCard';
+import PartnerCollegesSection from "../../../../components/partners/PartnerCollegesSection"
 
 const SITE = "https://www.getedunext.com"
 const PERCENTILES = [50, 60, 65, 70, 75, 80, 85, 90, 95] as const
@@ -125,6 +126,14 @@ export default async function PercentilePage({ params }: { params: Promise<{ per
           <Link href="/forms-and-deadlines/mba" className="text-amber-400 underline">MBA Forms &amp; Deadlines</Link> page, or get a personalised list from the{" "}
           <Link href="/cat-college-predictor" className="text-amber-400 underline">CAT College Predictor</Link>.</p>
       </div>
+
+      <PartnerCollegesSection
+        track="MBA"
+        placement="cat-percentile"
+        className="mt-10"
+        title="Partner B-schools accepting 2027-29 applications"
+        intro="Rolling admissions with direct application links and fee-discount codes."
+      />
 
       <h2 className="mt-10 text-2xl font-bold text-white">Frequently asked questions</h2>
       {faqs.map((f) => (

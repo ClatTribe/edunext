@@ -46,6 +46,7 @@ const NAV_LINKS: Record<string, NavLink[]> = {
     { label: "IIM Cutoff", href: "/iim-cutoff" },
     { label: "CAT Predictor", href: "/cat-college-predictor" },
     { label: "MBA Forms", href: "/forms-and-deadlines/mba" },
+    { label: "Apply 2027", href: "/application-forms-2027" },
     { label: "Blogs", href: "/blogs" },
   ],
   preptribe: [

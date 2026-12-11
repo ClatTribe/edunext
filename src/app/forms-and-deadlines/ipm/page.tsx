@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PartnerCollegesSection from "../../../../components/partners/PartnerCollegesSection";
 import FormsPageClient from "../../../../components/forms-and-deadlines/FormsPageClient";
 import { ExamTab, TAB_SEO } from "../../../../components/forms-and-deadlines/constants";
 
@@ -77,6 +78,13 @@ export default function IPMFormsPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <PartnerCollegesSection
+        track={["IPM", "BBA"]}
+        placement="forms-ipm"
+        className="mb-10"
+        title="Apply now: IPM and BBA partner colleges for 2027"
+        intro="Integrated BBA + MBA and BBA programmes accepting 2027 applications. IIM IPMAT and JIPMAT dates are in the tracker below."
       />
       <FormsPageClient examTab={ExamTab.IPM} examLabel="IPM" />
     </>

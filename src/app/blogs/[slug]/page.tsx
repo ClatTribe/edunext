@@ -10,6 +10,7 @@ import Link from 'next/link';
 import { isMbaBlog, linkBSchools, MBA_BLOGS, MBA_HUBS } from '../../../../lib/mbaLinks';
 import CatScoreCta from '../../../../components/CatScoreCta';
 import FBBSPromoCard from '@/components/FBBSPromoCard';
+import PartnerCollegesSection from '../../../../components/partners/PartnerCollegesSection';
 
 interface BlogPageProps {
   params: Promise<{
@@ -81,6 +82,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
 
   // MBA cluster: link B-school mentions to their microsites and add related MBA links.
   const mba = isMbaBlog(slug, blog.tags);
+  const ug = /\b(BBA|IPM|IPMAT|JIPMAT|NPAT|integrated)\b/i.test((blog.tags || []).join(' ')) || /(^|-)(bba|ipm|ipmat|jipmat|npat|integrated)(-|$)/.test(slug);
   let schoolsInPost: { name: string; slug: string }[] = [];
   if (mba) {
     const linked = linkBSchools(contentHtml);
@@ -296,6 +298,16 @@ export default async function BlogPage({ params }: BlogPageProps) {
               )}
 
               {mba && <CatScoreCta placement="blog-bottom" className="mt-10" />}
+
+              {(mba || ug) && (
+                <PartnerCollegesSection
+                  track={ug ? ["IPM", "BBA"] : "MBA"}
+                  placement={ug ? "blog-bba-ipm" : "blog-mba"}
+                  limit={6}
+                  className="mt-10"
+                  title={ug ? "BBA and IPM applications open for 2027" : "MBA and PGDM applications open for 2027"}
+                />
+              )}
 
               {mba && (
                 <nav aria-label="More MBA guides" className="mt-6 p-6 rounded-xl border border-[rgba(245,158,11,0.15)] bg-[#0F172B]">

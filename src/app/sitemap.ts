@@ -20,6 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page('/cat-percentile-predictor', 0.95),
     page('/forms-and-deadlines/mba', 0.95, 'daily'),
     page('/mba-forms', 0.9, 'daily'),
+    page('/application-forms-2027', 0.95, 'daily'),
     page('/cat-admit-card', 0.9, 'daily'),
     page('/xat-score-calculator-2026', 0.9),
     page('/mba-colleges-by-cat-percentile', 0.9),
