@@ -2,7 +2,7 @@
 // CAT 2026 is on 29 Nov 2026; these pages target the 2027-29 MBA batch.
 // Well-known B-school short names (word-bounded)
 const B_SCHOOL_ACRONYM =
-  /\b(IIM|PGDM|MBA|B-?School|XLRI|SPJIMR|NMIMS|JBIMS|MDI|IMT|IMI|FORE|BIMTECH|TAPMI|IIFT|SIBM|SCMHRD|IRMA|MICA|SJMSoM|VGSoM|LIBA|KJSIM|JAGSoM|GIM|IFMR|XIM|XIMB|XIME|IBS|SIIB|NDIM|GLIM|LBSIM|FSM|FMS|SIMS|IILM|IFIM|VBS|Welingkar|SJMSOM|VGSOM|DoMS|DMS)\b/
+  /\b(IIM|ISB|PGDM|MBA|B-?School|XLRI|SPJIMR|NMIMS|JBIMS|MDI|IMT|IMI|FORE|BIMTECH|TAPMI|IIFT|SIBM|SCMHRD|IRMA|MICA|SJMSoM|VGSoM|LIBA|KJSIM|JAGSoM|GIM|IFMR|XIM|XIMB|XIME|IBS|SIIB|NDIM|GLIM|LBSIM|FSM|FMS|SIMS|IILM|IFIM|VBS|Welingkar|SJMSOM|VGSOM|DoMS|DMS)\b/
 
 const BUSINESS_NAME =
   /indian institute of management|masters.? union|shailesh j\.? mehta|vinod gupta school|department of management|business school|school of business|business academy|international business|business management|business administration|business studies|business economics/i

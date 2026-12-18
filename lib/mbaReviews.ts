@@ -12,6 +12,7 @@
 // ratings that come from real submitted reviews.
 
 import type { MbaFacts } from "./mbaFacts"
+import { PRIVATE_BSCHOOL_REVIEWS } from "./mbaReviewsPrivate"
 
 export interface ReviewSource {
   label: string
@@ -187,9 +188,9 @@ const MASTERS_UNION: MbaReview = {
   indexable: true,
 }
 
-export const EDITORIAL_REVIEWS: Record<string, MbaReview> = {
-  [MASTERS_UNION.slug]: MASTERS_UNION,
-}
+export const EDITORIAL_REVIEWS: Record<string, MbaReview> = Object.fromEntries(
+  [MASTERS_UNION, ...PRIVATE_BSCHOOL_REVIEWS].map((r) => [r.slug, r])
+)
 
 // ─── Data-backed review for every other B-school ────────────────────────────
 
