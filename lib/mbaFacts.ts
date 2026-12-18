@@ -279,7 +279,8 @@ export function buildMbaFaqs(f: MbaFacts, section: MbaSection): Faq[] {
     placement: ["pkg", "recruiters", "fee"],
     admission: ["exams", "selection", "fee", "cutoffWhen"],
     ranking: ["pkg", "exams", "where"],
-    reviews: ["pkg", "fee", "where"],
+    // The review page renders its own review FAQs (and FAQPage JSON-LD) from lib/mbaReviews.
+    reviews: [],
     contact: ["where", "exams"],
   }
   return order[section].map((k) => q[k]).filter((x): x is Faq => !!x)

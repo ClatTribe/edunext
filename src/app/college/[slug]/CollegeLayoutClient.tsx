@@ -72,7 +72,8 @@ export default function CollegeLayoutClient({ children, college }: CollegeLayout
       name: 'Reviews',
       path: '/reviews',
       icon: Star,
-      show: getSubData('reviews').length > 0
+      // B-schools always get a review page (verdict, ROI, pros and cons); others only with real ratings.
+      show: isBSchool || !!getSubData('reviews')?.aggregate_rating
     },
     {
       name: 'Contact',

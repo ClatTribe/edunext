@@ -1,6 +1,6 @@
 import { supabase } from '../../../../lib/supabase';
 import { NextRequest, NextResponse } from 'next/server';
-import { isIndexableCollege, isIndexableSection } from '../../../../lib/collegeIndexing';
+import { isIndexableCollege, isIndexableSection, hasData } from '../../../../lib/collegeIndexing';
 import { isManagementCollege } from '../../../../lib/collegeSeo';
 
 const baseUrl = 'https://www.getedunext.com';
@@ -56,8 +56,9 @@ export async function GET(
       // B-schools (the site's focus) rank above other colleges.
       const mba = isManagementCollege(college.slug, college.college_name);
 
-      // Main page + subpages that have data. ranking / reviews / contact are
-      // always noindex. (The old check used `courses`, which is the placeholder
+      // Main page + subpages that have data. ranking / contact are always
+      // noindex; reviews is listed for B-schools with fee or placement data
+      // (verdict, ROI, pros and cons from lib/mbaReviews.ts). (The old check used `courses`, which is the placeholder
       // "See Fees Section" on every row, so empty fee pages were all listed.)
       const activePaths = [
         { path: '', show: true },
@@ -65,6 +66,7 @@ export async function GET(
         { path: '/admission', show: isIndexableSection(college, 'admission') },
         { path: '/cutoff', show: isIndexableSection(college, 'cutoff') },
         { path: '/placement', show: isIndexableSection(college, 'placement') },
+        { path: '/reviews', show: mba && (hasData(college.fees) || hasData(college.placement)) },
       ].filter(item => item.show);
 
       return activePaths.map(({ path }) => {

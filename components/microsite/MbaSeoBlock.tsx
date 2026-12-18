@@ -8,6 +8,7 @@ import { isManagementCollege } from "../../lib/collegeSeo"
 import { getCollege, getSimilarBSchools } from "../../lib/collegeData"
 import { buildMbaFaqs, examList, getMbaFacts, CAT_2026_DATE, type MbaFacts, type MbaSection } from "../../lib/mbaFacts"
 import { MBA_BLOGS, MBA_HUBS } from "../../lib/mbaLinks"
+import { getMbaReview } from "../../lib/mbaReviews"
 import CatScoreCta, { catCalculatorUrl } from "../CatScoreCta"
 
 const SITE = "https://www.getedunext.com"
@@ -31,7 +32,7 @@ export function mbaHeading(f: MbaFacts, section: MbaSection): string {
     case "placement": return `${f.name} ${f.course} Placements 2026`
     case "admission": return `${f.name} ${f.course} Admission 2027`
     case "ranking": return `${f.name} ${f.course} Ranking 2026`
-    case "reviews": return `${f.name} ${f.course} Reviews`
+    case "reviews": return getMbaReview(f).h1
     case "contact": return `${f.name} Contact Details`
     default: return `${f.name}: ${f.course} Fees, Cutoff, Placements and Admission 2027`
   }
@@ -53,6 +54,9 @@ function intro(f: MbaFacts, section: MbaSection): string {
     case "placement":
       if (f.average || f.highest) s.push(`${f.name} reported${f.average ? ` an average package of ${f.average}` : ""}${f.average && f.highest ? " and" : ""}${f.highest ? ` a highest package of ${f.highest}` : ""}${f.placementLabel ? ` for ${f.placementLabel}` : ""}.`)
       if (f.recruiters.length >= 3) s.push(`Recruiters include ${f.recruiters.slice(0, 4).join(", ")}.`)
+      break
+    case "reviews":
+      s.push(`An honest, data-backed ${f.name} review for ${f.course} 2027-29 aspirants: placements, fees, ROI, pros and cons, and who should apply.`)
       break
     case "admission":
       s.push(`${f.name} admits ${f.course} students for 2027-29${exams ? ` through ${exams}` : ""}.`)
@@ -154,6 +158,11 @@ export default async function MbaSeoBlock({ slug, section }: { slug: string; sec
               ))}
             </tbody>
           </table>
+          {section !== "reviews" && (
+            <p className="mt-4 text-sm">
+              <Link href={`/college/${slug}/reviews`} className="text-amber-400 font-semibold hover:underline">{f.name} review: is it worth it? Pros, cons and ROI</Link>
+            </p>
+          )}
         </div>
       )}
 

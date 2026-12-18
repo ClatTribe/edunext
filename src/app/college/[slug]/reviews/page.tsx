@@ -1,42 +1,47 @@
 import React from "react"
 import MbaSeoBlock, { MbaHeading } from "../../../../../components/microsite/MbaSeoBlock"
-import { getMbaMetaFacts } from "../../../../../lib/collegeData"
+import MbaReview, { getReviewFor } from "../../../../../components/microsite/MbaReview"
 import { supabase } from "../../../../../lib/supabase"
+import { cleanLocation } from "../../../../../lib/collegeSeo"
 import ReviewsClient from "./ReviewsClient"
 import { collegeRobots } from "../../../../../lib/collegeIndexing"
 
-async function baseMetadata({ params }: { params: Promise<{ slug: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
+  const url = `https://www.getedunext.com/college/${slug}/reviews`
+
+  // B-schools: target "<name> review", "is <name> worth it", "<name> pros and cons".
+  const review = await getReviewFor(slug)
+  if (review) {
+    return {
+      title: review.title,
+      description: review.description,
+      alternates: { canonical: url },
+      openGraph: { title: review.title, description: review.description, url, type: "article" },
+      ...(review.indexable ? {} : { robots: { index: false, follow: true } }),
+    }
+  }
+
   const { data: college } = await supabase.from("college_microsites").select("college_name, location").eq("slug", slug).single()
-  
   if (!college) return { title: "Reviews | EduNext" }
+  // Non-B-school review tabs stay noindex (lib/collegeIndexing.ts).
+  const robots = await collegeRobots(slug, "reviews")
 
   const name = college.college_name
-  const location = college.location
-
+  const location = cleanLocation(college.location)
+  const description = `Student reviews and ratings for ${name}${location ? `, ${location}` : ""}: campus life, faculty and facilities.`
   return {
     title: `${name} Reviews & Ratings 2026`,
-    description: `Read authentic student reviews and ratings for ${name}, ${location}.`,
-    alternates: {
-      canonical: `https://www.getedunext.com/college/${slug}/reviews`
-    },
-    openGraph: {
-      title: `${name} Reviews & Ratings 2026`,
-      description: `Read authentic student reviews and ratings for ${name}, ${location}.`,
-    }
+    description,
+    alternates: { canonical: url },
+    openGraph: { title: `${name} Reviews & Ratings 2026`, description, url },
+    ...(robots ? { robots } : {}),
   }
 }
 
-// Adds noindex when this page has no real data (see lib/collegeIndexing.ts).
-export async function generateMetadata(props: { params: Promise<{ slug: string }> }) {
-  const { slug } = await props.params
-  const [meta, robots] = await Promise.all([baseMetadata(props), collegeRobots(slug, "reviews")])
-  return robots ? { ...meta, robots } : meta
-}
-
 export default async function ReviewsPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  
+  const { slug } = await params
+
   const { data: college } = await supabase
     .from("college_microsites")
     .select("*")
@@ -51,11 +56,19 @@ export default async function ReviewsPage({ params }: { params: Promise<{ slug: 
 
   const reviewsData = micrositeData?.reviews || college?.reviews
   const aggregateRating = reviewsData?.aggregate_rating
+  const review = await getReviewFor(slug)
 
   return (
     <>
       <MbaHeading slug={slug} section="reviews" />
-    <ReviewsClient aggregateRating={aggregateRating} />
+      {review ? (
+        <>
+          <MbaReview slug={slug} />
+          {aggregateRating && <div className="mt-8"><ReviewsClient aggregateRating={aggregateRating} /></div>}
+        </>
+      ) : (
+        <ReviewsClient aggregateRating={aggregateRating} />
+      )}
       <MbaSeoBlock slug={slug} section="reviews" />
     </>
   )

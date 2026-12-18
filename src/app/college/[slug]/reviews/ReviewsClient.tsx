@@ -1,8 +1,6 @@
 "use client"
-import React, { useState, useEffect } from "react"
-import { supabase } from "../../../../../lib/supabase"
-import { useParams } from "next/navigation"
-import { Star, Loader2, MessageSquare, TrendingUp, BarChart3 } from "lucide-react"
+import React from "react"
+import { Star, MessageSquare, BarChart3 } from "lucide-react"
 
 const accentColor = '#F59E0B'
 const borderColor = 'rgba(245, 158, 11, 0.15)'
@@ -63,41 +61,19 @@ export default function ReviewsClient({ aggregateRating }: ReviewsClientProps) {
                     {currentRating}<span className="text-2xl text-slate-600 ml-1">/{bestRating}</span>
                   </h2>
                   <p className="text-slate-400 text-[10px] font-bold uppercase tracking-widest mt-2">
-                    Verified feedback from <span className="text-white font-black">{reviewCount}</span> users
+                    Based on <span className="text-white font-black">{reviewCount}</span> ratings
                   </p>
                 </div>
               </div>
 
-              {/* Rating Distribution */}
-              <div className="space-y-3 bg-[#050818]/60 p-6 rounded-2xl border border-white/5 transition-all group-hover:bg-black/40">
-                {[5, 4, 3, 2, 1].map((stars) => {
-                  // Mock distribution logic based on your 75% bias for 5 stars
-                  const widthMap: Record<number, string> = { 5: '75%', 4: '15%', 3: '7%', 2: '2%', 1: '1%' }
-                  return (
-                    <div key={stars} className="group/bar flex items-center gap-4">
-                      <span className="text-[10px] font-black text-slate-500 w-5 group-hover/bar:text-amber-500 transition-colors">{stars}★</span>
-                      <div className="flex-1 h-1.5 bg-white/5 rounded-full overflow-hidden">
-                        <div 
-                          className="h-full rounded-full transition-all duration-1000" 
-                          style={{ 
-                            backgroundColor: accentColor,
-                            width: widthMap[stars]
-                          }}
-                        />
-                      </div>
-                    </div>
-                  )
-                })}
-              </div>
             </div>
           </div>
 
           {/* Quick Stats Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {[
               { label: 'Total Reviews', value: reviewCount, icon: MessageSquare },
               { label: 'Avg Rating', value: `${currentRating}/5`, icon: Star },
-              { label: 'Sentiment', value: 'Positive', icon: TrendingUp },
             ].map((item, idx) => (
               <div 
                 key={idx} 
