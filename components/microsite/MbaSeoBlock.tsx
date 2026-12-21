@@ -9,6 +9,7 @@ import { getCollege, getSimilarBSchools } from "../../lib/collegeData"
 import { buildMbaFaqs, examList, getMbaFacts, CAT_2026_DATE, type MbaFacts, type MbaSection } from "../../lib/mbaFacts"
 import { MBA_BLOGS, MBA_HUBS } from "../../lib/mbaLinks"
 import { getMbaReview } from "../../lib/mbaReviews"
+import { listsForCollege } from "../../lib/mbaTopLists"
 import CatScoreCta, { catCalculatorUrl } from "../CatScoreCta"
 
 const SITE = "https://www.getedunext.com"
@@ -104,6 +105,7 @@ export default async function MbaSeoBlock({ slug, section }: { slug: string; sec
   const faqs = buildMbaFaqs(f, section)
   const rows = factsRows(f)
   const similar = await getSimilarBSchools(slug, college.location || "")
+  const rankedIn = listsForCollege(slug)
   const path = section === "overview" ? "" : `/${section}`
   const url = `${SITE}/college/${slug}${path}`
   const subLink = section === "cutoff" || section === "overview" ? "placement" : "cutoff"
@@ -178,6 +180,22 @@ export default async function MbaSeoBlock({ slug, section }: { slug: string; sec
             ))}
           </div>
         </div>
+      )}
+
+      {rankedIn.length > 0 && (
+        <nav aria-label="Best MBA college lists" className="rounded-2xl border border-white/5 bg-[#0F172B] p-6">
+          <h2 className="text-xl font-bold text-white mb-4">Where {f.name} ranks</h2>
+          <ul className="space-y-2 text-sm">
+            {rankedIn.map(({ list, position }) => (
+              <li key={list.pageSlug}>
+                <span className="text-slate-400">No. {position} in </span>
+                <Link href={`/best-colleges/${list.pageSlug}`} className="text-amber-400 hover:underline">
+                  {list.place === "India" ? "Top MBA colleges in India" : `Best MBA colleges in ${list.place}`}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       )}
 
       {similar.length > 0 && (
