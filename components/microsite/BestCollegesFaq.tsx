@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import { motion } from "framer-motion"
 import { Plus, HelpCircle } from "lucide-react"
 import type { Faq } from "../../lib/bestCollegesContent"
 
@@ -38,20 +38,10 @@ export default function BestCollegesFaq({ faqs }: { faqs: Faq[] }) {
               </motion.span>
             </button>
 
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  key="content"
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.25, ease: "easeInOut" }}
-                  className="overflow-hidden"
-                >
-                  <p className="px-5 pb-5 pl-12 text-sm leading-relaxed text-slate-400">{f.a}</p>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {/* Answers stay in the DOM (hidden when closed) so search engines can read every one. */}
+            <div hidden={!isOpen}>
+              <p className="px-5 pb-5 pl-12 text-sm leading-relaxed text-slate-400">{f.a}</p>
+            </div>
           </div>
         )
       })}

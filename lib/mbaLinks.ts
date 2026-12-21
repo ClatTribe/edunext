@@ -153,7 +153,7 @@ export function linkBSchools(html: string, maxLinks = 25): { html: string; found
 
 /** Exam-wise MBA college lists (/best-colleges). Slugs checked in seo_pages on 9 Dec 2026. */
 export const MBA_EXAM_HUBS: NavLink[] = [
-  { href: "/best-colleges/mba-colleges", label: "Best MBA colleges in India" },
+  { href: "/best-colleges/mba-colleges", label: "Top MBA colleges in India" },
   { href: "/best-colleges/cat-colleges-for-mba", label: "MBA colleges accepting CAT" },
   { href: "/best-colleges/cmat-colleges-for-mba", label: "MBA colleges accepting CMAT" },
   { href: "/xat-score-calculator-2026", label: "XAT score calculator 2027" },
@@ -165,7 +165,7 @@ export const MBA_EXAM_HUBS: NavLink[] = [
 export const MBA_CITY_HUBS: NavLink[] = [
   "Delhi", "Mumbai", "Bangalore", "Pune", "Hyderabad", "Chennai", "Kolkata", "Gurgaon",
   "Noida", "Ahmedabad", "Jaipur", "Indore", "Lucknow", "Bhubaneswar",
-].map((c) => ({ href: `/best-colleges/mba-colleges-in-${c.toLowerCase()}`, label: `MBA colleges in ${c}` }))
+].map((c) => ({ href: `/best-colleges/mba-colleges-in-${c.toLowerCase()}`, label: `Best MBA colleges in ${c}` }))
 
 /** Top B-school microsites featured on the homepage. Slugs checked in college_microsites on 9 Dec 2026. */
 export const TOP_BSCHOOLS: NavLink[] = [

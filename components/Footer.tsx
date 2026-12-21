@@ -18,13 +18,14 @@ const FOOTER_COLUMNS: { title: string; links: { href: string; label: string }[] 
   {
     title: "MBA Colleges",
     links: [
-      { href: "/best-colleges/mba-colleges", label: "Best MBA Colleges in India" },
+      { href: "/best-colleges/mba-colleges", label: "Top MBA Colleges in India" },
       { href: "/best-colleges/cat-colleges-for-mba", label: "Colleges Accepting CAT" },
       { href: "/best-colleges/cmat-colleges-for-mba", label: "Colleges Accepting CMAT" },
       { href: "/mba-colleges-by-cat-percentile/70", label: "MBA Colleges by CAT Percentile" },
-      { href: "/best-colleges/mba-colleges-in-delhi", label: "MBA Colleges in Delhi" },
-      { href: "/best-colleges/mba-colleges-in-mumbai", label: "MBA Colleges in Mumbai" },
-      { href: "/best-colleges/mba-colleges-in-bangalore", label: "MBA Colleges in Bangalore" },
+      { href: "/best-colleges/mba-colleges-in-delhi", label: "Best MBA Colleges in Delhi" },
+      { href: "/best-colleges/mba-colleges-in-mumbai", label: "Best MBA Colleges in Mumbai" },
+      { href: "/best-colleges/mba-colleges-in-pune", label: "Best MBA Colleges in Pune" },
+      { href: "/best-colleges/mba-colleges-in-bangalore", label: "Best MBA Colleges in Bangalore" },
     ],
   },
   {

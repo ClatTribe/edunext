@@ -12,6 +12,8 @@ import {
   SITE, YEAR, type PageRow, type College,
   headingText, relatedLabel, metaTitle, isMismatchedPage, metaDescription, introText, overviewSection, buildFaqs,
 } from "../../../../lib/bestCollegesContent"
+import MbaTopList, { getTopMbaRows } from "../../../../components/microsite/MbaTopList"
+import { getTopMbaList, topListTitle, topListH1, topListDescription, topListIntro, topListFaqs, TOP_MBA_LISTS } from "../../../../lib/mbaTopLists"
 import { Star, ChevronRight, GraduationCap, Building2, Sparkles } from "lucide-react"
 
 const borderColor = "rgba(245, 158, 11, 0.15)"
@@ -52,9 +54,12 @@ export async function generateMetadata(
   const { slug } = await params
   const p = await getPage(slug)
   if (!p) return { title: "Colleges | EduNext" }
-  const title = metaTitle(p)
-  const description = metaDescription(p)
-  const canonical = `${SITE}/best-colleges/${slug}`
+  // Hand-checked MBA city/India lists override the generic copy; aliases
+  // (e.g. mba-colleges-in-india) point their canonical at the main page.
+  const top = getTopMbaList(slug)
+  const title = top ? topListTitle(top) : metaTitle(p)
+  const description = top ? topListDescription(top) : metaDescription(p)
+  const canonical = `${SITE}/best-colleges/${top ? top.pageSlug : slug}`
   return {
     title, description,
     alternates: { canonical },
@@ -71,7 +76,10 @@ export default async function BestCollegesPage(
   const p = await getPage(slug)
   if (!p) notFound()
 
-  const [colleges, related] = await Promise.all([getColleges(slug), getRelated(p)])
+  const top = getTopMbaList(slug)
+  const [colleges, related, topRows] = await Promise.all([
+    getColleges(slug), getRelated(p), top ? getTopMbaRows(top) : Promise.resolve([]),
+  ])
 
   const category = resolveCategory(p.course, p.exam)
   const ranked = sortByRanking(colleges, category)
@@ -88,15 +96,25 @@ export default async function BestCollegesPage(
 
   const topNames = ranked.map((c) => c.college_name).filter(Boolean)
   const overview = overviewSection(p, topNames)
-  const faqs = buildFaqs(p, ranked)
+  const faqs = top ? topListFaqs(top) : buildFaqs(p, ranked)
+  const h1Text = top ? topListH1(top) : headingText(p)
 
-  const itemListLd = {
-    "@context": "https://schema.org", "@type": "ItemList",
-    name: headingText(p), numberOfItems: ranked.length,
-    itemListElement: ranked.slice(0, 25).map((c, i) => ({
-      "@type": "ListItem", position: i + 1, url: `${SITE}/college/${c.slug}`, name: c.college_name,
-    })),
-  }
+  const itemListLd = top
+    ? {
+        "@context": "https://schema.org", "@type": "ItemList",
+        name: h1Text, numberOfItems: topRows.length,
+        itemListElement: topRows.map((r, i) => ({
+          "@type": "ListItem", position: i + 1, name: r.entry.name,
+          ...(r.href ? { url: `${SITE}${r.href}` } : {}),
+        })),
+      }
+    : {
+        "@context": "https://schema.org", "@type": "ItemList",
+        name: headingText(p), numberOfItems: ranked.length,
+        itemListElement: ranked.slice(0, 25).map((c, i) => ({
+          "@type": "ListItem", position: i + 1, url: `${SITE}/college/${c.slug}`, name: c.college_name,
+        })),
+      }
   const faqLd = {
     "@context": "https://schema.org", "@type": "FAQPage",
     mainEntity: faqs.map((f) => ({
@@ -108,7 +126,7 @@ export default async function BestCollegesPage(
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE },
       { "@type": "ListItem", position: 2, name: "Best Colleges", item: `${SITE}/best-colleges` },
-      { "@type": "ListItem", position: 3, name: headingText(p), item: `${SITE}/best-colleges/${slug}` },
+      { "@type": "ListItem", position: 3, name: h1Text, item: `${SITE}/best-colleges/${top ? top.pageSlug : slug}` },
     ],
   }
 
@@ -127,7 +145,7 @@ export default async function BestCollegesPage(
         <ChevronRight size={12} />
         <Link href="/find-colleges" className="hover:text-amber-400">Best Colleges</Link>
         <ChevronRight size={12} />
-        <span className="text-slate-300 normal-case tracking-normal">{headingText(p)}</span>
+        <span className="text-slate-300 normal-case tracking-normal">{h1Text}</span>
       </nav>
 
       <header className="mb-10">
@@ -135,6 +153,12 @@ export default async function BestCollegesPage(
           <div className="h-[1.5px] w-8 bg-amber-500" />
           <span className="text-[9px] font-bold uppercase tracking-[0.3em] text-amber-500">{p.college_count} verified colleges</span>
         </div>
+        {top ? (
+          <h1 className="text-3xl md:text-5xl font-black text-white uppercase tracking-tighter leading-[1.05]">
+            {top.place === "India" ? "Top" : "Best"} <span className="text-amber-500">MBA</span> Colleges in{" "}
+            <span className="text-amber-500">{top.place}</span> {YEAR + 1}
+          </h1>
+        ) : (
         <h1 className="text-3xl md:text-5xl font-black text-white uppercase tracking-tighter leading-[1.05]">
           Best{" "}
           {p.course && <span className="text-amber-500">{p.course} </span>}
@@ -143,15 +167,37 @@ export default async function BestCollegesPage(
           {p.exam && <> accepting <span className="text-amber-500">{p.exam}</span></>}{" "}
           {YEAR}
         </h1>
-        <p className="mt-5 max-w-3xl text-sm sm:text-base text-slate-400 leading-relaxed">{introText(p)}</p>
+        )}
+        <p className="mt-5 max-w-3xl text-sm sm:text-base text-slate-400 leading-relaxed">{top ? topListIntro(top) : introText(p)}</p>
       </header>
 
       <div className="flex flex-col lg:flex-row gap-8">
         <main className="flex-1 min-w-0">
+          {top && topRows.length > 0 && (
+            <>
+              <MbaTopList
+                rows={topRows}
+                heading={top.place === "India"
+                  ? `Top ${topRows.length} MBA colleges in India (NIRF 2025)`
+                  : `Top ${topRows.length} MBA colleges in ${top.area} ${YEAR + 1}`}
+              />
+              <div className="mb-12 space-y-4 rounded-2xl border bg-[#0F172B] p-6" style={{ borderColor }}>
+                <h2 className="text-base font-black text-white uppercase tracking-tight">
+                  {top.place === "India" ? "About the NIRF MBA ranking" : `Choosing an MBA college in ${top.place}`}
+                </h2>
+                {top.about.map((para, i) => (
+                  <p key={i} className="text-sm leading-relaxed text-slate-400">{para}</p>
+                ))}
+              </div>
+            </>
+          )}
+
           <div className="flex items-center gap-2 mb-5">
             <div className="h-[1.5px] w-6 bg-amber-500" />
             <h2 className="text-base font-black text-white uppercase tracking-tight">
-              Top {p.course ?? ""} colleges {p.city ? `in ${p.city}` : ""}
+              {top
+                ? `All ${p.college_count} MBA colleges ${top.place === "India" ? "in India" : `in ${p.city}`} on EduNext`
+                : <>Top {p.course ?? ""} colleges {p.city ? `in ${p.city}` : ""}</>}
             </h2>
           </div>
 
@@ -176,6 +222,8 @@ export default async function BestCollegesPage(
             <BestCollegesList colleges={listItems} />
           )}
 
+          {/* MBA city/India pages carry their own hand-written "about" section above */}
+          {!top && (
           <div className="mt-12">
             <div className="flex items-center gap-2 mb-5">
               <div className="h-[1.5px] w-6 bg-amber-500" />
@@ -187,6 +235,7 @@ export default async function BestCollegesPage(
               ))}
             </div>
           </div>
+          )}
 
           <div className="mt-12">
             <div className="flex items-center gap-2 mb-5">
@@ -195,6 +244,23 @@ export default async function BestCollegesPage(
             </div>
             <BestCollegesFaq faqs={faqs} />
           </div>
+
+          {top && (
+            <nav aria-label="Best MBA colleges by city" className="mt-12">
+              <div className="flex items-center gap-2 mb-5">
+                <div className="h-[1.5px] w-6 bg-amber-500" />
+                <h2 className="text-base font-black text-white uppercase tracking-tight">Best MBA colleges by city</h2>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {TOP_MBA_LISTS.filter((l) => l.pageSlug !== top.pageSlug).map((l) => (
+                  <Link key={l.pageSlug} href={`/best-colleges/${l.pageSlug}`}
+                    className="rounded-xl border border-amber-500/20 bg-amber-500/5 px-4 py-2 text-[11px] font-bold uppercase tracking-widest text-amber-400 transition-all hover:bg-amber-500/10 hover:border-amber-500/40">
+                    {l.place === "India" ? "Top MBA colleges in India" : `Best MBA colleges in ${l.place}`}
+                  </Link>
+                ))}
+              </div>
+            </nav>
+          )}
 
           {related.length > 0 && (
             <div className="mt-12">
