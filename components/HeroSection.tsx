@@ -528,7 +528,7 @@ const HeroSection: React.FC<{ courses?: any[] }> = ({ courses = [] }) => {
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md text-[#F59E0B] text-[10px] md:text-xs font-bold tracking-widest uppercase mb-6 md:mb-10 shadow-[0_0_20px_rgba(245,158,11,0.1)]"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-[#F59E0B] animate-pulse"></span>
-            Your #1 No-BS MBA Admissions Platform
+            <Link href="/mba-colleges-by-cat-percentile">CAT 2026 result is out: find your colleges →</Link>
           </motion.div>
 
           {/* Tagline Split Logic */}

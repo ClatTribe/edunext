@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import FormsPageClient from "../../../../components/forms-and-deadlines/FormsPageClient";
 import { ExamTab, TAB_SEO } from "../../../../components/forms-and-deadlines/constants";
-import CatScoreCta from "../../../../components/CatScoreCta"
+import CatResultShortlist from "../../../../components/CatResultShortlist"
+import { CAT_RESULT, openForms } from "../../../../lib/catResult2026"
 import FBBSPromoCard from '@/components/FBBSPromoCard';
 import PartnerCollegesSection from "../../../../components/partners/PartnerCollegesSection"
 
@@ -17,26 +18,35 @@ export const metadata: Metadata = {
   alternates: { canonical: URL },
 };
 
-const FAQS = [
-  {
-    q: "Which MBA application forms are open for the 2027-29 batch?",
-    a: "As of October 2026, forms are open at SPJIMR, IMI New Delhi, K J Somaiya, IMT Ghaziabad, BIMTECH, LBSIM, Great Lakes Gurgaon, NMIMS (via NMAT) and Symbiosis institutes (via SNAP), among others. The table above shows each school's last date and official apply link.",
-  },
-  {
-    q: "What is the last date to apply to SPJIMR for 2027-29?",
-    a: "SPJIMR's PGDM application deadline for the 2027-29 batch is 27 November 2026, per SPJIMR's own announcement. It accepts CAT 2026 and GMAT scores.",
-  },
-  {
-    q: "Should I apply to B-schools before the CAT 2026 result?",
-    a: "Yes. CAT 2026 is on 29 November 2026 and many private B-schools close their first round before results are announced. Apply to the schools whose last dates fall before results, then add more once you know your percentile.",
-  },
-  {
-    q: "Which MBA colleges can I get with 60 to 80 percentile in CAT?",
-    a: "Many good private B-schools in Delhi NCR, Mumbai, Pune and Bangalore admit students in the 60 to 85 percentile range. See EduNext's percentile-wise lists for indicative cutoffs.",
-  },
-];
+// Rebuilt daily so the open-form lists stay current.
+export const revalidate = 86400
+
+function buildFaqs() {
+  const open = openForms()
+  return [
+    {
+      q: "Which MBA application forms are still open after the CAT 2026 result?",
+      a: open.length
+        ? `Forms with a published last date that are still open: ${open.map((f) => `${f.name} (${f.lastDate})`).join(", ")}. Check each college's own site before you apply.`
+        : "The dated forms we track have closed. The list above shows colleges that have not published a closing date.",
+    },
+    {
+      q: "Do I need to fill a separate form if I have a CAT 2026 score?",
+      a: "Yes, for most colleges outside the IIMs. CAT gives you a score, but most private B-schools and the IITs shortlist only candidates who also fill their own application form.",
+    },
+    {
+      q: "What can I do if I missed the first-round MBA deadlines?",
+      a: "Apply to the colleges whose forms are still open. Several private B-schools have not published a closing date. XAT 2027 and CMAT 2027 scores are also accepted by many of the same colleges, if you registered for those exams.",
+    },
+    {
+      q: "Which MBA colleges can I get with 60 to 80 percentile in CAT?",
+      a: "Many private B-schools in Delhi NCR, Mumbai, Pune and Bangalore admit students in the 60 to 85 percentile range. See EduNext's percentile-wise lists for indicative cutoffs.",
+    },
+  ]
+}
 
 export default function MBAFormsPage() {
+  const FAQS = buildFaqs();
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -54,18 +64,17 @@ export default function MBAFormsPage() {
       />
       <FormsPageClient examTab={ExamTab.MBA} examLabel="MBA" />
 
-      <CatScoreCta placement="mba-forms-hub" className="mt-12 max-w-4xl" />
+      <CatResultShortlist placement="mba-forms-hub" className="mt-12 max-w-4xl" />
 
       <section className="mt-12 max-w-4xl text-slate-300 leading-relaxed">
         <h2 className="text-xl sm:text-2xl font-bold text-amber-400 mb-3">MBA application forms 2027: how to plan your applications</h2>
         <p className="mb-3">
-          CAT 2026 is on <strong>29 November 2026</strong>. Between now and the CAT result, most private B-schools open and close their
-          first-round applications for the 2027-29 batch. Students who wait for their percentile often miss these rounds. Use this page
-          to track every form&apos;s last date and apply on the official portal of each school.
+          The CAT 2026 result was declared on <strong>{CAT_RESULT.declaredOn}</strong>. Many first-round applications for the 2027-29
+          batch have closed, and the ones still open mostly close in January 2027. Use this page to track each form&apos;s last date and
+          apply on the official portal of each school.
         </p>
         <p className="mb-3">
-          Not sure where your score fits? Try the{" "}
-          <Link href="/cat-college-predictor" className="text-amber-400 underline">CAT College Predictor</Link>, or browse{" "}
+          Not sure where your score fits? Use the percentile tool above, or browse{" "}
           <Link href="/mba-colleges-by-cat-percentile/70" className="text-amber-400 underline">MBA colleges accepting 70 percentile</Link>,{" "}
           <Link href="/mba-colleges-by-cat-percentile/80" className="text-amber-400 underline">80 percentile</Link> and{" "}
           <Link href="/mba-colleges-by-cat-percentile/90" className="text-amber-400 underline">90 percentile</Link>.
@@ -86,7 +95,7 @@ export default function MBAFormsPage() {
           </div>
         ))}
         <p className="text-xs text-slate-500 mt-6">
-          Dates verified on official websites on 2 October 2026. Always confirm on the school&apos;s official site before applying.
+          Dates checked between 2 October and {CAT_RESULT.formsCheckedOn}. Always confirm on the school&apos;s official site before applying.
         </p>
       
       {/* FBBS Partnership Banner — EduNext Partner */}
