@@ -190,4 +190,4 @@ export const TOP_BSCHOOLS: NavLink[] = [
 ]
 
 /** CAT percentile landing pages (/mba-colleges-by-cat-percentile/[p]). */
-export const CAT_PERCENTILES = [50, 60, 65, 70, 75, 80, 85, 90, 95] as const
+export const CAT_PERCENTILES = [50, 60, 65, 70, 75, 80, 85, 90, 95, 97, 98, 99] as const

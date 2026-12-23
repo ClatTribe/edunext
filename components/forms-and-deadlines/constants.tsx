@@ -103,14 +103,20 @@ export const TAB_SEO: Record<ExamTab, TabSEO> = {
 
 export const FORMS_BY_TAB: Record<ExamTab, ExamFormEntry[]> = {
   // ━━━━━━━━━━ MBA / PGDM (2027-29 batch) ━━━━━━━━━━
-  // Dates verified on official sites on 2 Oct 2026. "To be announced" = form open, no closing date published.
+  // Dates verified on official sites on 2 Oct 2026; TAPMI, GIM, KSOM, Christ, IIT Delhi and IIT Kharagpur on 23 Dec 2026.
+  // MDI and FORE closing dates are from Careers360. "To be announced" = form open, no closing date published.
   [ExamTab.MBA]: [
     { name: "NMIMS MBA (via NMAT)", startDate: "Currently Open", endDate: "Oct 10, 2026", link: "https://nmat.nmims.edu/", status: "Open", courses: "MBA 2027 intake, Mumbai / Bengaluru / Navi Mumbai / Hyderabad / Indore | Accepts: NMAT" },
     { name: "SNAP 2026 (SIBM, SCMHRD, SIIB and Symbiosis institutes)", startDate: "Currently Open", endDate: "Nov 25, 2026", link: "https://www.snaptest.org/", status: "Open", courses: "MBA 2027-29 | Tests on 13, 19 and 26 Dec 2026 | Accepts: SNAP" },
     { name: "SPJIMR Mumbai", startDate: "Currently Open", endDate: "Nov 27, 2026", link: "https://pgdmadmissions.spjimr.org/", status: "Open", courses: "PGDM & PGDM (BM) 2027-29 | Accepts: CAT 2026 / GMAT" },
     { name: "IMI New Delhi", startDate: "Currently Open", endDate: "Dec 19, 2026", link: "https://admission.imi.edu/delhi/", status: "Open", courses: "PGDM 2027-29 | Accepts: CAT 2026 / XAT 2027 / GMAT" },
+    { name: "TAPMI, Manipal", startDate: "Currently Open", endDate: "Dec 31, 2026", link: "https://www.tapmi.edu.in/admissions/", status: "Open", courses: "MBA 2027-29 | Accepts: CAT 2026 / XAT 2027 / GMAT, and NMAT for selected programmes" },
+    { name: "Goa Institute of Management (GIM)", startDate: "Currently Open", endDate: "Jan 4, 2027", link: "https://admissions.gim.ac.in/", status: "Open", courses: "PGDM 2027-29 | Accepts: CAT 2026 / XAT 2027 / GMAT" },
+    { name: "KIIT School of Management (KSOM), Bhubaneswar", startDate: "Currently Open", endDate: "Jan 20, 2027", link: "https://ksom.ac.in/programs/mba-full-time/apply/", status: "Open", courses: "MBA 2027-29 | Last date for CAT / XAT / CMAT / MAT / GMAT / ATMA applicants (KIITEE Management: Jan 4)" },
     { name: "K J Somaiya Institute of Management, Mumbai", startDate: "Currently Open", endDate: "Jan 20, 2027", link: "https://applykjsim.somaiya.edu/", status: "Open", courses: "MBA 2027-29 | Accepts: CAT 2026 / XAT 2027 / GMAT / NMAT / CMAT 2027" },
     { name: "Christ University, Bengaluru (MBA)", startDate: "Currently Open", endDate: "Jan 24, 2027", link: "https://christuniversity.in/admission/2027-mba-admission-process", status: "Open", courses: "MBA 2027 | Session I deadline" },
+    { name: "DMS, IIT Delhi", startDate: "Currently Open", endDate: "Jan 25, 2027", link: "https://dms.iitd.ac.in/", status: "Open", courses: "MBA 2027-29 | Accepts: CAT 2026" },
+    { name: "VGSoM, IIT Kharagpur", startDate: "Dec 24, 2026", endDate: "Jan 31, 2027", link: "https://som.iitkgp.ac.in/MBA/", status: "Open", courses: "MBA 2027-29 | Accepts: CAT 2026" },
     { name: "IMT Ghaziabad", startDate: "Currently Open", endDate: "To be announced", link: "https://admissions.imt.edu", status: "Open", courses: "PGDM 2027-29 | Accepts: CAT 2026 / XAT 2027 / GMAT" },
     { name: "BIMTECH, Greater Noida", startDate: "Currently Open", endDate: "To be announced", link: "https://online.admissions.bimtech.ac.in/", status: "Open", courses: "PGDM 2027-29 | Accepts: CAT 2026 / XAT 2027 / GMAT / CMAT 2027" },
     { name: "LBSIM, New Delhi", startDate: "Currently Open", endDate: "To be announced", link: "https://forms.lbsim.ac.in/pgdm-application-form-2027", status: "Open", courses: "PGDM 2027-29 | Lower application fee till 15 Nov 2026 | Accepts: CAT / XAT / GMAT" },
@@ -122,8 +128,8 @@ export const FORMS_BY_TAB: Record<ExamTab, ExamFormEntry[]> = {
     { name: "Alliance School of Business, Bengaluru", startDate: "Currently Open", endDate: "To be announced", link: "https://apply.alliance.edu.in/", status: "Open", courses: "MBA 2027" },
     { name: "PES University, Bengaluru (MBA)", startDate: "Currently Open", endDate: "To be announced", link: "https://admissions.pes.edu/", status: "Open", courses: "MBA | Accepts: PES test / MAT / CAT / CMAT / ATMA / NMAT / GMAT" },
     { name: "Jaipuria Institute of Management, Noida", startDate: "Currently Open", endDate: "To be announced", link: "https://apply.jaipuria.ac.in/", status: "Open", courses: "PGDM 2027-29" },
-    { name: "MDI Gurgaon", startDate: "Expected Oct-Nov 2026", endDate: "Last year: Nov 28, 2025", link: "https://admissions.mdi.ac.in", status: "Coming Soon", courses: "PGDM 2027-29 | Accepts: CAT 2026" },
-    { name: "FORE School of Management, New Delhi", startDate: "To be announced", endDate: "To be announced", link: "https://www.fsm.ac.in/admissions-in-pgdm", status: "Coming Soon", courses: "PGDM 2027-29 | Accepts: CAT / XAT / GMAT" },
+    { name: "MDI Gurgaon", startDate: "Closed", endDate: "Nov 28, 2026", link: "https://admissions.mdi.ac.in", status: "Closed", courses: "PGDM 2027-29 | Accepts: CAT 2026" },
+    { name: "FORE School of Management, New Delhi", startDate: "Closed", endDate: "Dec 15, 2026", link: "https://www.fsm.ac.in/admissions-in-pgdm", status: "Closed", courses: "PGDM 2027-29 | Accepts: CAT / XAT / GMAT" },
   ],
 
   // ━━━━━━━━━━ JEE / ENGINEERING ━━━━━━━━━━

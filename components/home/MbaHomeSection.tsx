@@ -2,6 +2,7 @@
 // exam-wise and city-wise college lists and top B-schools, so Google sees the
 // MBA cluster as the core of the site.
 import Link from "next/link"
+import CatResultShortlist from "../CatResultShortlist"
 import PartnerCollegesSection from "../partners/PartnerCollegesSection"
 import { CAT_PERCENTILES, MBA_BLOGS, MBA_CITY_HUBS, MBA_EXAM_HUBS, MBA_HUBS, TOP_BSCHOOLS, type NavLink } from "../../lib/mbaLinks"
 
@@ -49,6 +50,8 @@ export default function MbaHomeSection() {
           percentile, your chances of a call and the colleges that fit your score for the 2027-29 batch.
         </p>
 
+        <CatResultShortlist placement="home" className="mt-10" />
+
         <div className="mt-12 grid gap-12">
           <PartnerCollegesSection
             track="MBA"
@@ -83,7 +86,7 @@ export default function MbaHomeSection() {
           <div>
             <h3 className="text-xl font-bold text-white mb-4">MBA colleges by CAT percentile</h3>
             <LinkGrid
-              cols="grid-cols-3 sm:grid-cols-5 lg:grid-cols-9"
+              cols="grid-cols-3 sm:grid-cols-4 lg:grid-cols-6"
               links={CAT_PERCENTILES.map((p) => ({ href: `/mba-colleges-by-cat-percentile/${p}`, label: `${p} percentile` }))}
             />
           </div>
