@@ -217,7 +217,7 @@ export default function CollegeLayoutClient({ children, college }: CollegeLayout
 
           <aside className="w-full lg:w-[350px] shrink-0">
             <div>
-              <div className="hidden lg:block">
+              <div id="enquire" className="scroll-mt-36">
                 <CollegeEnquiryForm 
                   collegeName={college.college_name} 
                   pageSource={`/college/${slug}`} 
@@ -232,6 +232,14 @@ export default function CollegeLayoutClient({ children, college }: CollegeLayout
             </div>
           </aside>
         </div>
+      </div>
+
+      {/* Mobile: keeps the enquiry form one tap away on long tables */}
+      <div className="h-20 lg:hidden" />
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#0a0a0f]/95 p-3 backdrop-blur lg:hidden">
+        <a href="#enquire" className="block rounded-lg bg-amber-500 py-3 text-center text-sm font-bold text-black">
+          Get free admission help
+        </a>
       </div>
 
       <style jsx global>{`
