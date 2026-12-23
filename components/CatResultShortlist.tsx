@@ -1,7 +1,7 @@
 "use client"
-// "Colleges for my CAT percentile": shows the shortlist straight away, then
-// offers a counsellor call. Leads go to microsite_form with course "MBA", so
-// they appear with the rest of the MBA leads; the score and category are in
+// "Colleges for my CAT percentile": asks for a name and mobile number, saves the
+// lead, then shows the shortlist. Leads go to microsite_form with course "MBA",
+// so they appear with the rest of the MBA leads; the score and category are in
 // page_source.
 import Link from "next/link"
 import { useState } from "react"
@@ -10,6 +10,8 @@ import { IIM_CATEGORIES, type IimCategory } from "../lib/iimCutoffs"
 import { supabase } from "../lib/supabase"
 
 const LEAD_SOURCE = "CAT 2026 result shortlist"
+/** EduNext number from the contact page. */
+const WHATSAPP = "918299470392"
 
 const input =
   "mt-1 w-full rounded-lg border border-white/15 bg-[#0a0a0f] px-3 py-2.5 text-base text-white placeholder:text-slate-500 focus:border-amber-400 focus:outline-none"
@@ -22,55 +24,52 @@ function cleanPhone(raw: string): string | null {
   return /^[6-9]\d{9}$/.test(digits) ? digits : null
 }
 
-export default function CatResultShortlist({ placement, className = "" }: { placement: string; className?: string }) {
-  const [percentile, setPercentile] = useState("")
+export default function CatResultShortlist({
+  placement,
+  defaultPercentile,
+  className = "",
+}: {
+  placement: string
+  /** Prefills the score on a percentile page. */
+  defaultPercentile?: number
+  className?: string
+}) {
+  const [percentile, setPercentile] = useState(defaultPercentile ? String(defaultPercentile) : "")
   const [category, setCategory] = useState<IimCategory>("General")
-  const [scoreError, setScoreError] = useState("")
-  const [result, setResult] = useState<{ score: number; category: IimCategory; list: Shortlist } | null>(null)
-
   const [name, setName] = useState("")
   const [phone, setPhone] = useState("")
-  const [leadError, setLeadError] = useState("")
-  const [leadState, setLeadState] = useState<"idle" | "saving" | "done">("idle")
+  const [error, setError] = useState("")
+  const [saving, setSaving] = useState(false)
+  /** Phone number already saved from this form, so changing the score does not add a second lead. */
+  const [savedPhone, setSavedPhone] = useState("")
+  const [result, setResult] = useState<{ score: number; category: IimCategory; list: Shortlist } | null>(null)
 
-  function showShortlist(e: React.FormEvent) {
+  async function submit(e: React.FormEvent) {
     e.preventDefault()
     const score = Number(percentile)
-    if (!percentile.trim() || !(score >= 0 && score <= 100)) {
-      setScoreError("Enter your overall percentile, between 0 and 100.")
-      return
-    }
-    setScoreError("")
-    setResult({ score, category, list: shortlistFor(score, category) })
-    window.gtag?.("event", "cat_shortlist_view", { placement })
-  }
-
-  async function requestCall(e: React.FormEvent) {
-    e.preventDefault()
-    if (!result) return
     const contact = cleanPhone(phone)
-    if (name.trim().length < 2 || !contact) {
-      setLeadError(!contact ? "Enter a valid 10-digit mobile number." : "Enter your name.")
-      return
+    if (!percentile.trim() || !(score >= 0 && score <= 100)) return setError("Enter your overall percentile, between 0 and 100.")
+    if (name.trim().length < 2) return setError("Enter your name.")
+    if (!contact) return setError("Enter a valid 10-digit mobile number.")
+    setError("")
+
+    if (contact !== savedPhone) {
+      setSaving(true)
+      const { error: saveError } = await supabase.from("microsite_form").insert([
+        {
+          college_name: LEAD_SOURCE,
+          page_source: `${window.location.pathname} | ${placement} | CAT ${score} percentile | ${category}`,
+          name: name.trim(),
+          contact_number: contact,
+          course: "MBA",
+        },
+      ])
+      setSaving(false)
+      if (saveError) return setError("We could not save your details. Please try again.")
+      setSavedPhone(contact)
+      window.gtag?.("event", "generate_lead", { placement, lead_source: LEAD_SOURCE })
     }
-    setLeadError("")
-    setLeadState("saving")
-    const { error } = await supabase.from("microsite_form").insert([
-      {
-        college_name: LEAD_SOURCE,
-        page_source: `${window.location.pathname} | ${placement} | CAT ${result.score} percentile | ${result.category}`,
-        name: name.trim(),
-        contact_number: contact,
-        course: "MBA",
-      },
-    ])
-    if (error) {
-      setLeadState("idle")
-      setLeadError("We could not save your details. Please try again.")
-      return
-    }
-    setLeadState("done")
-    window.gtag?.("event", "generate_lead", { placement, lead_source: LEAD_SOURCE })
+    setResult({ score, category, list: shortlistFor(score, category) })
   }
 
   const list = result?.list
@@ -81,34 +80,51 @@ export default function CatResultShortlist({ placement, className = "" }: { plac
       className={`scroll-mt-24 rounded-2xl border border-amber-400/40 bg-[#0F172B] p-5 sm:p-7 ${className}`}
     >
       <h2 className="text-xl font-bold text-white sm:text-2xl">Which MBA colleges can you get with your CAT 2026 score?</h2>
-      <p className="mt-1 text-sm text-slate-400">Enter your overall percentile. The list is free and needs no sign-up.</p>
+      <p className="mt-1 text-sm text-slate-400">
+        Get your IIM and B-school list, the forms you can still fill, and a free call from an EduNext counsellor.
+      </p>
 
-      <form onSubmit={showShortlist} noValidate className="mt-4 grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
-        <label className="text-sm text-slate-300">
-          Overall percentile
-          <input
-            className={input}
-            type="number"
-            inputMode="decimal"
-            min="0"
-            max="100"
-            step="0.01"
-            placeholder="e.g. 87.45"
-            value={percentile}
-            onChange={(e) => setPercentile(e.target.value)}
-          />
-        </label>
-        <label className="text-sm text-slate-300">
-          Category
-          <select className={input} value={category} onChange={(e) => setCategory(e.target.value as IimCategory)}>
-            {IIM_CATEGORIES.map((c) => (
-              <option key={c}>{c}</option>
-            ))}
-          </select>
-        </label>
-        <button type="submit" className={button}>Show my colleges</button>
+      <form onSubmit={submit} noValidate className="mt-4">
+        <div className="grid gap-3 sm:grid-cols-2">
+          <label className="text-sm text-slate-300">
+            Overall percentile
+            <input
+              className={input}
+              type="number"
+              inputMode="decimal"
+              min="0"
+              max="100"
+              step="0.01"
+              placeholder="e.g. 87.45"
+              value={percentile}
+              onChange={(e) => setPercentile(e.target.value)}
+            />
+          </label>
+          <label className="text-sm text-slate-300">
+            Category
+            <select className={input} value={category} onChange={(e) => setCategory(e.target.value as IimCategory)}>
+              {IIM_CATEGORIES.map((c) => (
+                <option key={c}>{c}</option>
+              ))}
+            </select>
+          </label>
+          <label className="text-sm text-slate-300">
+            Name
+            <input className={input} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
+          </label>
+          <label className="text-sm text-slate-300">
+            Mobile number
+            <input className={input} type="tel" autoComplete="tel" placeholder="10-digit number" value={phone} onChange={(e) => setPhone(e.target.value)} />
+          </label>
+        </div>
+        {error && <p role="alert" className="mt-3 text-sm text-red-400">{error}</p>}
+        <button type="submit" disabled={saving} className={`${button} mt-4 w-full sm:w-auto`}>
+          {saving ? "Saving..." : result ? "Update my colleges" : "Show my colleges"}
+        </button>
+        <p className="mt-2 text-xs text-slate-500">
+          By submitting, you agree to be contacted by EduNext about MBA admissions. We may earn a fee if you join a partner college.
+        </p>
       </form>
-      {scoreError && <p role="alert" className="mt-2 text-sm text-red-400">{scoreError}</p>}
 
       {result && list && (
         <div className="mt-6 border-t border-white/10 pt-6" aria-live="polite">
@@ -181,33 +197,17 @@ export default function CatResultShortlist({ placement, className = "" }: { plac
           )}
 
           <div className="mt-6 rounded-xl border border-amber-400/30 bg-amber-400/5 p-4">
-            {leadState === "done" ? (
-              <p role="status" className="font-semibold text-emerald-400">
-                Thank you. A counsellor will call you about colleges for {result.score} percentile.
-              </p>
-            ) : (
-              <form onSubmit={requestCall} noValidate>
-                <h3 className="font-bold text-white">Want help choosing where to apply?</h3>
-                <p className="mt-1 text-sm text-slate-400">Get a free call from an EduNext counsellor about your score, budget and city.</p>
-                <div className="mt-3 grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
-                  <label className="text-sm text-slate-300">
-                    Name
-                    <input className={input} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
-                  </label>
-                  <label className="text-sm text-slate-300">
-                    Mobile number
-                    <input className={input} type="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
-                  </label>
-                  <button type="submit" disabled={leadState === "saving"} className={button}>
-                    {leadState === "saving" ? "Saving..." : "Request a free call"}
-                  </button>
-                </div>
-                {leadError && <p role="alert" className="mt-2 text-sm text-red-400">{leadError}</p>}
-                <p className="mt-2 text-xs text-slate-500">
-                  By submitting, you agree to be contacted by EduNext about MBA admissions. We may earn a fee if you join a partner college.
-                </p>
-              </form>
-            )}
+            <p role="status" className="font-semibold text-emerald-400">
+              Thank you, {name.trim()}. A counsellor will call you about colleges for {result.score} percentile.
+            </p>
+            <a
+              href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Hi, I scored ${result.score} percentile in CAT 2026 (${result.category}). Please help me choose MBA colleges.`)}`}
+              target="_blank"
+              rel="noopener"
+              className="mt-3 inline-block rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-500"
+            >
+              Chat now on WhatsApp
+            </a>
           </div>
         </div>
       )}

@@ -4,7 +4,6 @@ import { getMbaMetaFacts } from "../../../../lib/collegeData"
 import Link from "next/link"
 import { supabase } from "../../../../lib/supabase"
 import { mbaMeta, cleanLocation } from "../../../../lib/collegeSeo"
-import CollegeEnquiryForm from "../../../../components/microsite/CollegeEnquiryForm"
 import {
   Loader2, Eye, Target, Phone, Globe, GraduationCap,
   MapPin, ArrowUpRight, BarChart3, Wallet, Award,
@@ -349,14 +348,6 @@ export default async function CollegeOverviewPage({ params }: { params: Promise<
                 url={college?.url}
               />
             </div>
-          </div>
-          
-          <div className="block lg:hidden w-full">
-            <CollegeEnquiryForm 
-              collegeName={college.college_name} 
-              pageSource={`/college/${slug}`} 
-              pdfUrl={college.pdf_url}
-            />
           </div>
         </section>
       )}

@@ -129,66 +129,19 @@ const CollegePredictor: React.FC = () => {
   const [searched, setSearched] = useState(false);
   const [isDataSaved, setIsDataSaved] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [recordId, setRecordId] = useState<string>('');
   const [errors, setErrors] = useState<{name?: string, phone?: string, percentile?: string}>({});
 
   // Load saved data from localStorage on mount
   useEffect(() => {
     const savedPhone = localStorage.getItem('cat_predictor_phone');
     const savedName = localStorage.getItem('cat_predictor_name');
-    const savedRecordId = localStorage.getItem('cat_predictor_record_id');
-    
-    if (savedPhone && savedName && savedRecordId) {
+
+    if (savedPhone && savedName) {
       setPhone(savedPhone);
       setName(savedName);
-      setRecordId(savedRecordId);
       setIsDataSaved(true);
     }
   }, []);
-
-  // Check if user has already saved data based on phone number
-  useEffect(() => {
-    const checkExistingData = async () => {
-      if (!phone || phone.length !== 10) return;
-      if (isDataSaved) return; // Don't check if already loaded from localStorage
-
-      try {
-        const { data, error } = await supabase
-          .from('cat_predictor_data')
-          .select('*')
-          .eq('phone', phone.trim())
-          .single();
-
-        if (error && error.code !== 'PGRST116') {
-          console.error('Error checking existing data:', error);
-          return;
-        }
-
-        if (data) {
-          setIsDataSaved(true);
-          setName(data.name || '');
-          setRecordId(data.id);
-          
-          // Save to localStorage for persistence
-          localStorage.setItem('cat_predictor_phone', phone.trim());
-          localStorage.setItem('cat_predictor_name', data.name || '');
-          localStorage.setItem('cat_predictor_record_id', data.id);
-          
-          if (data.percentile) {
-            setPercentile(data.percentile.toString());
-            setCurrentPercentile(data.percentile.toString());
-          }
-        }
-      } catch (error) {
-        console.error('Error checking existing data:', error);
-      }
-    };
-
-    // Only check when phone is complete (10 digits)
-    if (phone.length === 10) {
-      checkExistingData();
-    }
-  }, [phone, isDataSaved]);
 
   const validateForm = () => {
     const newErrors: {name?: string, phone?: string, percentile?: string} = {};
@@ -225,48 +178,28 @@ const CollegePredictor: React.FC = () => {
     setSearched(false);
 
     try {
-      // If data not saved yet, save it to database
-      if (!isDataSaved) {
-        const { data, error } = await supabase
-          .from('cat_predictor_data')
-          .insert({
-            name: name.trim(),
-            phone: phone.trim(),
-            percentile: parseFloat(percentile),
-            submitted_at: new Date().toISOString()
-          })
-          .select()
-          .single();
+      // Saves a new lead, or updates the percentile if this phone is already saved.
+      // The table is not readable with the public key, so the function returns nothing.
+      const { error } = await supabase.rpc('save_cat_predictor_lead', {
+        p_name: name.trim(),
+        p_phone: phone.trim(),
+        p_percentile: parseFloat(percentile),
+      });
 
-        if (error) {
-          console.error('Submission error:', error);
-          alert(`Submission failed: ${error.message || 'Please try again'}`);
+      if (error) {
+        console.error('Submission error:', error);
+        // A first-time lead must be saved; a repeat search can still show results.
+        if (!isDataSaved) {
+          alert('Submission failed. Please try again.');
           setIsSubmitting(false);
           return;
         }
-
+      } else {
         setIsDataSaved(true);
-        setRecordId(data.id);
-        
-        // Save to localStorage for persistence across refreshes
         localStorage.setItem('cat_predictor_phone', phone.trim());
         localStorage.setItem('cat_predictor_name', name.trim());
-        localStorage.setItem('cat_predictor_record_id', data.id);
-      } else {
-        // Update only percentile if data already exists
-        const { error } = await supabase
-          .from('cat_predictor_data')
-          .update({
-            percentile: parseFloat(percentile),
-            updated_at: new Date().toISOString()
-          })
-          .eq('id', recordId);
-
-        if (error) {
-          console.error('Update error:', error);
-        }
       }
-      
+
       // Always update current percentile for fresh search
       setCurrentPercentile(percentile);
 

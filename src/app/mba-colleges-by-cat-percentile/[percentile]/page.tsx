@@ -88,7 +88,7 @@ export default async function PercentilePage({ params }: { params: Promise<{ per
         and many schools also weigh sectional scores, academics and work experience, so use this as a shortlist, not a guarantee.
       </p>
 
-      <CatResultShortlist placement={`percentile-${p}`} className="mt-6" />
+      <CatResultShortlist key={p} defaultPercentile={p} placement={`percentile-${p}`} className="mt-6" />
 
       <div className="mt-6 flex flex-wrap gap-2">
         {CAT_PERCENTILES.map((q) => (
