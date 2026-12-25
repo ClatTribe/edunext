@@ -5,6 +5,7 @@ import { ExamTab, TAB_SEO } from "../../../../components/forms-and-deadlines/con
 import CatResultShortlist from "../../../../components/CatResultShortlist"
 import { CAT_RESULT, openForms } from "../../../../lib/catResult2026"
 import FBBSPromoCard from '@/components/FBBSPromoCard';
+import ScalerPromoCard from '@/components/ScalerPromoCard';
 import PartnerCollegesSection from "../../../../components/partners/PartnerCollegesSection"
 
 const seo = TAB_SEO[ExamTab.MBA];
@@ -100,6 +101,7 @@ export default function MBAFormsPage() {
       
       {/* FBBS Partnership Banner — EduNext Partner */}
       <FBBSPromoCard />
+      <ScalerPromoCard />
 </section>
     </>
   );

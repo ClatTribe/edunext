@@ -2,6 +2,7 @@
 import React from "react"
 import DefaultLayout from "../defaultLayout" 
 import FBBSPromoCard from '@/components/FBBSPromoCard';
+import ScalerPromoCard from '@/components/ScalerPromoCard';
 import {
   GraduationCap,
   Sparkles,
@@ -263,6 +264,7 @@ const ApplicationDeadlinesPage: React.FC = () => {
         
       {/* FBBS Partnership Banner */}
       <FBBSPromoCard />
+      <ScalerPromoCard />
 </div>
       </div>
     </DefaultLayout>

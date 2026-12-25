@@ -1,6 +1,7 @@
 import Link from "next/link"
 import type { Metadata } from "next"
 import FBBSPromoCard from "@/components/FBBSPromoCard"
+import ScalerPromoCard from "@/components/ScalerPromoCard"
 import CatResultShortlist from "../../../components/CatResultShortlist"
 import OpenMbaForms from "../../../components/OpenMbaForms"
 import { CAT_RESULT } from "../../../lib/catResult2026"
@@ -62,6 +63,7 @@ export default function PercentileIndex() {
       </ul>
       <div className="mt-12">
         <FBBSPromoCard />
+        <ScalerPromoCard />
       </div>
     </div>
   )

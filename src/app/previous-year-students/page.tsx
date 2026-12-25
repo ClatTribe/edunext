@@ -5,6 +5,7 @@ import { supabase } from '../../../lib/supabase';
 import DefaultLayout from '../defaultLayout';
 import Pagination from '../../../components/CourseFinder/Pagination';
 import FBBSPromoCard from '@/components/FBBSPromoCard';
+import ScalerPromoCard from '@/components/ScalerPromoCard';
 
 interface TestScore {
   exam: string;
@@ -566,6 +567,7 @@ const AdmitFinder: React.FC = () => {
       </div>
       {/* FBBS Partnership Banner — EduNext Partner */}
       <FBBSPromoCard />
+      <ScalerPromoCard />
     </DefaultLayout>
   );
 };

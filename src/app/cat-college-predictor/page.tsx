@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import CATCollegePredictor from '../../../components/CATCollegePredictor';
 import FBBSPromoCard from '@/components/FBBSPromoCard';
+import ScalerPromoCard from '@/components/ScalerPromoCard';
 
 export const metadata: Metadata = {
   title: 'CAT College Predictor 2026 | Which B-Schools Can You Get at Your Percentile?',
@@ -16,8 +17,12 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <CATCollegePredictor />;
-      {/* FBBS Partnership Banner */}
+  return (
+    <>
+      <CATCollegePredictor />
+      {/* Partner banners */}
       <FBBSPromoCard />
-
+      <ScalerPromoCard />
+    </>
+  );
 }

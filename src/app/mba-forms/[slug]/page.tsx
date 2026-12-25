@@ -5,6 +5,7 @@ import { supabase } from "../../../../lib/supabase"
 import { getPartner, getFormRow, isLive } from "../../../../lib/mbaForms"
 import CatScoreCta from "../../../../components/CatScoreCta"
 import FBBSPromoCard from '@/components/FBBSPromoCard';
+import ScalerPromoCard from '@/components/ScalerPromoCard';
 
 const SITE = "https://www.getedunext.com"
 export const revalidate = 3600
@@ -106,6 +107,8 @@ export default async function MbaFormPage({ params }: { params: Promise<{ slug: 
       <FBBSPromoCard />
 </div>
       )}
+
+      <ScalerPromoCard />
 
       <p className="mt-10 text-xs text-slate-500">EduNext links only to official application portals. Confirm dates on the school&apos;s website before applying.</p>
     </div>

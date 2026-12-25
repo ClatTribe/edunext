@@ -4,6 +4,7 @@ import IimCutoffTable from "./IimCutoffTable"
 import { IIM_CUTOFFS, IIM_CUTOFF_UPDATED } from "../../../lib/iimCutoffs"
 import CatScoreCta from "../../../components/CatScoreCta"
 import FBBSPromoCard from '@/components/FBBSPromoCard';
+import ScalerPromoCard from '@/components/ScalerPromoCard';
 
 const URL = "https://www.getedunext.com/iim-cutoff"
 export const revalidate = 86400
@@ -155,6 +156,8 @@ export default function IimCutoffPage() {
       <FBBSPromoCard />
 </div>
       ))}
+
+      <ScalerPromoCard />
 
       <p className="mt-8 text-xs text-slate-500">
         Source: each IIM&apos;s official admission policy, the CAP 2026 and JAP 2026 cutoff documents. IIM Rohtak and IIM Sambalpur figures are as reported by

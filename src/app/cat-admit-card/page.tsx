@@ -2,6 +2,7 @@ import Link from "next/link"
 import type { Metadata } from "next"
 import CatScoreCta from "../../../components/CatScoreCta"
 import FBBSPromoCard from '@/components/FBBSPromoCard';
+import ScalerPromoCard from '@/components/ScalerPromoCard';
 
 const URL = "https://www.getedunext.com/cat-admit-card"
 export const revalidate = 86400
@@ -232,6 +233,8 @@ export default function CatAdmitCardPage() {
       <FBBSPromoCard />
 </div>
       ))}
+
+      <ScalerPromoCard />
 
       <p className="mt-8 text-xs text-slate-500">
         Dates from the CAT {CAT.year} schedule announced on iimcat.ac.in. Slot timings are expected and will be confirmed on the admit card.

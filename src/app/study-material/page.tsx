@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import DefaultLayout from "../defaultLayout";
 import FBBSPromoCard from '@/components/FBBSPromoCard';
+import ScalerPromoCard from '@/components/ScalerPromoCard';
 
 // Color scheme matching the college compare page
 const accentColor = '#F59E0B';
@@ -268,6 +269,7 @@ const StudyMaterialPage: React.FC = () => {
       </div>
       {/* FBBS Partnership Banner — EduNext Partner */}
       <FBBSPromoCard />
+      <ScalerPromoCard />
     </DefaultLayout>
   );
 };

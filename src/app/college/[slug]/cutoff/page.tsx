@@ -1,5 +1,6 @@
 import React from "react"
 import MbaSeoBlock, { MbaHeading } from "../../../../../components/microsite/MbaSeoBlock"
+import ScalerPromoCard from "@/components/ScalerPromoCard"
 import { getMbaMetaFacts } from "../../../../../lib/collegeData"
 import { supabase } from "../../../../../lib/supabase"
 import { mbaMeta, cleanLocation } from "../../../../../lib/collegeSeo"
@@ -89,6 +90,7 @@ export default async function CutoffPage({ params }: { params: Promise<{ slug: s
       )}
       <CutoffClient cutoffData={cutoffData} uniqueHeadings={uniqueHeadings} />
     </>
+      {isBSchool && <ScalerPromoCard collegeSlug={slug} />}
       <MbaSeoBlock slug={slug} section="cutoff" />
     </>
   )

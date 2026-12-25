@@ -7,7 +7,7 @@ const URL = "https://www.getedunext.com/application-forms-2027"
 
 const title = "Application Forms 2027 Open Now: BBA, IPM & MBA Colleges | EduNext"
 const description =
-  "Apply to BBA, IPM (integrated BBA+MBA) and MBA/PGDM colleges for 2027 with direct application links and fee-discount codes: Masters' Union, NMIMS NPAT, IFMR Krea, UPES, Alliance, First Bridge, GIBS, Lexicon MILE and more."
+  "Apply to BBA, IPM (integrated BBA+MBA) and MBA/PGDM colleges for 2027 with direct application links and fee-discount codes: Masters' Union, NMIMS NPAT, IFMR Krea, UPES, Alliance, First Bridge, Scaler School of Business, GIBS, Lexicon MILE and more."
 
 export const metadata: Metadata = {
   title,
@@ -29,7 +29,7 @@ const FAQS = [
   },
   {
     q: "Which MBA and PGDM colleges accept applications without a fixed last date?",
-    a: "First Bridge Business School, GIBS Bengaluru, Lexicon MILE Pune, Imperial School of Business, ISMS Pune, ITM Business School, UPES School of Business, DBS Global University and Universal AI University accept 2027 applications on a rolling basis.",
+    a: "First Bridge Business School, GIBS Bengaluru, Lexicon MILE Pune, Imperial School of Business, ISMS Pune, ITM Business School, UPES School of Business, DBS Global University and Universal AI University accept 2027 applications on a rolling basis. Scaler School of Business in Bengaluru reviews applications for its 18-month PGP in weekly phases.",
   },
   {
     q: "How do I use an application fee discount code?",
@@ -116,7 +116,7 @@ export default function ApplicationForms2027Page() {
           <p className="text-slate-400">{f.a}</p>
         </div>
       ))}
-      <p className="mt-8 text-xs text-slate-500">Dates and codes as listed by IPM Careers on 11 December 2026. Confirm on each college&apos;s official site before you pay.</p>
+      <p className="mt-8 text-xs text-slate-500">Dates and codes as listed by IPM Careers on 11 December 2026; Scaler School of Business details from its own site on 25 December 2026. Confirm on each college&apos;s official site before you pay.</p>
     </div>
   )
 }

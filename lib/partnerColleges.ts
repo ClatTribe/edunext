@@ -2,7 +2,7 @@
 // Apply links and codes are copied unchanged from
 //   https://register.ipmcareer.com/mba-application-forms
 //   https://register.ipmcareer.com/air1commandcenter/forms
-// as of 11 Dec 2026. Do not edit the URLs: the UTM / referral parameters are
+// as of 11 Dec 2026. Scaler's link was given separately (25 Dec 2026). Do not edit the URLs: the UTM / referral parameters are
 // how each college attributes the admission. Every placement of these cards
 // carries a "Partner" label and a disclosure (ASCI: material connection).
 
@@ -41,6 +41,19 @@ export const PARTNER_COLLEGES: PartnerCollege[] = [
     coupon: { code: "FBBSGURU123", benefit: "₹500 off: ₹1,000 instead of ₹1,500" },
     status: "open",
     match: /first\s*bridge/i,
+  },
+  {
+    id: "scaler",
+    name: "Scaler School of Business",
+    city: "Bengaluru",
+    tracks: ["MBA"],
+    // Scaler states it awards a certificate, not an MBA degree, so do not call it an MBA here.
+    programme: "PGP in Management & Technology (18 months, full-time), an alternative to an MBA",
+    exams: "Application and interviews, no CAT score required",
+    applyUrl: "https://bit.ly/4fQ3Ybl",
+    status: "open",
+    // Not plain "Scaler": /college/scaler-bangalore is the undergraduate School of Technology.
+    match: /scaler school of business/i,
   },
   {
     id: "gibs",

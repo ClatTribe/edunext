@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Result from '../../../../components/XAT/Result';
 import FBBSPromoCard from '@/components/FBBSPromoCard';
+import ScalerPromoCard from '@/components/ScalerPromoCard';
 
 export const metadata: Metadata = {
   title: 'XAT Score Calculator 2026 | Calculate Your XAT Percentile & Admission Chances',
@@ -21,6 +22,7 @@ export default function Page() {
       <Result />
       {/* FBBS Partnership Banner */}
       <FBBSPromoCard />
+      <ScalerPromoCard />
     </>
   );
 }
