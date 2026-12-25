@@ -6,6 +6,7 @@ import { CAT_PERCENTILES } from "../../../../lib/mbaLinks"
 import CatResultShortlist from "../../../../components/CatResultShortlist"
 import OpenMbaForms from "../../../../components/OpenMbaForms"
 import FBBSPromoCard from '@/components/FBBSPromoCard';
+import ScalerPromoCard from '@/components/ScalerPromoCard';
 import PartnerCollegesSection from "../../../../components/partners/PartnerCollegesSection"
 
 const SITE = "https://www.getedunext.com"
@@ -150,6 +151,7 @@ export default async function PercentilePage({ params }: { params: Promise<{ per
       ))}
       {/* FBBS Partnership Banner */}
       <FBBSPromoCard />
+      <ScalerPromoCard />
       <p className="mt-8 text-xs text-slate-500">Indicative general-category cutoffs from the previous admission cycle, compiled by EduNext. Data current as of October 2026. Verify on each school&apos;s official website before deciding.</p>
     </div>
   )

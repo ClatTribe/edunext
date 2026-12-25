@@ -3,6 +3,7 @@ import XATScoreCalculator from '../../../components/XAT/XATScoreCalculator';
 import XATMarkingScheme from '../../../components/XAT/XATMarkingScheme';
 import { XAT_FAQS, XAT_HOWTO_STEPS } from '../../../components/XAT/xatSeoContent';
 import FBBSPromoCard from '@/components/FBBSPromoCard';
+import ScalerPromoCard from '@/components/ScalerPromoCard';
 
 // The URL keeps "2026" because it already ranks; the page targets XAT 2027.
 const PAGE_URL = 'https://www.getedunext.com/xat-score-calculator-2026';
@@ -95,6 +96,7 @@ export default function Page() {
       </XATScoreCalculator>
       {/* FBBS Partnership Banner — EduNext Partner */}
       <FBBSPromoCard />
+      <ScalerPromoCard />
     </>
   );
 }

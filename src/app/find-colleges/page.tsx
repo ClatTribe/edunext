@@ -41,6 +41,7 @@ import {
 } from "../../../utils/data";
 import type { ManualFilters } from "../../../components/CourseFinder/Filtering";
 import FBBSPromoCard from '@/components/FBBSPromoCard';
+import ScalerPromoCard from '@/components/ScalerPromoCard';
 
 // ─── TYPE DEFINITIONS ───────────────────────────────────────────────────
 
@@ -1564,6 +1565,7 @@ const CollegeMicrositesPage: React.FC = () => {
       </div>
       {/* FBBS Partnership Banner — EduNext Partner */}
       <FBBSPromoCard />
+      <ScalerPromoCard />
     </DefaultLayout>
   );
 };

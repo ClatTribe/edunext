@@ -1,5 +1,6 @@
 import React from "react"
 import MbaSeoBlock, { MbaHeading } from "../../../../../components/microsite/MbaSeoBlock"
+import ScalerPromoCard from "@/components/ScalerPromoCard"
 import { getMbaMetaFacts } from "../../../../../lib/collegeData"
 import { supabase } from "../../../../../lib/supabase"
 import AdmissionClient from "./AdmissionClient"
@@ -82,6 +83,7 @@ export default async function AdmissionPage({ params }: { params: Promise<{ slug
       )}
       <AdmissionClient admissionData={admissionData} uniqueHeadings={uniqueHeadings} />
     </>
+      {partner && <ScalerPromoCard collegeSlug={slug} />}
       <MbaSeoBlock slug={slug} section="admission" />
     </>
   )

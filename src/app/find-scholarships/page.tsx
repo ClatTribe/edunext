@@ -12,6 +12,7 @@ import DefaultLayout from "../defaultLayout"
 import { ScholarshipRecommend } from "../../../components/CourseFinder/ScholarshipRecommend"
 import type { Scholarship } from "../../../components/CourseFinder/ScholarshipRecommend"
 import FBBSPromoCard from '@/components/FBBSPromoCard';
+import ScalerPromoCard from '@/components/ScalerPromoCard';
 
 const accentColor = '#F59E0B'
 const primaryBg = '#050818'
@@ -972,6 +973,7 @@ const ScholarshipFinder: React.FC = () => {
         
       {/* FBBS Partnership Banner */}
       <FBBSPromoCard />
+      <ScalerPromoCard />
 </div>
       </div>
     </DefaultLayout>

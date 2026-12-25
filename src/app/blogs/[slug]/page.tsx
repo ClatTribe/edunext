@@ -10,6 +10,7 @@ import Link from 'next/link';
 import { isMbaBlog, linkBSchools, MBA_BLOGS, MBA_HUBS } from '../../../../lib/mbaLinks';
 import CatScoreCta from '../../../../components/CatScoreCta';
 import FBBSPromoCard from '@/components/FBBSPromoCard';
+import ScalerPromoCard from '@/components/ScalerPromoCard';
 import PartnerCollegesSection from '../../../../components/partners/PartnerCollegesSection';
 
 interface BlogPageProps {
@@ -344,6 +345,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
       <Footer />
       {/* FBBS Partnership Banner — EduNext Partner */}
       <FBBSPromoCard />
+      <ScalerPromoCard />
     </>
   );
 }
