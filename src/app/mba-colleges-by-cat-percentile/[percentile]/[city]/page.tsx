@@ -11,6 +11,7 @@ import {
 } from "../../../../../lib/catCityPages"
 import CatResultShortlist from "../../../../../components/CatResultShortlist"
 import OpenMbaForms from "../../../../../components/OpenMbaForms"
+import { feeLabel, packageLabel } from "../../../../../lib/moneyDisplay"
 
 const SITE = "https://www.getedunext.com"
 export const revalidate = 86400
@@ -39,13 +40,6 @@ export async function generateMetadata(
   const description = `With ${p} percentile in CAT, ${within.length} ${city.name} B-schools had a previous-cycle cutoff at or below your score, led by ${within.slice(0, 3).map((s) => s.displayName).join(", ")}. See cutoffs, fees, average packages and what needs a higher score.`
   const url = `${SITE}${cityPercentilePath(city, p)}`
   return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, type: "website" } }
-}
-
-/** "INR 12.5 lakh: about 3.1 lakh per term" -> "INR 12.5 lakh" (first money amount only). */
-function shortMoney(v: string | undefined): string | undefined {
-  if (!v) return undefined
-  const m = v.match(/(₹|INR|Rs\.?)\s?[\d.,]+(\s?-\s?(₹|INR|Rs\.?)?\s?[\d.,]+)?\s?(lakhs?|lacs?|L\b|Cr\b|crores?|LPA)?/i)
-  return m ? m[0].trim() : v.length > 32 ? `${v.slice(0, 30)}…` : v
 }
 
 type Row = CitySchoolRow & { href: string | null; facts: MbaFacts | null }
@@ -148,8 +142,8 @@ export default async function CityPercentilePage(
           </thead>
           <tbody>
             {rows.map((s, i) => {
-              const fee = shortMoney(s.facts?.fee?.value)
-              const pkg = shortMoney(s.facts?.average ?? s.facts?.median)
+              const fee = feeLabel(s.facts?.fee?.value)
+              const pkg = packageLabel(s.facts?.average) ?? packageLabel(s.facts?.median)
               return (
                 <tr key={s.cutoffKey} className="border-t border-slate-800 align-top">
                   <td className="p-3 text-slate-500">{i + 1}</td>

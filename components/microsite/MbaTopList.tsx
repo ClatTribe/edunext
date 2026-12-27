@@ -6,6 +6,7 @@ import Link from "next/link"
 import { supabase } from "../../lib/supabase"
 import { getMbaFacts, type MbaFacts } from "../../lib/mbaFacts"
 import { partnersForCollegeName } from "../../lib/partnerColleges"
+import { feeLabel, packageLabel } from "../../lib/moneyDisplay"
 import {
   NIRF_SOURCE_URL, NIRF_YEAR, catCutoffFor, topListMethod, type TopMbaList, type TopMbaEntry,
 } from "../../lib/mbaTopLists"
@@ -40,13 +41,6 @@ export async function getTopMbaRows(list: TopMbaList): Promise<TopMbaRow[]> {
   })
 }
 
-/** "About INR 2.60 lakh: INR 65,075 per semester x 4" -> "INR 2.60 lakh" (first money amount only). */
-function shortMoney(v: string | undefined): string | undefined {
-  if (!v) return undefined
-  const m = v.match(/(₹|INR|Rs\.?)\s?[\d.,]+(\s?-\s?(₹|INR|Rs\.?)?\s?[\d.,]+)?\s?(lakhs?|lacs?|L\b|Cr\b|crores?|LPA)?/i)
-  return m ? m[0].trim() : v.length > 32 ? `${v.slice(0, 30)}…` : v
-}
-
 function nirfCell(e: TopMbaEntry) {
   if (e.nirf) return <span className="font-black text-white">#{e.nirf}</span>
   return <span className="text-xs text-slate-500">{e.nirfNote ?? "Not ranked"}</span>
@@ -77,8 +71,8 @@ export default function MbaTopList({ rows, heading }: { rows: TopMbaRow[]; headi
           <tbody>
             {rows.map(({ entry: e, href, facts, partner }, i) => {
               const cut = catCutoffFor(e)
-              const pkg = shortMoney(facts?.average ?? facts?.median)
-              const fee = shortMoney(facts?.fee?.value)
+              const pkg = packageLabel(facts?.average) ?? packageLabel(facts?.median)
+              const fee = feeLabel(facts?.fee?.value)
               return (
                 <tr key={e.name} className="border-b border-white/5 last:border-0 align-top">
                   <td className="px-4 py-4 font-black text-amber-500">{i + 1}</td>
