@@ -8,6 +8,7 @@ import Footer from "../../../../components/Footer";
 import CollegeEnquiryForm from "../../../../components/microsite/CollegeEnquiryForm";
 import Link from 'next/link';
 import { isMbaBlog, linkBSchools, MBA_BLOGS, MBA_HUBS } from '../../../../lib/mbaLinks';
+import { TOP_MBA_LIST_LINKS } from '../../../../lib/mbaTopLists';
 import CatScoreCta from '../../../../components/CatScoreCta';
 import FBBSPromoCard from '@/components/FBBSPromoCard';
 import ScalerPromoCard from '@/components/ScalerPromoCard';
@@ -315,6 +316,14 @@ export default async function BlogPage({ params }: BlogPageProps) {
                   <h2 className="text-xl font-bold text-white mb-4">More CAT 2026 and MBA 2027 guides</h2>
                   <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-sm">
                     {[...MBA_HUBS, ...MBA_BLOGS.filter((b) => b.href !== `/blogs/${slug}`)].slice(0, 12).map((l) => (
+                      <li key={l.href}>
+                        <Link href={l.href} className="text-[#F59E0B] hover:underline">{l.label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <h2 className="text-xl font-bold text-white mt-6 mb-4">Best MBA colleges by city</h2>
+                  <ul className="grid sm:grid-cols-3 gap-x-6 gap-y-2 text-sm">
+                    {TOP_MBA_LIST_LINKS.map((l) => (
                       <li key={l.href}>
                         <Link href={l.href} className="text-[#F59E0B] hover:underline">{l.label}</Link>
                       </li>
