@@ -3,6 +3,7 @@ import { getAllBlogs } from '@/app/lib/blogs';
 import { getAllNews } from '@/app/lib/news';
 import { getMagazineArticles } from '@/app/lib/magazine';
 import { CAT_PERCENTILES, isMbaBlog } from '../../lib/mbaLinks';
+import { cityPercentileParams } from '../../lib/catCityPages';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://www.getedunext.com';
@@ -25,6 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page('/xat-score-calculator-2026', 0.9),
     page('/mba-colleges-by-cat-percentile', 0.9),
     ...CAT_PERCENTILES.map((p) => page(`/mba-colleges-by-cat-percentile/${p}`, 0.9)),
+    ...cityPercentileParams().map((c) => page(`/mba-colleges-by-cat-percentile/${c.percentile}/${c.city}`, 0.85)),
     page('/college/first-bridge-business-school-gurgaon', 0.9, 'monthly'),
   ];
 

@@ -4,6 +4,7 @@ import type { Metadata } from "next"
 import { CAT_CUTOFFS } from "../../../../lib/catCutoffs"
 import { CAT_PERCENTILES } from "../../../../lib/mbaLinks"
 import { slugForCutoffName, TOP_MBA_LIST_LINKS } from "../../../../lib/mbaTopLists"
+import { cityLinksForPercentile } from "../../../../lib/catCityPages"
 import CatResultShortlist from "../../../../components/CatResultShortlist"
 import OpenMbaForms from "../../../../components/OpenMbaForms"
 import FBBSPromoCard from '@/components/FBBSPromoCard';
@@ -49,6 +50,7 @@ export default async function PercentilePage({ params }: { params: Promise<{ per
   if (!p) notFound()
   const { safe, stretch } = lists(p)
   const top = safe.slice(0, 40)
+  const cityLinks = cityLinksForPercentile(p)
 
   const faqs = [
     {
@@ -135,6 +137,19 @@ export default async function PercentilePage({ params }: { params: Promise<{ per
             ))}
           </ul>
         </>
+      )}
+
+      {cityLinks.length > 0 && (
+        <nav aria-label={`MBA colleges at ${p} percentile by city`} className="mt-10">
+          <h2 className="text-2xl font-bold text-white">{p} percentile options by city</h2>
+          <ul className="mt-3 flex flex-wrap gap-2 text-sm">
+            {cityLinks.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="inline-block rounded-full border border-amber-400/60 px-3 py-1.5 text-amber-400 hover:border-amber-400">{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       )}
 
       <nav aria-label="Best MBA colleges by city" className="mt-10">

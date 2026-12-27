@@ -13,6 +13,7 @@ import {
   headingText, relatedLabel, metaTitle, isMismatchedPage, metaDescription, introText, overviewSection, buildFaqs,
 } from "../../../../lib/bestCollegesContent"
 import MbaTopList, { getTopMbaRows } from "../../../../components/microsite/MbaTopList"
+import { CAT_CITIES, builtPercentiles, cityPercentilePath } from "../../../../lib/catCityPages"
 import { getTopMbaList, topListTitle, topListH1, topListDescription, topListIntro, topListFaqs, TOP_MBA_LISTS } from "../../../../lib/mbaTopLists"
 import { Star, ChevronRight, GraduationCap, Building2, Sparkles } from "lucide-react"
 
@@ -247,6 +248,28 @@ export default async function BestCollegesPage(
             </div>
             <BestCollegesFaq faqs={faqs} />
           </div>
+
+          {top && (() => {
+            const catCity = CAT_CITIES.find((c) => c.topListSlug === top.pageSlug)
+            const ps = catCity ? builtPercentiles(catCity) : []
+            if (!catCity || ps.length === 0) return null
+            return (
+              <nav aria-label={`MBA colleges in ${catCity.name} by CAT percentile`} className="mt-12">
+                <div className="flex items-center gap-2 mb-5">
+                  <div className="h-[1.5px] w-6 bg-amber-500" />
+                  <h2 className="text-base font-black text-white uppercase tracking-tight">{catCity.name} MBA colleges by CAT percentile</h2>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {ps.map((q) => (
+                    <Link key={q} href={cityPercentilePath(catCity, q)}
+                      className="rounded-xl border border-amber-500/20 bg-amber-500/5 px-4 py-2 text-[11px] font-bold uppercase tracking-widest text-amber-400 transition-all hover:bg-amber-500/10 hover:border-amber-500/40">
+                      MBA colleges in {catCity.name} for {q} percentile
+                    </Link>
+                  ))}
+                </div>
+              </nav>
+            )
+          })()}
 
           {top && (
             <nav aria-label="Best MBA colleges by city" className="mt-12">
