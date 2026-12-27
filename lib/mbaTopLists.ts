@@ -379,6 +379,36 @@ export const TOP_MBA_LISTS: TopMbaList[] = [
   INDIA, DELHI, MUMBAI, PUNE, BANGALORE, HYDERABAD, CHENNAI, KOLKATA, AHMEDABAD, GURGAON, NOIDA, LUCKNOW, INDORE, JAIPUR, BHUBANESWAR,
 ]
 
+/** ISO date the lists were last checked; used as the sitemap lastmod for these pages. */
+export const LISTS_CHECKED_ISO = "2026-12-21"
+
+/** Links to every list page, India first: for MBA blogs, percentile pages and hubs. */
+export const TOP_MBA_LIST_LINKS: { href: string; label: string }[] = [
+  { href: "/best-colleges/mba-colleges", label: "Top MBA colleges in India" },
+  ...[
+    "mba-colleges-in-delhi", "mba-colleges-in-mumbai", "mba-colleges-in-pune", "mba-colleges-in-bangalore",
+    "mba-colleges-in-hyderabad", "mba-colleges-in-chennai", "mba-colleges-in-kolkata", "mba-colleges-in-ahmedabad",
+    "mba-colleges-in-gurgaon", "mba-colleges-in-noida", "mba-colleges-in-lucknow", "mba-colleges-in-indore",
+    "mba-colleges-in-jaipur", "mba-colleges-in-bhubaneswar",
+  ].map((slug) => {
+    const place = slug.replace("mba-colleges-in-", "")
+    const name = place.charAt(0).toUpperCase() + place.slice(1)
+    return { href: `/best-colleges/${slug}`, label: `Best MBA colleges in ${name}` }
+  }),
+]
+
+/** Slugs that are only aliases of another list page (canonical points elsewhere): keep them out of sitemaps. */
+export const TOP_MBA_ALIAS_SLUGS = new Set(TOP_MBA_LISTS.flatMap((l) => l.aliases ?? []))
+
+/** CAT_CUTOFFS name -> microsite slug, for schools on these lists. */
+export function slugForCutoffName(name: string): string | null {
+  for (const l of TOP_MBA_LISTS) {
+    const e = l.entries.find((x) => x.cutoffKey === name && x.slug)
+    if (e?.slug) return e.slug
+  }
+  return null
+}
+
 export function getTopMbaList(pageSlug: string): TopMbaList | null {
   return TOP_MBA_LISTS.find((l) => l.pageSlug === pageSlug || l.aliases?.includes(pageSlug)) ?? null
 }

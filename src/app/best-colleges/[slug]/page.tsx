@@ -83,7 +83,10 @@ export default async function BestCollegesPage(
 
   const category = resolveCategory(p.course, p.exam)
   const ranked = sortByRanking(colleges, category)
-  const listItems: BestCollegeItem[] = ranked.map((c) => ({
+  // On hand-checked MBA list pages the long programmatic list is secondary: cap it so the
+  // page (and its serialized client props) stays light. India alone has ~2,900 rows.
+  const listSource = top ? ranked.slice(0, 100) : ranked
+  const listItems: BestCollegeItem[] = listSource.map((c) => ({
     slug: c.slug,
     college_name: c.college_name,
     location: c.location,
@@ -196,7 +199,7 @@ export default async function BestCollegesPage(
             <div className="h-[1.5px] w-6 bg-amber-500" />
             <h2 className="text-base font-black text-white uppercase tracking-tight">
               {top
-                ? `All ${p.college_count} MBA colleges ${top.place === "India" ? "in India" : `in ${p.city}`} on EduNext`
+                ? `More MBA colleges ${top.place === "India" ? "in India" : `in ${p.city}`} (${Math.min(100, p.college_count)} of ${p.college_count})`
                 : <>Top {p.course ?? ""} colleges {p.city ? `in ${p.city}` : ""}</>}
             </h2>
           </div>

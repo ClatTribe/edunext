@@ -1,6 +1,7 @@
 import { supabase } from '../../../../lib/supabase';
 import { NextRequest, NextResponse } from 'next/server';
 import { isMbaPage, isMismatchedPage } from '../../../../lib/bestCollegesContent';
+import { getTopMbaList, LISTS_CHECKED_ISO, TOP_MBA_ALIAS_SLUGS } from '../../../../lib/mbaTopLists';
 
 const baseUrl = 'https://www.getedunext.com';
 const CHUNK_SIZE = 1000;
@@ -48,9 +49,13 @@ export async function GET(
       });
     }
 
-    const urls = pages.filter((pg: any) => !isMismatchedPage(pg)).map((pg: any) => {
+    // Alias pages (canonical points to another URL) stay out of the sitemap.
+    const urls = pages.filter((pg: any) => !isMismatchedPage(pg) && !TOP_MBA_ALIAS_SLUGS.has(pg.slug)).map((pg: any) => {
       const safeSlug = String(pg.slug).replace(/&/g, '&amp;');
-      const lastMod = new Date(pg.updated_at || new Date()).toISOString();
+      // Hand-checked MBA list pages change in code, not in seo_pages, so use the later of the two dates.
+      const rowDate = new Date(pg.updated_at || new Date());
+      const listDate = getTopMbaList(pg.slug) ? new Date(LISTS_CHECKED_ISO) : null;
+      const lastMod = (listDate && listDate > rowDate ? listDate : rowDate).toISOString();
       return `
       <url>
         <loc>${baseUrl}/best-colleges/${safeSlug}</loc>

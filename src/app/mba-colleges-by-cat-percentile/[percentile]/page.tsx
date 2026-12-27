@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import { CAT_CUTOFFS } from "../../../../lib/catCutoffs"
 import { CAT_PERCENTILES } from "../../../../lib/mbaLinks"
+import { slugForCutoffName, TOP_MBA_LIST_LINKS } from "../../../../lib/mbaTopLists"
 import CatResultShortlist from "../../../../components/CatResultShortlist"
 import OpenMbaForms from "../../../../components/OpenMbaForms"
 import FBBSPromoCard from '@/components/FBBSPromoCard';
@@ -110,7 +111,11 @@ export default async function PercentilePage({ params }: { params: Promise<{ per
                 {top.map((c, i) => (
                   <tr key={c.name} className="border-t border-slate-800">
                     <td className="p-3 text-slate-500">{i + 1}</td>
-                    <td className="p-3 text-white">{c.name}</td>
+                    <td className="p-3 text-white">
+                      {slugForCutoffName(c.name)
+                        ? <Link href={`/college/${slugForCutoffName(c.name)}`} className="hover:text-amber-400 hover:underline">{c.name}</Link>
+                        : c.name}
+                    </td>
                     <td className="p-3 text-right text-amber-400">{c.cutoff}</td>
                   </tr>
                 ))}
@@ -131,6 +136,17 @@ export default async function PercentilePage({ params }: { params: Promise<{ per
           </ul>
         </>
       )}
+
+      <nav aria-label="Best MBA colleges by city" className="mt-10">
+        <h2 className="text-2xl font-bold text-white">Best MBA colleges by city</h2>
+        <ul className="mt-3 flex flex-wrap gap-2 text-sm">
+          {TOP_MBA_LIST_LINKS.map((l) => (
+            <li key={l.href}>
+              <Link href={l.href} className="inline-block rounded-full border border-slate-700 px-3 py-1.5 hover:border-amber-400">{l.label}</Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       <OpenMbaForms className="mt-10" />
 
