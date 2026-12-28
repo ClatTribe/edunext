@@ -2,12 +2,17 @@
 
 import React from 'react';
 import Link from 'next/link';
+import PartnerApplyButton from '../../components/partners/PartnerApplyButton';
+import { PARTNER_COLLEGES } from '../../lib/partnerColleges';
+
+const fbbs = PARTNER_COLLEGES.find((p) => p.id === 'fbbs')!;
+const code = fbbs.coupon!.code;
 
 /**
  * FBBSPromoCard — First Bridge Business School partnership banner
  *
  * Drop this onto any MBA / CAT / XAT related page.
- * Uses Tailwind classes only (no extra dependencies).
+ * The apply link and coupon code come from lib/partnerColleges.ts.
  */
 export default function FBBSPromoCard() {
   return (
@@ -50,21 +55,14 @@ export default function FBBSPromoCard() {
           <span className="font-semibold text-orange-700">₹500 off</span> on the
           application fee — apply with coupon code{' '}
           <span className="font-mono font-bold bg-orange-100 text-orange-800 px-1.5 py-0.5 rounded">
-            FBBSO3lFo12P
+            {code}
           </span>
           .
         </p>
 
         {/* CTA row */}
         <div className="mt-4 flex flex-wrap gap-3">
-          <Link
-            href="https://www.fbbs.ac.in/admission/application-form?source=16"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-orange-700 transition-colors"
-          >
-            Apply Now →
-          </Link>
+          <PartnerApplyButton id={fbbs.id} href={fbbs.applyUrl} coupon={code} placement="fbbs-banner" label="Apply Now →" />
           <Link
             href="https://www.fbbs.ac.in/enquiry?source=16"
             target="_blank"
@@ -77,7 +75,7 @@ export default function FBBSPromoCard() {
 
         {/* Fine print */}
         <p className="mt-3 text-xs text-gray-400">
-          Use code <span className="font-mono">FBBSO3lFo12P</span> at checkout to get ₹500
+          Use code <span className="font-mono">{code}</span> at checkout to get ₹500
           off. Valid for all EduNext visitors. Powered by EduNext Admissions.
         </p>
       </div>

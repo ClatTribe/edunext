@@ -21,6 +21,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { supabase } from "../../../lib/supabase";
+import { mainPartnerLink } from "../../../lib/partnerColleges";
 import { useAuth } from "../../../contexts/AuthContext";
 import { useRouter } from "next/navigation";
 import DefaultLayout from "../defaultLayout";
@@ -1516,13 +1517,14 @@ const CollegeMicrositesPage: React.FC = () => {
                             </button>
                           )}
 
-                          {course.card_detail?.url && (
+                          {(mainPartnerLink(course.college_name) || course.card_detail?.url) && (
                             <button
                               onClick={(e) => {
                                 e.stopPropagation();
-                                course.card_detail?.url &&
+                                const applyUrl = mainPartnerLink(course.college_name) || course.card_detail?.url;
+                                if (applyUrl)
                                   window.open(
-                                    course.card_detail.url,
+                                    applyUrl,
                                     "_blank",
                                     "noopener,noreferrer",
                                   );
@@ -1536,7 +1538,7 @@ const CollegeMicrositesPage: React.FC = () => {
                               }}
                             >
                               <Globe size={16} className="flex-shrink-0" />
-                              <span>Website</span>
+                              <span>{mainPartnerLink(course.college_name) ? "Apply" : "Website"}</span>
                             </button>
                           )}
                         </div>

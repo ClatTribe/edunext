@@ -49,6 +49,8 @@ export default function PartnerCollegesSection({
   limit,
   id,
   className = "",
+  colleges,
+  exclude = [],
 }: {
   track: PartnerTrack | PartnerTrack[]
   title: string
@@ -57,8 +59,12 @@ export default function PartnerCollegesSection({
   limit?: number
   id?: string
   className?: string
+  /** Show exactly these colleges instead of everyone in `track`. */
+  colleges?: PartnerCollege[]
+  /** Partner ids already shown elsewhere on the page. */
+  exclude?: string[]
 }) {
-  const list = partnersFor(track).slice(0, limit)
+  const list = (colleges ?? partnersFor(track)).filter((p) => !exclude.includes(p.id)).slice(0, limit)
   if (!list.length) return null
   return (
     <section id={id} className={"scroll-mt-24 " + className} aria-label={title}>

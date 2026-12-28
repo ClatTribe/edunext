@@ -853,6 +853,7 @@ import {
 } from 'lucide-react';
 import DefaultLayout from "../defaultLayout"
 import { supabase } from "../../../lib/supabase";
+import { mainPartnerLink } from "../../../lib/partnerColleges";
 import { useAuth } from "../../../contexts/AuthContext";
 
 // Define the College interface matching college_microsites schema
@@ -1456,15 +1457,15 @@ setColleges(selectedColleges);
                     </td>
                     {colleges.map((college: College) => (
                       <td key={college.id} className="p-4 text-center">
-                        {college.url ? (
+                        {mainPartnerLink(college.college_name) || college.url ? (
                           <a 
-                            href={college.url.startsWith('http') ? college.url : `https://${college.url}`}
+                            href={mainPartnerLink(college.college_name) ?? (college.url!.startsWith('http') ? college.url! : `https://${college.url}`)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-sm underline hover:opacity-80"
                             style={{ color: accentColor }}
                           >
-                            Visit Website
+                            {mainPartnerLink(college.college_name) ? "Apply" : "Visit Website"}
                           </a>
                         ) : (
                           <span className="text-slate-500 text-sm">N/A</span>

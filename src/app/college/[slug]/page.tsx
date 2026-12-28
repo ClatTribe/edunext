@@ -14,6 +14,7 @@ import ScrollHandler from "./ScrollHandler"
 import ProfileCheckWrapper from "./ProfileCheckWrapper"
 import { collegeRobots } from "../../../../lib/collegeIndexing"
 import CollegeJsonLd from "../../../../components/microsite/CollegeJsonLd"
+import { partnerApplyLinks, withPartnerFeeLinks } from "../../../../lib/partnerColleges"
 
 const accentColor = '#F59E0B'
 const secondaryBg = '#0F172B'
@@ -111,8 +112,15 @@ function PreviewTable({ table }: { table: any }) {
 
 // ─── Apply Card ───────────────────────────────────────────────────────────────
 
-function ApplyCard({ collegeName, url }: { collegeName: string; url?: string }) {
-  let links: { label?: string; url: string }[] = [];
+/** Partner colleges: the tracked apply links come first and the plain site link is no longer called "Apply". */
+function withPartnerLinks<T extends { label?: string; url: string }>(name: string | undefined, links: T[]) {
+  const partner = partnerApplyLinks(name)
+  if (!partner.length) return links
+  return [...partner, ...links.map((l) => ({ ...l, label: "Official website" }))]
+}
+
+function ApplyCard({ collegeName, fullName, url }: { collegeName: string; fullName?: string; url?: string }) {
+  let links: { label?: string; url: string; partner?: boolean }[] = [];
   
   if (url) {
     try {
@@ -127,6 +135,7 @@ function ApplyCard({ collegeName, url }: { collegeName: string; url?: string }) 
       links = [{ label: "Apply Directly", url: url }];
     }
   }
+  links = withPartnerLinks(fullName, links);
 
   return (
     <div className="group relative flex flex-col justify-between h-full rounded-[2rem] border border-white/5 bg-[#050818] overflow-hidden shadow-2xl transition-all duration-500 hover:border-amber-500/30 p-8">
@@ -155,7 +164,7 @@ function ApplyCard({ collegeName, url }: { collegeName: string; url?: string }) 
               key={idx}
               href={link.url}
               target="_blank"
-              rel="noopener noreferrer"
+              rel={link.partner ? "sponsored noopener" : "noopener noreferrer"}
               className="flex items-center justify-center gap-2.5 w-full py-4 px-6 bg-amber-500 text-[#050818] rounded-2xl shadow-[0_0_24px_rgba(245,158,11,0.3)] hover:shadow-[0_0_36px_rgba(245,158,11,0.45)] hover:scale-[1.02] active:scale-[0.98] transition-all font-black text-xs uppercase tracking-widest group/btn"
             >
               <Sparkles size={14} className="group-hover/btn:rotate-12 transition-transform shrink-0" />
@@ -238,7 +247,7 @@ export default async function CollegeOverviewPage({ params }: { params: Promise<
   const vision: string    = micrositeData?.about_section?.vision || ""
   const mission: string   = micrositeData?.about_section?.mission || ""
 
-  const rawFees: any[] = micrositeData?.fees || college?.fees || []
+  const rawFees: any[] = withPartnerFeeLinks(micrositeData?.fees || college?.fees || [])
   const firstFeeTable = rawFees[0] || null
 
   const placementData: any[] = micrositeData?.placement || college?.placement || []
@@ -345,6 +354,7 @@ export default async function CollegeOverviewPage({ params }: { params: Promise<
             <div className="lg:sticky lg:top-28 h-full">
               <ApplyCard
                 collegeName={shortName}
+                fullName={college?.college_name}
                 url={college?.url}
               />
             </div>
@@ -492,7 +502,7 @@ export default async function CollegeOverviewPage({ params }: { params: Promise<
                 </div>
                 <div className="relative z-10 px-6 md:px-8 py-5">
                   {(() => {
-                    let links: { label?: string; url: string }[] = [];
+                    let links: { label?: string; url: string; partner?: boolean }[] = [];
                     try {
                       const parsed = JSON.parse(college.url);
                       if (Array.isArray(parsed)) links = parsed;
@@ -500,6 +510,7 @@ export default async function CollegeOverviewPage({ params }: { params: Promise<
                     } catch (e) {
                       links = [{ label: "Apply Now", url: college.url }];
                     }
+                    links = withPartnerLinks(college.college_name, links);
                     return (
                       <div className="flex flex-col gap-3">
                         {links.map((link, idx) => (
@@ -507,7 +518,7 @@ export default async function CollegeOverviewPage({ params }: { params: Promise<
                             key={idx}
                             href={link.url} 
                             target="_blank" 
-                            rel="noopener noreferrer" 
+                            rel={link.partner ? "sponsored noopener" : "noopener noreferrer"}
                             className="inline-flex items-center justify-center gap-2 bg-amber-500 text-[#050818] font-black text-sm uppercase tracking-widest px-6 py-3.5 rounded-xl hover:scale-[1.02] active:scale-95 transition-all shadow-lg shadow-amber-500/20"
                           >
                             {link.label || "Apply Now"}

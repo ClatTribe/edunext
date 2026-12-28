@@ -136,7 +136,7 @@ No. The 150+ hour AI curriculum is designed for managers, not engineers. It cove
 
 ### How do I apply to First Bridge Business School?
 
-You can submit your enquiry directly through EduNext's First Bridge application page at **[getedunext.com/first-bridge-enquiry-form](https://www.getedunext.com/first-bridge-enquiry-form)**. The admissions team responds within 24 hours (Mon–Sat, 9AM–6PM). You can also reach them at admission@firstbridge.ac or +91 9311380375.
+Apply on the [First Bridge application form](https://register.ipmcareer.com/go/fbbs?src=mba-forms-card) and use code **FBBSGURU123** for ₹500 off the application fee. If you have questions first, you can submit your enquiry directly through EduNext's First Bridge application page at **[getedunext.com/first-bridge-enquiry-form](https://www.getedunext.com/first-bridge-enquiry-form)**. The admissions team responds within 24 hours (Mon–Sat, 9AM–6PM). You can also reach them at admission@firstbridge.ac or +91 9311380375.
 
 ### What specialisations are available?
 
@@ -156,7 +156,7 @@ If you are a fresh graduate who wants an MBA that builds a portfolio alongside a
 
 Submit your enquiry through EduNext's First Bridge page and get a response from the admissions team within 24 hours.
 
-**[Apply to First Bridge Business School →](https://www.getedunext.com/first-bridge-enquiry-form)**
+**[Apply to First Bridge Business School →](https://register.ipmcareer.com/go/fbbs?src=mba-forms-card)** (use code **FBBSGURU123** for ₹500 off the application fee)
 
 No spam calls. No middlemen. Direct connection to the admissions office.
 

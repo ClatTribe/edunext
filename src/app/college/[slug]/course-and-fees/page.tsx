@@ -1,4 +1,5 @@
 import React from "react"
+import { withPartnerFeeLinks } from "../../../../../lib/partnerColleges"
 import MbaSeoBlock, { MbaHeading } from "../../../../../components/microsite/MbaSeoBlock"
 import { getMbaMetaFacts } from "../../../../../lib/collegeData"
 import { supabase } from "../../../../../lib/supabase"
@@ -54,7 +55,7 @@ export default async function CoursesAndFeesPage({ params }: { params: Promise<{
     ? JSON.parse(college.microsite_data)
     : college.microsite_data
 
-  const rawFees: any[] = micrositeData?.fees || college?.fees || []
+  const rawFees: any[] = withPartnerFeeLinks(micrositeData?.fees || college?.fees || [])
   const uniqueHeadings = Array.from(new Set(rawFees.map(item => item.heading?.trim() || "General Courses")))
 
   return (
