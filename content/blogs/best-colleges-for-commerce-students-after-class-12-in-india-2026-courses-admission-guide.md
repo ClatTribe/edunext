@@ -159,7 +159,7 @@ A student with 78% in boards and 188/200 in CUET domain papers will rank above a
 | CUET UG 2026 | DU, JNU, BHU, Jamia + 280 universities | May 11–31, 2026 | cuet.nta.nic.in |
 | IPMAT 2026 | IIM Indore, Rohtak, Ranchi IPM | May–June 2026 | IIM websites |
 | SET 2026 | Symbiosis colleges | May 2026 | set-test.org |
-| NPAT 2026 | NMIMS programs | April–May 2026 | nmims.edu |
+| NPAT 2026 | NMIMS programs | April–May 2026 | [NPAT application form](https://npat.nmims.edu/?utm_source=IPM&utm_medium=NPATWidget&utm_campaign=NMIMSNPAT) |
 | DU JAT 2026 | DU BMS / BBA programs | June–July 2026 | du.ac.in |
 | CLAT 2026 | NLU law programs | May 2026 | consortiumofnlus.ac.in |
 | CA Foundation (ICAI) | ICAI registration | Year-round | icai.org |

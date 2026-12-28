@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { partnerUrl } from "../lib/partnerColleges";
 
 const primaryColor = "#823588";
 const secondaryColor = "#F2AD00";
@@ -101,7 +102,7 @@ const collegesData = [
     name: "NMIMS (IPM)",
     lastDate: "To be announced",
     examDate: "—",
-    link: "—",
+    link: partnerUrl("nmims-npat"),
     courses: "IPM (5-Years)",
   },
   {
@@ -115,7 +116,7 @@ const collegesData = [
     name: "Masters’ Union",
     lastDate: "To be announced",
     examDate: "—",
-    link: "—",
+    link: partnerUrl("masters-union-ug"),
     courses:
       "UG Programme in Technology & Business Management (4 Years), UG Programme in Psychology & Marketing (4 Years)",
   },
@@ -137,7 +138,7 @@ const collegesData = [
     name: "NMIMS (NPAT 2025)",
     lastDate: "To be announced",
     examDate: "—",
-    link: "https://apply.nicmar.ac.in/",
+    link: partnerUrl("nmims-npat"),
     courses:
       "BBA, BBA (International Business), Bachelor in Business Management & Marketing",
   },
@@ -152,7 +153,7 @@ const collegesData = [
     name: "IFMR (Krea University)",
     lastDate: "01–12 December 2025",
     examDate: "08–12 December 2025",
-    link: "https://ifmrgsbadmissions.krea.edu.in/ifmr-bba-programme-applynow",
+    link: partnerUrl("ifmr-ug"),
     courses: "Integrated BBA + MBA (5-Years)",
   },
   {

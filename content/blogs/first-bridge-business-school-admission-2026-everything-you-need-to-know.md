@@ -122,8 +122,8 @@ Always check the official EduNext portal for the most updated dates and any chan
 ## How to Apply
 Applying is simple and fully digital through the EduNext admissions platform:
 
-* Go to www.getedunext.com
-* Navigate to the First Bridge Business School admission page
+* Open the [First Bridge Business School application form](https://register.ipmcareer.com/go/fbbs?src=mba-forms-card)
+* Enter code **FBBSGURU123** for ₹500 off the application fee
 * Register with your email ID and mobile number
 * Fill in your personal, academic, and professional details
 * Upload supporting documents

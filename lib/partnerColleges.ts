@@ -25,6 +25,10 @@ export interface PartnerCollege {
   lastDate?: string
   /** Matches the college name on /college/<slug> pages, to show the apply box there. */
   match: RegExp
+  /** Names that fit `match` but are a different institute, or one this form does not serve. */
+  not?: RegExp
+  /** Programmes this form does not take, so it must not replace that school's own link. */
+  notForApply?: RegExp
 }
 
 const MENTION = "If the form asks how you heard about the college, mention IPM Careers."
@@ -65,6 +69,8 @@ export const PARTNER_COLLEGES: PartnerCollege[] = [
     coupon: { code: "GIBSIMC2933", benefit: "₹250 off the application fee" },
     status: "open",
     match: /\bGIBS\b|global institute of business studies/i,
+    // GIBS Rohini is Gitarattan International Business School, Delhi.
+    not: /rohini|gitarattan/i,
   },
   {
     id: "lexicon",
@@ -76,6 +82,7 @@ export const PARTNER_COLLEGES: PartnerCollege[] = [
     coupon: { code: "LXEB543", benefit: "50% off the application fee" },
     status: "open",
     match: /lexicon/i,
+    not: /hotel|media|animation/i,
   },
   {
     id: "imperial",
@@ -98,6 +105,8 @@ export const PARTNER_COLLEGES: PartnerCollege[] = [
     coupon: { code: "ISMS718ON", benefit: "Enter it on the form" },
     status: "open",
     match: /international school of management studies|\bISMS\b/i,
+    // ISMS Business School Bangalore is a different institute.
+    not: /bangalore|bengaluru/i,
   },
   {
     id: "itm",
@@ -108,7 +117,9 @@ export const PARTNER_COLLEGES: PartnerCollege[] = [
     applyUrl: "https://register.ipmcareer.com/go/itm?src=mba-forms-card",
     tip: MENTION,
     status: "open",
-    match: /itm business school/i,
+    match: /itm business school|\bITM (group of institutions )?navi mumbai/i,
+    // The partnership is for the Navi Mumbai (Kharghar) campus only.
+    not: /chennai|warangal|bangalore|bengaluru/i,
   },
   {
     id: "upes-mba",
@@ -120,6 +131,7 @@ export const PARTNER_COLLEGES: PartnerCollege[] = [
     tip: MENTION,
     status: "open",
     match: /\bUPES\b|university of petroleum (and|&) energy studies/i,
+    not: /online|school of (law|design|advanced engineering)/i,
   },
   {
     id: "dbs-mba",
@@ -141,6 +153,7 @@ export const PARTNER_COLLEGES: PartnerCollege[] = [
     applyUrl: "https://register.ipmcareer.com/go/uaiu?src=mba-forms-card",
     status: "open",
     match: /universal ai university|universal business school/i,
+    not: /mohali/i,
   },
 
   // ---------- BBA / IPM (undergraduate) ----------
@@ -181,6 +194,9 @@ export const PARTNER_COLLEGES: PartnerCollege[] = [
     status: "open",
     lastDate: "15 Feb 2027 (Phase 1), 30 Mar 2027 (Phase 2)",
     match: /\bNMIMS\b|narsee monjee/i,
+    not: /online|\bCDOE\b/i,
+    // These schools do not admit through NPAT.
+    notForApply: /law|pharmacy|engineering|technology|architecture|agricultur|intellectual|design|performing|hospitality/i,
   },
   {
     id: "upes-ug",
@@ -192,6 +208,7 @@ export const PARTNER_COLLEGES: PartnerCollege[] = [
     applyUrl: "https://admission.upes.ac.in/Login?BCode=ysApp0gAXIDFHAhVkG75bw%3D%3D",
     status: "open",
     match: /\bUPES\b|university of petroleum (and|&) energy studies/i,
+    not: /online/i,
   },
   {
     id: "alliance-ug",
@@ -203,7 +220,8 @@ export const PARTNER_COLLEGES: PartnerCollege[] = [
     applyUrl:
       "https://apply.alliance.edu.in/undergraduate-application-form-for-2027?utm_source=IPMcareer&utm_medium=Kanpur&utm_campaign=BBA2026",
     status: "open",
-    match: /alliance university|alliance school of business/i,
+    match: /alliance university|alliance school of/i,
+    not: /online/i,
   },
   {
     id: "bennett-ug",
@@ -216,6 +234,7 @@ export const PARTNER_COLLEGES: PartnerCollege[] = [
       "https://applications.bennett.edu.in/bu?utm_source=Consultant&utm_medium=VIVEK+SHUKLA(GURU+MANTRA)/2026-28/407&utm_campaign=Without+Coupon",
     status: "soon",
     match: /bennett university/i,
+    not: /online/i,
   },
   {
     id: "dbs-ug",
@@ -237,6 +256,7 @@ export const PARTNER_COLLEGES: PartnerCollege[] = [
     applyUrl: "https://www.uudoon.in/admissions/index.php?utm_source=UU6LV3535&utm_medium=Consultant&utm_campaign=UU6LV3535",
     status: "soon",
     match: /uttaranchal university/i,
+    not: /online/i,
   },
   {
     id: "stride-ug",
@@ -263,5 +283,67 @@ export function partnersFor(track: PartnerTrack | PartnerTrack[]): PartnerColleg
 /** Partner entries whose name matches a college name from the database. */
 export function partnersForCollegeName(name: string | null | undefined): PartnerCollege[] {
   if (!name) return []
-  return PARTNER_COLLEGES.filter((p) => p.match.test(name))
+  return PARTNER_COLLEGES.filter((p) => matchesPartner(p, name))
+}
+
+function matchesPartner(p: PartnerCollege, name: string): boolean {
+  return p.match.test(name) && !p.not?.test(name)
+}
+
+/** The one apply link for a partner. Use this instead of typing a partner URL anywhere else. */
+export function partnerUrl(id: string): string {
+  const p = PARTNER_COLLEGES.find((c) => c.id === id)
+  if (!p) throw new Error(`Unknown partner college: ${id}`)
+  return p.applyUrl
+}
+
+export interface ApplyLink {
+  label: string
+  url: string
+  partner: boolean
+}
+
+/** Partner apply links for a college, e.g. UPES has one for MBA and one for BBA. Empty if not a partner. */
+export function partnerApplyLinks(name: string | null | undefined): ApplyLink[] {
+  return partnersForCollegeName(name)
+    .filter((p) => !p.notForApply?.test(name ?? ""))
+    .map((p) => ({
+      label: p.tracks.includes("MBA") ? (p.id === "scaler" ? "Apply for PGP" : "Apply for MBA / PGDM") : "Apply for BBA / UG",
+      url: p.applyUrl,
+      partner: true,
+    }))
+}
+
+/** For places with room for one button: a form that is open now wins, then the programme in the name. */
+export function mainPartnerLink(name: string | null | undefined): string | null {
+  const list = partnersForCollegeName(name).filter((p) => !p.notForApply?.test(name ?? ""))
+  if (!list.length) return null
+  const open = list.filter((p) => p.status === "open")
+  const pool = open.length ? open : list
+  const want: PartnerTrack = /business|management|\bMBA\b|PGDM/i.test(name ?? "") ? "MBA" : "BBA"
+  return (pool.find((p) => p.tracks.includes(want)) ?? pool[0]).applyUrl
+}
+
+/**
+ * Partners named in an article. Where a college has separate MBA and UG forms,
+ * only the one that fits the article is returned (UG unless `prefer` is "MBA").
+ */
+export function partnersInText(text: string, prefer: "MBA" | "BBA" = "BBA"): PartnerCollege[] {
+  const found = PARTNER_COLLEGES.filter((p) =>
+    // "Lexicon" is also an ordinary word, so articles must name the school in full.
+    (p.id === "lexicon" ? /lexicon mile/i : p.match).test(text)
+  )
+  const sameCollege = [["upes-mba", "upes-ug"], ["dbs-mba", "dbs-ug"]]
+  return found.filter((p) => {
+    const pair = sameCollege.find((ids) => ids.includes(p.id))
+    return !pair || !pair.every((id) => found.some((f) => f.id === id)) || p.tracks.includes(prefer)
+  })
+}
+
+/** Fee rows in the database can hold an older tagged Masters' Union link; swap in the current one. */
+export function withPartnerFeeLinks<T>(fees: T): T {
+  if (!fees) return fees
+  return JSON.parse(
+    JSON.stringify(fees).replace(/https:\/\/mastersunion\.org\/ug-[^"\\\s]*/g, () => partnerUrl("masters-union-ug"))
+  )
 }

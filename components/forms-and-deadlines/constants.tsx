@@ -10,6 +10,9 @@
  * That's it — the page picks everything up automatically.
  */
 
+// Partner college links live in lib/partnerColleges.ts. Use partnerUrl(id) here, never a typed-in URL.
+import { partnerUrl } from "../../lib/partnerColleges";
+
 // ─── Types ──────────────────────────────────────────────────────────────
 
 export type FormStatus = "Open" | "Coming Soon" | "Closed";
@@ -139,14 +142,9 @@ export const FORMS_BY_TAB: Record<ExamTab, ExamFormEntry[]> = {
       name: "Masters' Union",
       startDate: "Currently Open",
       endDate: "Jun 10, 2026",
-      link: "https://mastersunion.org/",
+      link: partnerUrl("masters-union-ug"),
       status: "Open",
-      subLinks: [
-        { name: "Tech & Management", url: "https://mastersunion.org/ug-technology-and-business-management?utm_source=IPMOnline&utm_medium=Online&utm_campaign=Invite&utm_content=" },
-        { name: "Psychology & Marketing", url: "https://mastersunion.org/ug-psychology-and-marketing?utm_source=IPMOnline&utm_medium=Online&utm_campaign=Invite&utm_content=" },
-        { name: "Finance & Economics", url: "https://mastersunion.org/ug-finance-and-economics?utm_source=SIM&utm_medium=UG&utm_campaign=FnE" },
-        { name: "Data Science & AI", url: "https://mastersunion.org/ug-data-science-and-artificial-intelligence?utm_source=IPMOnline&utm_medium=Online&utm_campaign=Invite&utm_content=" }
-      ],
+      courses: "UG: Tech & Management, Psychology & Marketing, Finance & Economics, Data Science & AI",
     },
     {
       name: "Imarticus School of Finance & Business",
@@ -159,21 +157,21 @@ export const FORMS_BY_TAB: Record<ExamTab, ExamFormEntry[]> = {
       name: "Uttaranchal University Dehradun",
       startDate: "Currently Open",
       endDate: "To be announced",
-      link: "https://www.uudoon.in/admissions/index.php?utm_source=UU6LV3535&amp;utm_medium=Consultant&amp;utm_campaign=UU6LV3535",
+      link: partnerUrl("uttaranchal-ug"),
       status: "Open",
     },
     {
       name: "UPES",
       startDate: "Currently Open",
       endDate: "Jun 10, 2026",
-      link: "https://admission.upes.ac.in/Login?BCode=ysApp0gAXIDFHAhVkG75bw%3D%3D",
+      link: partnerUrl("upes-ug"),
       status: "Open",
     },
     {
       name: "Alliance University",
       startDate: "Currently Open",
       endDate: "May 12, 2026",
-      link: "https://apply.alliance.edu.in/undergraduate-application-form-2026?utm_source=IPMcareer&utm_medium=Kanpur&utm_campaign=BBA2026",
+      link: partnerUrl("alliance-ug"),
       status: "Open",
     },
     {
@@ -181,7 +179,7 @@ export const FORMS_BY_TAB: Record<ExamTab, ExamFormEntry[]> = {
       startDate: "Currently Open",
       endDate: "To be announced",
       status: "Open",
-      link: "https://bit.ly/3Oxz2SR",
+      link: partnerUrl("bennett-ug"),
       courses: "BBA + MBA (5-years)",
     },
     {
@@ -195,7 +193,7 @@ export const FORMS_BY_TAB: Record<ExamTab, ExamFormEntry[]> = {
       name: "Doon Business School",
       startDate: "Currently Open",
       endDate: "May 28, 2026",
-      link: "https://admissions.dgu.ac/?utm_source=ipmcareeronline&utm_medium=ipmcareeronline&utm_campaign=ipmcareeronline",
+      link: partnerUrl("dbs-ug"),
       status: "Open",
     },
     {
@@ -387,7 +385,7 @@ export const FORMS_BY_TAB: Record<ExamTab, ExamFormEntry[]> = {
       name: "UPESEAT 2026",
       startDate: "Currently Open",
       endDate: "Jun 10, 2026",
-      link: "https://admission.upes.ac.in/Login?BCode=ysApp0gAXIDFHAhVkG75bw%3D%3D",
+      link: partnerUrl("upes-ug"),
       status: "Open",
     },
     {
@@ -500,7 +498,7 @@ export const FORMS_BY_TAB: Record<ExamTab, ExamFormEntry[]> = {
       name: "UPES 2026",
       startDate: "Currently Open",
       endDate: "Jun 10, 2026",
-      link: "https://admission.upes.ac.in/Login",
+      link: partnerUrl("upes-ug"),
       status: "Open",
     },
     {
@@ -676,7 +674,7 @@ export const FORMS_BY_TAB: Record<ExamTab, ExamFormEntry[]> = {
       name: "UPES Law College 2026",
       startDate: "Dec 15, 2025",
       endDate: "Feb 25, 2026",
-      link: "https://admission.upes.ac.in/Login?BCode=ysApp0gAXIDFHAhVkG75bw%3D%3D",
+      link: partnerUrl("upes-ug"),
       status: "Closed",
     },
     {
@@ -703,14 +701,9 @@ export const FORMS_BY_TAB: Record<ExamTab, ExamFormEntry[]> = {
       name: "Masters' Union",
       startDate: "Currently Open",
       endDate: "18th July 2026",
-      link: "https://mastersunion.org/",
+      link: partnerUrl("masters-union-ug"),
       status: "Open",
-      subLinks: [
-        { name: "Tech & Management", url: "https://mastersunion.org/ug-technology-and-business-management?utm_source=IPMOnline&utm_medium=Online&utm_campaign=Invite&utm_content=" },
-        { name: "Psychology & Marketing", url: "https://mastersunion.org/ug-psychology-and-marketing?utm_source=IPMOnline&utm_medium=Online&utm_campaign=Invite&utm_content=" },
-        { name: "Finance & Economics", url: "https://mastersunion.org/ug-finance-and-economics?utm_source=SIM&utm_medium=UG&utm_campaign=FnE" },
-        { name: "Data Science & AI", url: "https://mastersunion.org/ug-data-science-and-artificial-intelligence?utm_source=IPMOnline&utm_medium=Online&utm_campaign=Invite&utm_content=" }
-      ],
+      courses: "UG: Tech & Management, Psychology & Marketing, Finance & Economics, Data Science & AI",
     },
     {
       name: "IIM Indore (IPMAT)",
@@ -824,7 +817,7 @@ export const FORMS_BY_TAB: Record<ExamTab, ExamFormEntry[]> = {
       startDate: "Currently Open",
       endDate: "May 26, 2026",
       status: "Open",
-      link: "https://npat.nmims.edu/?utm_source=IPM%20Careers&utm_medium=NPATWidget&utm_campaign=NMIMSNPAT",
+      link: partnerUrl("nmims-npat"),
       courses:
         "IPM (5 Years), BBA (3-Years), BBA (International Business), Bachelor in Business Management & Marketing",
     },
@@ -865,7 +858,7 @@ export const FORMS_BY_TAB: Record<ExamTab, ExamFormEntry[]> = {
       startDate: "To be announced",
       endDate: "May 15, 2026 (Tentative)",
       status: "Open",
-      link: "https://applications.bennett.edu.in/bu?utm_source=Consultant&utm_medium=VIVEK+SHUKLA(GURU+MANTRA)/2026-28/407&utm_campaign=Without+Coupon",
+      link: partnerUrl("bennett-ug"),
       courses: "BBA + MBA (5-Years)",
     },
     {
@@ -889,7 +882,7 @@ export const FORMS_BY_TAB: Record<ExamTab, ExamFormEntry[]> = {
       startDate: "Currently Open",
       endDate: "Jun 10, 2026",
       status: "Open",
-      link: "https://ifmrgsbadmissions.krea.edu.in/ifmr-bba-programme-applynow?utm_source=IPM%20CAREER&utm_medium=Banner&utm_campaign=Kanpur&utm_content=header",
+      link: partnerUrl("ifmr-ug"),
       courses: "Integrated BBA + MBA (5-Years)",
     },
     {
@@ -897,7 +890,7 @@ export const FORMS_BY_TAB: Record<ExamTab, ExamFormEntry[]> = {
       startDate: "Currently Open",
       endDate: "May 30, 2026",
       status: "Open",
-      link: "https://apply.alliance.edu.in/undergraduate-application-form-2026?utm_source=IPMcareer&utm_medium=Kanpur&utm_campaign=BBA2026",
+      link: partnerUrl("alliance-ug"),
       courses: "BBA (Hons.) & BCom (Hons)",
     },
     {
@@ -930,7 +923,7 @@ export const FORMS_BY_TAB: Record<ExamTab, ExamFormEntry[]> = {
       startDate: "Currently Open",
       endDate: "May 28, 2026",
       status: "Open",
-      link: "https://bit.ly/4bb8z6n",
+      link: partnerUrl("dbs-ug"),
       courses: "BBA (3 Years)",
     },
     {
@@ -938,7 +931,7 @@ export const FORMS_BY_TAB: Record<ExamTab, ExamFormEntry[]> = {
       startDate: "Currently Open",
       endDate: "June 10, 2026",
       status: "Open",
-      link: "https://admission.upes.ac.in/Login?BCode=ysApp0gAXIDFHAhVkG75bw%3D%3D",
+      link: partnerUrl("upes-ug"),
       courses: "BBA Programs",
     },
     {
@@ -946,7 +939,7 @@ export const FORMS_BY_TAB: Record<ExamTab, ExamFormEntry[]> = {
       startDate: "Currently Open",
       endDate: "June 10, 2026",
       status: "Open",
-      link: "https://www.uudoon.in/admissions/index.php?utm_source=UU6LV3535&utm_medium=Consultant&utm_campaign=UU6LV3535",
+      link: partnerUrl("uttaranchal-ug"),
       courses: "BBA Programs",
     },
   ],

@@ -13,6 +13,7 @@ import CatScoreCta from '../../../../components/CatScoreCta';
 import FBBSPromoCard from '@/components/FBBSPromoCard';
 import ScalerPromoCard from '@/components/ScalerPromoCard';
 import PartnerCollegesSection from '../../../../components/partners/PartnerCollegesSection';
+import { partnersInText } from '../../../../lib/partnerColleges';
 
 interface BlogPageProps {
   params: Promise<{
@@ -91,6 +92,9 @@ export default async function BlogPage({ params }: BlogPageProps) {
     contentHtml = linked.html;
     schoolsInPost = linked.found;
   }
+
+  // Every partner college named in the post gets its own apply card below the article.
+  const partnersInPost = partnersInText(`${blog.title} ${blog.content.replace(/<[^>]+>/g, ' ')}`, mba && !ug ? 'MBA' : 'BBA');
 
   const pageUrl = `https://www.getedunext.com/blogs/${slug}`;
   const jsonLd = {
@@ -301,8 +305,19 @@ export default async function BlogPage({ params }: BlogPageProps) {
 
               {mba && <CatScoreCta placement="blog-bottom" className="mt-10" />}
 
+              {partnersInPost.length > 0 && (
+                <PartnerCollegesSection
+                  track="BBA"
+                  colleges={partnersInPost}
+                  placement="blog-mentioned"
+                  className="mt-10"
+                  title="Apply to partner colleges in this article"
+                />
+              )}
+
               {(mba || ug) && (
                 <PartnerCollegesSection
+                  exclude={partnersInPost.map((p) => p.id)}
                   track={ug ? ["IPM", "BBA"] : "MBA"}
                   placement={ug ? "blog-bba-ipm" : "blog-mba"}
                   limit={6}

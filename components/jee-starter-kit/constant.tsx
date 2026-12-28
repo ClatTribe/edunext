@@ -14,6 +14,7 @@ import {
   CreditCard,
 } from "lucide-react";
 import { ResourceTab, CollegeInfo, ExamForm } from "./types";
+import { partnerUrl } from "../../lib/partnerColleges";
 
 export const SIDEBAR_ITEMS = [
   {
@@ -157,7 +158,7 @@ export const FORMS_DATA: ExamForm[] = [
     name: "UPES 2026",
     startDate: "Open",
     endDate: "Jan 20, 2026",
-    link: "https://admission.upes.ac.in/Login",
+    link: partnerUrl("upes-ug"),
     status: "Open",
   },
   {

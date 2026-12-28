@@ -759,6 +759,7 @@ import {
   Phone, Mail
 } from 'lucide-react';
 import { supabase } from "../../../lib/supabase";
+import { mainPartnerLink } from "../../../lib/partnerColleges";
 import { useAuth } from "../../../contexts/AuthContext";
 import { useRouter } from 'next/navigation';
 import DefaultLayout from "../defaultLayout";
@@ -1493,15 +1494,15 @@ const ShortlistBuilder: React.FC = () => {
                               View Details
                             </button>
                           )}
-                          {microsite.url && (
+                          {(mainPartnerLink(microsite.college_name) || microsite.url) && (
                             <a
-                              href={microsite.url}
+                              href={mainPartnerLink(microsite.college_name) ?? microsite.url ?? undefined}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="w-full sm:w-auto flex items-center justify-center gap-2 px-3 sm:px-4 py-2 text-white rounded-lg text-xs sm:text-sm font-medium transition bg-blue-600 hover:bg-blue-700"
                             >
                               <Globe size={14} className="sm:w-4 sm:h-4" />
-                              Visit Website
+                              {mainPartnerLink(microsite.college_name) ? "Apply" : "Visit Website"}
                             </a>
                           )}
                           <span className="text-xs text-slate-400">
@@ -1692,6 +1693,7 @@ const ShortlistBuilder: React.FC = () => {
                           {item.course["Application Link"] && (
                             <a
                               href={
+                                mainPartnerLink(item.course["College Name"]) ? mainPartnerLink(item.course["College Name"])! :
                                 item.course["Application Link"].startsWith("http")
                                   ? item.course["Application Link"]
                                   : `https://${item.course["Application Link"]}`

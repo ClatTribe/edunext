@@ -4,6 +4,7 @@ import type { Metadata } from "next"
 import { supabase } from "../../../../lib/supabase"
 import { getPartner, getFormRow, isLive } from "../../../../lib/mbaForms"
 import CatScoreCta from "../../../../components/CatScoreCta"
+import PartnerApplyCta from "../../../../components/partners/PartnerApplyCta"
 import FBBSPromoCard from '@/components/FBBSPromoCard';
 import ScalerPromoCard from '@/components/ScalerPromoCard';
 
@@ -58,6 +59,8 @@ export default async function MbaFormPage({ params }: { params: Promise<{ slug: 
       <h1 className="mt-2 text-3xl md:text-4xl font-bold text-white">{p.school}</h1>
       <p className="text-slate-400">{p.city === p.region ? p.city : `${p.city}, ${p.region}`}</p>
       <CatScoreCta variant="inline" placement="mba-form-school" className="mt-3" />
+
+      <div className="mt-6"><PartnerApplyCta collegeName={p.school} /></div>
 
       {live ? (
         <>

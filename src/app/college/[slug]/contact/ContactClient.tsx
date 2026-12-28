@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from "react"
 import { supabase } from "../../../../../lib/supabase"
 import { useParams } from "next/navigation"
+import { partnerApplyLinks } from "../../../../../lib/partnerColleges"
 import { MapPin, Globe, Loader2, ArrowUpRight, Headset } from "lucide-react"
 
 const accentColor = '#F59E0B'
@@ -15,6 +16,9 @@ export default function ContactClient({ college }: ContactClientProps) {
   // Check if any contact data exists at all
   const hasLocation = college?.location && college.location.trim() !== ''
   const hasUrl = college?.url && college.url.trim() !== ''
+
+  const partnerLinks = partnerApplyLinks(college?.college_name)
+  const applyLinks = partnerLinks.length ? partnerLinks : [{ label: "Apply Directly", url: college?.url as string, partner: false }]
 
   return (
     <div className="space-y-8 max-w-7xl mx-auto px-4">
@@ -94,8 +98,8 @@ export default function ContactClient({ college }: ContactClientProps) {
           </div>
         )}
 
-        {/* CTA Card: Visible only if URL exists */}
-        {hasUrl && (
+        {/* CTA Card: Visible only if there is somewhere to apply */}
+        {(hasUrl || partnerLinks.length > 0) && (
           <div className="group relative p-8 md:p-10 rounded-[2rem] border border-white/5 bg-[#050818] overflow-hidden shadow-2xl transition-all duration-500 hover:border-amber-500/30">
             <div className="absolute top-0 right-0 w-64 h-64 bg-amber-500/5 blur-[80px] rounded-full -mr-20 -mt-20 group-hover:bg-amber-500/10 transition-colors" />
             
@@ -115,15 +119,18 @@ export default function ContactClient({ college }: ContactClientProps) {
               </div>
 
               <div className="flex flex-col gap-4 shrink-0">
+                {applyLinks.map((link) => (
                 <a
-                  href={college.url}
+                  key={link.url}
+                  href={link.url}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel={link.partner ? "sponsored noopener" : "noopener noreferrer"}
                   className="flex items-center justify-center gap-3 py-4 px-10 bg-amber-500 text-[#050818] rounded-2xl shadow-[0_0_20px_rgba(245,158,11,0.3)] hover:shadow-[0_0_30px_rgba(245,158,11,0.5)] hover:scale-[1.02] active:scale-[0.98] transition-all font-black text-xs uppercase tracking-widest"
                 >
-                  Apply Directly
+                  {link.label}
                   <ArrowUpRight size={18} />
                 </a>
+                ))}
                 <div className="text-[10px] font-black text-center text-slate-600 uppercase tracking-[0.4em]">
                   Official Support
                 </div>

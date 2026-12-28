@@ -118,7 +118,7 @@ First Bridge is the newest name in this comparison, and it has arrived with a sh
 
 ### Fees
 
-First Bridge has not published a fixed fee card publicly — fees and scholarship structures are disclosed during the admissions process. Prospective students should contact the school directly or visit **firstbridge.ac** for current pricing.
+First Bridge has not published a fixed fee card publicly — fees and scholarship structures are disclosed during the admissions process. Prospective students should contact the school directly or check the [First Bridge application form](https://register.ipmcareer.com/go/fbbs?src=mba-forms-card) for current pricing.
 
 
 ### Verdict on First Bridge
