@@ -2,9 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import PartnerApplyButton from '../../components/partners/PartnerApplyButton';
 import { PARTNER_COLLEGES } from '../../lib/partnerColleges';
-
-/** Colleges that asked for no promotions of other institutes on their own pages. */
-const NO_PROMO_COLLEGES = ['maharaja-agrasen-business-school-new-delhi'];
+import { showsThirdPartyPromos } from '../../lib/noPromoColleges';
 
 const scaler = PARTNER_COLLEGES.find((p) => p.id === 'scaler');
 
@@ -16,7 +14,7 @@ const scaler = PARTNER_COLLEGES.find((p) => p.id === 'scaler');
  * third-party promotions are respected.
  */
 export default function ScalerPromoCard({ collegeSlug }: { collegeSlug?: string }) {
-  if (!scaler || (collegeSlug && NO_PROMO_COLLEGES.includes(collegeSlug))) return null;
+  if (!scaler || (collegeSlug && !showsThirdPartyPromos(collegeSlug))) return null;
 
   return (
     <div className="my-8 rounded-2xl border border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50 shadow-sm overflow-hidden">

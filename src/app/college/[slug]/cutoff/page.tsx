@@ -8,6 +8,7 @@ import CutoffClient from "./CutoffClient"
 import Link from "next/link"
 import { isManagementCollege } from "../../../../../lib/collegeSeo"
 import FBBSPromoCard from '@/components/FBBSPromoCard';
+import { showsThirdPartyPromos } from "../../../../../lib/noPromoColleges"
 import { collegeRobots } from "../../../../../lib/collegeIndexing"
 import CollegeJsonLd from "../../../../../components/microsite/CollegeJsonLd"
 import DataFreshness from "../../../../../components/microsite/DataFreshness"
@@ -85,7 +86,7 @@ export default async function CutoffPage({ params }: { params: Promise<{ slug: s
           )}
         
       {/* FBBS Partnership Banner */}
-      <FBBSPromoCard />
+      {showsThirdPartyPromos(slug) && <FBBSPromoCard />}
 </div>
       )}
       <CutoffClient cutoffData={cutoffData} uniqueHeadings={uniqueHeadings} />

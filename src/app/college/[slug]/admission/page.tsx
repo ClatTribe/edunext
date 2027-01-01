@@ -8,6 +8,7 @@ import Link from "next/link"
 import { MBA_PARTNERS } from "../../../../../lib/mbaForms"
 import { mbaMeta, cleanLocation } from "../../../../../lib/collegeSeo"
 import FBBSPromoCard from '@/components/FBBSPromoCard';
+import { showsThirdPartyPromos } from "../../../../../lib/noPromoColleges"
 import { collegeRobots } from "../../../../../lib/collegeIndexing"
 import CollegeJsonLd from "../../../../../components/microsite/CollegeJsonLd"
 import DataFreshness from "../../../../../components/microsite/DataFreshness"
@@ -78,7 +79,7 @@ export default async function AdmissionPage({ params }: { params: Promise<{ slug
           <Link href="/forms-and-deadlines/mba" className="text-amber-400 underline">all MBA forms open now</Link>
         
       {/* FBBS Partnership Banner */}
-      <FBBSPromoCard />
+      {showsThirdPartyPromos(slug) && <FBBSPromoCard />}
 </div>
       )}
       <AdmissionClient admissionData={admissionData} uniqueHeadings={uniqueHeadings} />
