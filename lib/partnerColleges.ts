@@ -54,7 +54,7 @@ export const PARTNER_COLLEGES: PartnerCollege[] = [
     // Scaler states it awards a certificate, not an MBA degree, so do not call it an MBA here.
     programme: "PGP in Management & Technology (18 months, full-time), an alternative to an MBA",
     exams: "Application and interviews, no CAT score required",
-    applyUrl: "https://bit.ly/4fQ3Ybl",
+    applyUrl: "https://www.scaler.com/school-of-business?force-new-form-open=true&utm_campaign=edunextpartnership&utm_medium=p036&utm_source=part",
     status: "open",
     // Not plain "Scaler": /college/scaler-bangalore is the undergraduate School of Technology.
     match: /scaler school of business/i,

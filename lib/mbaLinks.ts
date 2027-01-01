@@ -24,6 +24,7 @@ export const MBA_BLOGS: NavLink[] = [
   { href: "/blogs/top-20-mba-colleges-in-india-nirf-2025-rankings", label: "Top 20 MBA colleges in India (NIRF)" },
   { href: "/blogs/top-10-b-schools-india-rankings-fees-placements", label: "Top 10 B-schools in India: fees and placements" },
   { href: "/blogs/cat-2026-admit-card-exam-day-plan-test-centres-score", label: "CAT 2026 admit card and exam-day plan" },
+  { href: "/blogs/scaler-school-of-business-admission-2027-fees-eligibility-how-to-apply", label: "Scaler School of Business admission 2027: fees and eligibility" },
   { href: "/blogs/top-colleges-accepting-cmat-score-india", label: "Top colleges accepting CMAT scores" },
   { href: "/blogs/cmat-2026-exam-dates-admit-card-pattern-top-colleges", label: "CMAT exam dates, pattern and colleges" },
   { href: "/blogs/new-age-b-schools-2026-masters-union-vs-mesa-vs-first-bridge-fees-programs-are-they-worth-it", label: "New-age B-schools: Masters' Union vs Mesa vs First Bridge" },
