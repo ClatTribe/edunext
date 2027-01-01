@@ -99,6 +99,13 @@ export function latestDataYear(value: unknown): number | null {
       const y = Number(m[1])
       if (!best || y > best) best = y
     }
+    // A placement batch "2024-26" was placed in its final year, 2026.
+    if (/placement/i.test(text)) {
+      for (const m of text.matchAll(/\b20[1-3]\d\s*[-–]\s*(?:20)?([1-3]\d)\b/g)) {
+        const y = 2000 + Number(m[1])
+        if (!best || y > best) best = y
+      }
+    }
   }
   return best
 }
