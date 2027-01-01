@@ -403,6 +403,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
+import { partnerUrl } from "../lib/partnerColleges";
 import {
   Search,
   Calculator,
@@ -460,7 +461,7 @@ const CollegeCard: React.FC<{ college: any }> = ({ college }) => (
       {college.imageUrl ? (
         <img src={college.imageUrl} alt={college.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
       ) : (
-        <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#1e293b] via-[#0f172a] to-[#F59E0B]/20 text-3xl font-black tracking-tight text-[#F59E0B]">
+        <div className="w-full h-full flex items-center justify-center px-5 text-center bg-gradient-to-br from-[#1e293b] via-[#0f172a] to-[#F59E0B]/20 text-3xl font-black tracking-tight text-[#F59E0B]">
           {college.name}
         </div>
       )}
@@ -503,7 +504,7 @@ const HeroSection: React.FC<{ courses?: any[] }> = ({ courses = [] }) => {
     { id: "1", name: "IIM Ahmedabad", location: "Ahmedabad, Gujarat", tags: ["CAT", "Global Rank #1"], imageUrl: "https://ik.imagekit.io/getEdunext/GetEdunext/iim%20a.avif", url: "/college/iim-ahmedabad" },
     { id: "2", name: "IIM Bangalore", location: "Bengaluru, Karnataka", tags: ["CAT", "NIRF #2"], imageUrl: "", url: "/college/iim-bangalore" },
     { id: "3", name: "Masters' Union", location: "Gurgaon, Haryana", tags: ["PGP", "Legacy"], imageUrl:"https://ik.imagekit.io/getEdunext/GetEdunext/mu%202.jpeg", url: "/college/masters-union" },
-    { id: "4", name: "UPES", location: "Uttarakhand, Dehradun", tags: ["CAT", "Best ROI"], imageUrl: "https://ik.imagekit.io/getEdunext/GetEdunext/upes1.jpg", url: "/college/upes" },
+    { id: "4", name: "Scaler School of Business", location: "Bengaluru, Karnataka", tags: ["PGP", "Partner"], imageUrl: "", url: partnerUrl("scaler"), partnerId: "scaler" },
   ];
 
   return (
@@ -611,11 +612,24 @@ const HeroSection: React.FC<{ courses?: any[] }> = ({ courses = [] }) => {
           </Link>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-[1440px] mx-auto">
-          {featuredColleges.map((college) => (
-            <Link key={college.id} href={college.url} passHref className="block h-full">
-              <CollegeCard college={college} />
-            </Link>
-          ))}
+          {featuredColleges.map((college) =>
+            college.partnerId ? (
+              <a
+                key={college.id}
+                href={college.url}
+                target="_blank"
+                rel="sponsored noopener"
+                onClick={() => window.gtag?.("event", "partner_apply_click", { partner_id: college.partnerId, placement: "home-featured" })}
+                className="block h-full"
+              >
+                <CollegeCard college={college} />
+              </a>
+            ) : (
+              <Link key={college.id} href={college.url} passHref className="block h-full">
+                <CollegeCard college={college} />
+              </Link>
+            )
+          )}
         </div>
       </section>
 

@@ -143,6 +143,14 @@ First Bridge is the boldest conceptual bet of the three: that the future of busi
 
 ---
 
+## Also Consider: Scaler School of Business
+
+Scaler School of Business in Bengaluru is another new-age option. It runs an 18-month, full-time PGP in Management & Technology, lists a course fee of ₹23 lakh for its 2027 cohort, and does not require a CAT score. It awards a certificate, not an MBA degree.
+
+Read the [Scaler School of Business admission 2027 guide](/blogs/scaler-school-of-business-admission-2027-fees-eligibility-how-to-apply) for eligibility, selection steps and how to apply.
+
+---
+
 ## Are They Worth It? The ROI Question
 
 Here's how to think about it honestly:

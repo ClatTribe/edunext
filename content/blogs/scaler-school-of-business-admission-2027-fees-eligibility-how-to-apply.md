@@ -9,7 +9,7 @@ tags: ["Scaler School of Business", "Scaler MBA", "Scaler School of Business fee
 
 Scaler School of Business (SSB) in Bengaluru is taking applications for its 2027 cohort. The programme is an 18-month, full-time PGP in Management & Technology. Many students search for it as the "Scaler MBA", but Scaler awards a certificate, not an MBA degree. This guide covers the fees, eligibility and selection steps, and what to check before you pay.
 
-**[Apply to Scaler School of Business](https://bit.ly/4fQ3Ybl)**
+**[Apply to Scaler School of Business](https://www.scaler.com/school-of-business?force-new-form-open=true&utm_campaign=edunextpartnership&utm_medium=p036&utm_source=part)**
 
 > **Disclosure:** EduNext has an admission partnership with Scaler School of Business and may receive a fee when a student joins. You apply on Scaler's own form. Details were taken from Scaler's website on 25 December 2026; confirm them there before you pay.
 
@@ -71,7 +71,7 @@ A May 2026 article promoted by Scaler put its founding cohort's average package 
 
 ## How to apply
 
-1. Open the [Scaler School of Business application form](https://bit.ly/4fQ3Ybl).
+1. Open the [Scaler School of Business application form](https://www.scaler.com/school-of-business?force-new-form-open=true&utm_campaign=edunextpartnership&utm_medium=p036&utm_source=part).
 2. Fill in your details and pay the application fee.
 3. Submit the full application and video essay within seven days.
 
