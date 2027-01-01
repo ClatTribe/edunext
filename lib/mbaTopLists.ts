@@ -400,6 +400,42 @@ export const TOP_MBA_LIST_LINKS: { href: string; label: string }[] = [
 /** Slugs that are only aliases of another list page (canonical points elsewhere): keep them out of sitemaps. */
 export const TOP_MBA_ALIAS_SLUGS = new Set(TOP_MBA_LISTS.flatMap((l) => l.aliases ?? []))
 
+/** Other spellings and suburbs that belong to a city list's area. */
+const CITY_WORDS: Record<string, string[]> = {
+  Delhi: ["delhi", "new delhi"],
+  Mumbai: ["mumbai", "navi mumbai", "thane", "bombay"],
+  Pune: ["pune", "pimpri", "chinchwad"],
+  Bangalore: ["bangalore", "bengaluru"],
+  Hyderabad: ["hyderabad", "secunderabad"],
+  Chennai: ["chennai"],
+  Kolkata: ["kolkata", "calcutta"],
+  Ahmedabad: ["ahmedabad", "gandhinagar"],
+  Gurgaon: ["gurgaon", "gurugram"],
+  Noida: ["noida", "greater noida"],
+  Lucknow: ["lucknow"],
+  Indore: ["indore"],
+  Jaipur: ["jaipur"],
+  Bhubaneswar: ["bhubaneswar", "bhubneshwar"],
+}
+
+function mentionsCity(text: string, place: string): boolean {
+  const t = ` ${text.toLowerCase().replace(/[^a-z]+/g, " ")} `
+  return (CITY_WORDS[place] ?? [place.toLowerCase()]).some((w) => t.includes(` ${w} `))
+}
+
+/**
+ * The city list for a B-school that is not ranked on any list itself, so every MBA
+ * college page in a listed city links to that city's ranking. The college's own
+ * name or slug wins over its stored location, which is missing or wrong for some
+ * colleges (several Ahmedabad schools are stored as "Odisha, Berhampur").
+ */
+export function cityListForCollege(slug: string, name: string, city: string): TopMbaList | null {
+  const cities = TOP_MBA_LISTS.filter((l) => l.place !== "India")
+  const byName = cities.find((l) => mentionsCity(`${name} ${slug.replace(/-/g, " ")}`, l.place))
+  if (byName) return byName
+  return city ? cities.find((l) => mentionsCity(city, l.place)) ?? null : null
+}
+
 /** CAT_CUTOFFS name -> microsite slug, for schools on these lists. */
 export function slugForCutoffName(name: string): string | null {
   for (const l of TOP_MBA_LISTS) {

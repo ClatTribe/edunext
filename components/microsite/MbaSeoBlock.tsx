@@ -10,7 +10,7 @@ import { buildMbaFaqs, examList, getMbaFacts, type MbaFacts, type MbaSection } f
 import { CAT_RESULT } from "../../lib/catResult2026"
 import { MBA_BLOGS, MBA_HUBS } from "../../lib/mbaLinks"
 import { getMbaReview } from "../../lib/mbaReviews"
-import { listsForCollege } from "../../lib/mbaTopLists"
+import { cityListForCollege, listsForCollege } from "../../lib/mbaTopLists"
 import CatScoreCta, { catCalculatorUrl } from "../CatScoreCta"
 
 const SITE = "https://www.getedunext.com"
@@ -107,6 +107,7 @@ export default async function MbaSeoBlock({ slug, section }: { slug: string; sec
   const rows = factsRows(f)
   const similar = await getSimilarBSchools(slug, college.location || "")
   const rankedIn = listsForCollege(slug)
+  const cityList = rankedIn.length === 0 ? cityListForCollege(slug, college.college_name || "", f.city) : null
   const path = section === "overview" ? "" : `/${section}`
   const url = `${SITE}/college/${slug}${path}`
   const subLink = section === "cutoff" || section === "overview" ? "placement" : "cutoff"
@@ -196,6 +197,17 @@ export default async function MbaSeoBlock({ slug, section }: { slug: string; sec
               </li>
             ))}
           </ul>
+        </nav>
+      )}
+
+      {cityList && (
+        <nav aria-label={`Best MBA colleges in ${cityList.place}`} className="rounded-2xl border border-white/5 bg-[#0F172B] p-6">
+          <h2 className="text-xl font-bold text-white mb-2">Compare with the top MBA colleges in {cityList.place}</h2>
+          <p className="text-sm text-slate-400">
+            See how {f.name} compares with the{" "}
+            <Link href={`/best-colleges/${cityList.pageSlug}`} className="text-amber-400 hover:underline">best MBA colleges in {cityList.place} for 2027</Link>
+            , ranked by NIRF 2025 with fees, CAT cutoffs and placements.
+          </p>
         </nav>
       )}
 
