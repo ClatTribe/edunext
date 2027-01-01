@@ -1,5 +1,5 @@
 // MBA-aware SEO metadata for /college/[slug]/* pages.
-// CAT 2026 is on 29 Nov 2026; these pages target the 2027-29 MBA batch.
+// CAT 2026 was held on 29 Nov 2026; these pages target the 2027-29 MBA batch.
 // Well-known B-school short names (word-bounded)
 const B_SCHOOL_ACRONYM =
   /\b(IIM|ISB|PGDM|MBA|B-?School|XLRI|SPJIMR|NMIMS|JBIMS|MDI|IMT|IMI|FORE|BIMTECH|TAPMI|IIFT|SIBM|SCMHRD|IRMA|MICA|SJMSoM|VGSoM|LIBA|KJSIM|JAGSoM|GIM|IFMR|XIM|XIMB|XIME|IBS|SIIB|NDIM|GLIM|LBSIM|FSM|FMS|SIMS|IILM|IFIM|VBS|Welingkar|SJMSOM|VGSOM|DoMS|DMS)\b/

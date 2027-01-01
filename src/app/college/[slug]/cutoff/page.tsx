@@ -71,7 +71,7 @@ export default async function CutoffPage({ params }: { params: Promise<{ slug: s
     <>
       {isBSchool && (
         <div className="mb-4 rounded-xl border border-amber-400/30 bg-amber-400/5 p-4 text-sm text-slate-300">
-          <span className="font-semibold text-white">CAT 2026 (29 Nov): </span>
+          <span className="font-semibold text-white">CAT 2026 result is out: </span>
           <Link href="/cat-percentile-predictor" className="text-amber-400 underline">predict your CAT percentile</Link>
           <span className="text-slate-400"> · </span>
           <Link href="/cat-college-predictor" className="text-amber-400 underline">colleges you can get at your percentile</Link>

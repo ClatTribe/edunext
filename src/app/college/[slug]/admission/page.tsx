@@ -25,14 +25,14 @@ async function baseMetadata({ params }: { params: Promise<{ slug: string }> }) {
   if (mba) return mba
 
   return {
-    title: `${name} Admission 2026 — Application Form, Eligibility, Dates & Process`,
-    description: `${name} admission 2026: application form dates, eligibility criteria, fees, entrance exams accepted, and step-by-step process. Apply now for 2026-27 academic year${location ? ` in ${location}` : ""}.`,
+    title: `${name} Admission 2027 — Application Form, Eligibility, Dates & Process`,
+    description: `${name} admission 2027: application form dates, eligibility criteria, fees, entrance exams accepted, and step-by-step process. Apply now for 2027-28 academic year${location ? ` in ${location}` : ""}.`,
     alternates: {
       canonical: `https://www.getedunext.com/college/${slug}/admission`
     },
     openGraph: {
-      title: `${name} Admission 2026 — Application Form, Eligibility, Dates & Process`,
-      description: `${name} admission 2026: application form dates, eligibility criteria, fees, entrance exams accepted, and step-by-step process. Apply now for 2026-27 academic year${location ? ` in ${location}` : ""}.`,
+      title: `${name} Admission 2027 — Application Form, Eligibility, Dates & Process`,
+      description: `${name} admission 2027: application form dates, eligibility criteria, fees, entrance exams accepted, and step-by-step process. Apply now for 2027-28 academic year${location ? ` in ${location}` : ""}.`,
     }
   }
 }
