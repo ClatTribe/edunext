@@ -32,7 +32,7 @@ export function mbaHeading(f: MbaFacts, section: MbaSection): string {
     case "cutoff": return `${f.name} ${e} Cutoff 2026`
     case "course-and-fees": return `${f.name} ${f.course} Fees 2027-29`
     case "placement": return `${f.name} ${f.course} Placements 2026`
-    case "admission": return `${f.name} ${f.course} Admission 2027`
+    case "admission": return `${f.name} ${f.course} Admission 2027-29`
     case "ranking": return `${f.name} ${f.course} Ranking 2026`
     case "reviews": return getMbaReview(f).h1
     case "contact": return `${f.name} Contact Details`
