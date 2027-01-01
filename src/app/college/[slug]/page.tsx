@@ -202,13 +202,13 @@ async function baseMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const nameLoc = location ? `${name} ${location}` : name
 
   return {
-    title: `${nameLoc} — Fees 2026, Admission, Courses, Cutoff & Placement`,
-    description: `Explore ${nameLoc}: course fees 2026, admission process, available courses, cutoff marks, rankings, placement stats, and student reviews. Compare and apply for 2026 admissions.`,
+    title: `${nameLoc} — Admission 2027, Fees, Courses, Cutoff & Placement`,
+    description: `Explore ${nameLoc}: course fees 2026, admission process, available courses, cutoff marks, rankings, placement stats, and student reviews. Compare and apply for 2027 admissions.`,
     alternates: {
       canonical: `https://www.getedunext.com/college/${slug}`
     },
     openGraph: {
-      title: `${nameLoc} — Fees 2026, Admission, Courses, Cutoff & Placement`,
+      title: `${nameLoc} — Admission 2027, Fees, Courses, Cutoff & Placement`,
       description: `Explore ${nameLoc}: fees 2026, courses, cutoff, rankings, placements and student reviews.`,
     }
   }

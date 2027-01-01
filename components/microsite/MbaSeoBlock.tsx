@@ -6,7 +6,8 @@
 import Link from "next/link"
 import { isManagementCollege } from "../../lib/collegeSeo"
 import { getCollege, getSimilarBSchools } from "../../lib/collegeData"
-import { buildMbaFaqs, examList, getMbaFacts, CAT_2026_DATE, type MbaFacts, type MbaSection } from "../../lib/mbaFacts"
+import { buildMbaFaqs, examList, getMbaFacts, type MbaFacts, type MbaSection } from "../../lib/mbaFacts"
+import { CAT_RESULT } from "../../lib/catResult2026"
 import { MBA_BLOGS, MBA_HUBS } from "../../lib/mbaLinks"
 import { getMbaReview } from "../../lib/mbaReviews"
 import { listsForCollege } from "../../lib/mbaTopLists"
@@ -47,7 +48,7 @@ function intro(f: MbaFacts, section: MbaSection): string {
     case "cutoff":
       s.push(`${f.name} shortlists ${f.course} applicants${exams ? ` on ${exams} scores` : ""}.`)
       if (f.iimCutoff?.overall) s.push(`The General-category minimum is ${f.iimCutoff.overall} percentile overall (${f.iimCutoff.cycle} policy).`)
-      s.push(`CAT 2026 is on ${CAT_2026_DATE}; the tables below show the latest published cutoffs.`)
+      s.push(`The CAT 2026 result was declared on ${CAT_RESULT.declaredOn}; the tables below show the latest published cutoffs.`)
       break
     case "course-and-fees":
       s.push(f.fee ? `The total fee for ${f.fee.course} at ${f.name} is ${f.fee.value}.` : `Course-wise fees for ${f.name} are listed below.`)

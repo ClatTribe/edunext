@@ -6,6 +6,7 @@
 
 import { cleanLocation } from "./collegeSeo"
 import { IIM_CUTOFFS } from "./iimCutoffs"
+import { CAT_RESULT } from "./catResult2026"
 
 type Table = { heading?: string; headers?: any; rows?: any[] }
 
@@ -31,7 +32,6 @@ export interface MbaFacts {
   iimCutoff?: { overall: number | null; varc: number | null; dilr: number | null; qa: number | null; cycle: string }
 }
 
-export const CAT_2026_DATE = "29 November 2026"
 
 const STATES = [
   "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa", "Gujarat", "Haryana",
@@ -258,7 +258,7 @@ export function buildMbaFaqs(f: MbaFacts, section: MbaSection): Faq[] {
   const where = [f.city, f.state].filter(Boolean).join(", ")
 
   const q = {
-    exams: exams && { q: `Which entrance exams does ${n} accept for ${c} admission 2027?`, a: `${n} accepts ${exams} scores for its ${c} programme (2027-29 batch), as listed in its admission data. CAT 2026 is on ${CAT_2026_DATE}.` },
+    exams: exams && { q: `Which entrance exams does ${n} accept for ${c} admission 2027?`, a: `${n} accepts ${exams} scores for its ${c} programme (2027-29 batch), as listed in its admission data. The CAT 2026 result is out (declared on ${CAT_RESULT.declaredOn}).` },
     fee: f.fee && { q: `What is the total ${c} fee at ${n}?`, a: `The total fee for ${f.fee.course} at ${n} is ${f.fee.value}. Check the course and fees page for the year-wise break-up and hostel charges.` },
     pkg: pkg && { q: `What is the average package at ${n}?`, a: `${n} reported ${pkg}${pkgFor} in its latest placement report.` },
     recruiters: f.recruiters.length >= 3 && { q: `Which companies recruit from ${n}?`, a: `Recruiters listed for ${n} include ${f.recruiters.slice(0, 6).join(", ")}.` },
@@ -266,7 +266,7 @@ export function buildMbaFaqs(f: MbaFacts, section: MbaSection): Faq[] {
       q: `What is the minimum CAT percentile for ${n}?`,
       a: `For General category candidates, ${n} requires at least ${f.iimCutoff.overall} percentile overall in CAT${[f.iimCutoff.varc, f.iimCutoff.dilr, f.iimCutoff.qa].some((x) => x) ? ` with sectional minimums of ${f.iimCutoff.varc ?? "-"} (VARC), ${f.iimCutoff.dilr ?? "-"} (DILR) and ${f.iimCutoff.qa ?? "-"} (QA)` : ""} (${f.iimCutoff.cycle} admission policy). These are shortlisting minimums; actual final cutoffs are usually higher.`,
     },
-    cutoffWhen: { q: `When will ${n} release its ${f.exams[0] || "CAT"} cutoff for 2027-29?`, a: `${n} publishes shortlisting cutoffs after the ${f.exams[0] || "CAT"} results. CAT 2026 is on ${CAT_2026_DATE}; until the new cutoffs are out, use the previous year's cutoffs on this page to judge your chances.` },
+    cutoffWhen: { q: `When will ${n} release its ${f.exams[0] || "CAT"} cutoff for 2027-29?`, a: `${n} publishes shortlisting cutoffs after the ${f.exams[0] || "CAT"} results. The CAT 2026 result was declared on ${CAT_RESULT.declaredOn}; until this college's new cutoffs are out, use the previous year's cutoffs on this page to judge your chances.` },
     where: where && { q: `Where is ${n} located?`, a: `${n} is located in ${where}.` },
     scholarship: f.scholarship && { q: `Does ${n} offer scholarships?`, a: `Scholarship availability at ${n}: ${f.scholarship}.` },
     selection: f.selection && { q: `What is the ${c} selection process at ${n}?`, a: `Admission basis at ${n}: ${f.selection}.` },
