@@ -169,11 +169,16 @@ export function getMbaFacts(college: any): MbaFacts {
   let highest: string | undefined, average: string | undefined, median: string | undefined, placementLabel: string | undefined
   const placement = tables(college, micro, "placement")
   for (const t of placement) {
+    // Student Q&A tables ("X or Y, which is better?") often hold another college's numbers.
+    if (/\?\s*$/.test(String(t.heading || ""))) continue
     const hdr: string[] = Array.isArray(t.headers) ? t.headers.map(String) : []
     for (const r of rowsOf(t)) {
       const k = (r[0] || "").toLowerCase()
       const v = r.slice(1).find((c) => MONEY.test(c) && /\d/.test(c))
       if (!v) continue
+      // Internship stipends and "top 10%" averages are not the batch's package.
+      if (/stipend|\bintern(ship)?s?\b/.test(k) || /per month|\/\s*month|\d\s*months?\b/i.test(v)) continue
+      if (/average|mean|median/.test(k) && /\btop\b|quartile|decile/.test(k)) continue
       const col = r.indexOf(v)
       if (/highest|maximum/.test(k) && !highest) { highest = clean(v); placementLabel ||= clean(hdr[col]) }
       else if (/average|mean/.test(k) && !average) { average = clean(v); placementLabel ||= clean(hdr[col]) }
